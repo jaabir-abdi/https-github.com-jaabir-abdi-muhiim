@@ -1,0 +1,14 @@
+{
+  "name": "muhiim-facility-services",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Muhiim Facility Services website and staff management system",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server/server.js",
+    "passwd": "node --disable-warning=ExperimentalWarning server/passwd.js",
+    "backup": "node --disable-warning=ExperimentalWarning server/backup.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

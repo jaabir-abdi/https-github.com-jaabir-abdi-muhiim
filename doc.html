@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Muhiim document</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0a1a2b; --muted:#6b7280; --line:#e2e1de; --surface:#f6f5f3; --accent:#157a52;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased}
+body{font-family:'Onest',sans-serif;background:#ecebe8;color:#111;font-size:14px;line-height:1.5}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.sheet{width:210mm;min-height:297mm;margin:18px auto;background:#fff;padding:18mm 16mm;box-shadow:0 12px 40px rgba(10,26,43,.14);position:relative}
+.toolbar{position:fixed;right:18px;top:18px;z-index:5;display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:999px;padding:10px 18px;font-size:13px;font-weight:500;transition:transform .2s}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:hover{transform:translateY(-1px)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding-bottom:18px;border-bottom:2px solid var(--ink)}
+.brand{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:700;letter-spacing:-.01em}
+.brand svg{width:22px;height:22px;color:var(--accent);fill:currentColor}
+.biz{margin-top:10px;font-size:12px;color:var(--muted);line-height:1.7}
+.doc-kind{text-align:right}
+.doc-kind h1{font-size:22px;font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+.doc-kind .num{font-size:13px;color:var(--muted);margin-top:4px;font-variant-numeric:tabular-nums}
+.badge{display:inline-block;margin-top:8px;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+.badge.paid{background:#e7f4ee;border-color:#bfe3d2;color:#157a52}
+.badge.voided{background:#fdeceb;border-color:#f4c7c3;color:#b3261e}
+.meta{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:16px;margin-top:22px}
+.meta .lbl{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
+.meta .val{font-size:13px;font-weight:500}
+.meta .val.small{font-weight:400;color:var(--muted)}
+.items{width:100%;border-collapse:collapse;margin-top:26px}
+.items thead th{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);text-align:left;padding:0 0 8px;border-bottom:1px solid var(--ink)}
+.items tbody td{padding:12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.items .r{text-align:right;font-variant-numeric:tabular-nums}
+.items .num{font-weight:600}
+.totals{display:flex;justify-content:flex-end;margin-top:16px}
+.totals table{border-collapse:collapse;min-width:62mm}
+.totals td{padding:5px 0;font-size:13px}
+.totals td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:500;padding-left:24px}
+.totals tr.grand td{border-top:1px solid var(--ink);padding-top:10px;font-size:16px;font-weight:700}
+.totals tr.balance td{color:#b3261e;font-weight:600}
+.pays{margin-top:20px}
+.pays h2{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:6px}
+.pays table{width:100%;border-collapse:collapse;font-size:12px}
+.pays td{padding:5px 0;border-bottom:1px solid var(--line)}
+.pays td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.terms{margin-top:22px;display:grid;grid-template-columns:1.4fr 1fr;gap:24px}
+.terms h2{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:6px}
+.terms p{font-size:12px;color:#333;white-space:pre-line}
+.sign{margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.sign div{border-top:1px solid var(--ink);padding-top:6px;font-size:11px;color:var(--muted)}
+.foot{margin-top:30px;padding-top:12px;border-top:1px solid var(--line);font-size:10px;color:var(--muted);display:flex;justify-content:space-between;gap:12px}
+.voidnote{margin-top:22px;border:1px solid #f4c7c3;background:#fdf0ef;color:#8f1d16;border-radius:8px;padding:10px 14px;font-size:12px}
+.state{max-width:32rem;margin:60px auto;text-align:center;background:#fff;border-radius:18px;padding:32px;box-shadow:0 12px 40px rgba(10,26,43,.1)}
+.state h1{font-size:20px;margin-bottom:8px}
+.state p{color:var(--muted);font-size:13px}
+.state a{color:var(--accent);text-decoration:underline}
+@media print{
+  body{background:#fff;font-size:12.5px}
+  .sheet{width:auto;min-height:0;margin:0;padding:0;box-shadow:none}
+  .toolbar{display:none}
+  @page{size:A4;margin:14mm}
+}
+@media (max-width:800px){
+  .sheet{width:100%;min-height:0;margin:0;padding:20px}
+  .meta,.terms,.sign{grid-template-columns:1fr}
+  .top{flex-direction:column}
+  .doc-kind{text-align:left}
+  .toolbar{position:static;justify-content:flex-end;padding:12px}
+}
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <button class="btn ghost" id="backBtn">Close</button>
+  <button class="btn" id="printBtn">Print / Save as PDF</button>
+</div>
+<div id="host"><div class="state"><p>Loading document…</p></div></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const params = new URLSearchParams(location.search);
+const type = params.get('type') || 'invoice';
+const id = params.get('id') || '';
+
+function esc(v){
+  return String(v === null || v === undefined ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function money(v, cur){
+  const n = Number(v) || 0;
+  try { return new Intl.NumberFormat('en-US', { style: 'currency', currency: cur || 'USD', minimumFractionDigits: 2 }).format(n); }
+  catch { return (cur || '$') + ' ' + n.toFixed(2); }
+}
+function day(v){
+  if (!v) return '—';
+  const d = new Date(String(v).length <= 10 ? v + 'T00:00:00' : v);
+  if (isNaN(d)) return String(v);
+  return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+}
+function labelStatus(v){
+  return ({ paid: 'Paid', unpaid: 'Unpaid', partial: 'Part paid', voided: 'Cancelled' })[v] || v || '';
+}
+
+function render(data){
+  const b = data.business, d = data.doc;
+  const cur = b.currency;
+  const kindName = data.kind === 'receipt' ? 'Receipt' : data.kind === 'quotation' ? 'Quotation' : 'Invoice';
+  const items = [{
+    desc: d.description || (data.kind === 'receipt' ? 'Payment received' : 'Professional services'),
+    qty: 1, price: d.amount, total: d.amount
+  }];
+  const rows = items.map(i => `
+    <tr><td>${esc(i.desc)}</td><td class="r">${i.qty}</td><td class="r">${money(i.price, cur)}</td><td class="r num">${money(i.total, cur)}</td></tr>`).join('');
+
+  const pays = (d.payments || []).length ? `
+    <div class="pays">
+      <h2>Payments received</h2>
+      <table>${d.payments.map(p => `<tr><td>${day(p.paid_at)} · ${esc(p.method.replace('_', ' '))}${p.note ? ' · ' + esc(p.note) : ''}</td><td>${money(p.amount, cur)}</td></tr>`).join('')}</table>
+    </div>` : '';
+
+  const totals = data.kind === 'receipt' ? `
+    <div class="totals"><table>
+      <tr><td>Amount received</td><td>${money(d.amount, cur)}</td></tr>
+      ${d.invoice_total ? `<tr><td>Invoice total</td><td>${money(d.invoice_total, cur)}</td></tr>` : ''}
+      ${d.balance !== null && d.balance !== undefined ? `<tr class="balance"><td>Balance left</td><td>${money(d.balance, cur)}</td></tr>` : ''}
+    </table></div>` : `
+    <div class="totals"><table>
+      <tr><td>Subtotal</td><td>${money(d.amount, cur)}</td></tr>
+      ${data.kind === 'invoice' ? `<tr><td>Paid</td><td>${money(d.paid, cur)}</td></tr><tr class="grand"><td>${d.balance > 0 ? 'Balance due' : 'Total'}</td><td>${money(d.balance > 0 ? d.balance : d.amount, cur)}</td></tr>` : `<tr class="grand"><td>Total</td><td>${money(d.amount, cur)}</td></tr>`}
+    </table></div>`;
+
+  const metaMiddle = data.kind === 'quotation'
+    ? `<div><p class="lbl">Valid until</p><p class="val">${day(d.valid_until)}</p></div>`
+    : data.kind === 'invoice'
+      ? `<div><p class="lbl">Due date</p><p class="val">${day(d.due_date)}</p></div>`
+      : `<div><p class="lbl">Invoice</p><p class="val">${esc(d.invoice_number || '—')}</p></div>`;
+
+  const terms = data.kind === 'receipt'
+    ? `<div><h2>Received by</h2><p>${esc(d.received_by)}</p></div><div><h2>Payment method</h2><p>${esc(String(d.method || '').replace('_', ' '))}</p></div>`
+    : `<div><h2>Terms and notes</h2><p>${esc(d.terms || 'Payment is due on the date shown. Thank you for your business.')}${d.notes ? '\n' + esc(d.notes) : ''}</p></div><div><h2>${data.kind === 'quotation' ? 'Acceptance' : 'Payment terms'}</h2><p>${data.kind === 'quotation' ? 'Sign below to accept this quotation.' : 'Bank or mobile money details on request.'}</p></div>`;
+
+  $('#host').innerHTML = `
+  <div class="sheet">
+    <div class="top">
+      <div>
+        <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z"/></svg>${esc(b.name)}</div>
+        <div class="biz">${esc(b.address)}<br>${esc(b.phone)} · ${esc(b.email)}</div>
+      </div>
+      <div class="doc-kind">
+        <h1>${kindName}</h1>
+        <p class="num">${esc(d.number)}</p>
+        <span class="badge ${d.voided ? 'voided' : d.status === 'paid' ? 'paid' : ''}">${esc(d.voided ? 'Cancelled' : labelStatus(d.status) || 'Issued')}</span>
+      </div>
+    </div>
+
+    ${d.voided ? `<div class="voidnote"><strong>Cancelled.</strong> ${esc(d.void_reason || 'This document is no longer valid.')}</div>` : ''}
+
+    <div class="meta">
+      <div>
+        <p class="lbl">${data.kind === 'quotation' ? 'Prepared for' : 'Customer'}</p>
+        <p class="val">${esc(d.party_name)}</p>
+        ${d.contact_name ? `<p class="val small">${esc(d.contact_name)}</p>` : ''}
+        ${d.party_phone ? `<p class="val small">${esc(d.party_phone)}</p>` : ''}
+        ${d.party_address ? `<p class="val small">${esc(d.party_address)}</p>` : ''}
+      </div>
+      <div><p class="lbl">Date</p><p class="val">${day(d.date)}</p></div>
+      ${metaMiddle}
+    </div>
+
+    ${data.kind === 'receipt' ? `
+    <table class="items">
+      <thead><tr><th>Description</th><th class="r">Qty</th><th class="r">Amount</th><th class="r">Total</th></tr></thead>
+      <tbody><tr><td>${esc(d.description)}</td><td class="r">1</td><td class="r">${money(d.amount, cur)}</td><td class="r num">${money(d.amount, cur)}</td></tr></tbody>
+    </table>` : `
+    <table class="items">
+      <thead><tr><th>Description</th><th class="r">Qty</th><th class="r">Unit price</th><th class="r">Total</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>`}
+
+    ${totals}
+    ${pays}
+
+    <div class="terms">${terms}</div>
+
+    <div class="sign">
+      <div>Authorised signature — ${esc(b.name)}</div>
+      <div>${data.kind === 'quotation' ? 'Customer acceptance' : 'Received by / customer'}</div>
+    </div>
+
+    <div class="foot">
+      <span>${esc(b.name)} · ${esc(b.phone)}</span>
+      <span>${kindName} ${esc(d.number)}</span>
+    </div>
+  </div>`;
+  document.title = kindName + ' ' + d.number + ' — ' + b.name;
+}
+
+async function load(){
+  if (!id) return showState('Document not found', 'The link has no record number.');
+  try {
+    const res = await fetch('/api/docs/' + encodeURIComponent(type) + '/' + encodeURIComponent(id), { credentials: 'same-origin' });
+    const data = await res.json().catch(() => ({}));
+    if (res.status === 401){
+      return showState('Please sign in', 'Open the <a href="/staff.html">staff desk</a>, sign in, then open the document again.');
+    }
+    if (!res.ok) return showState('Could not open the document', data.error || 'The server refused the request.');
+    render(data);
+  } catch {
+    showState('Could not reach the server', 'Check your connection and try again.');
+  }
+}
+function showState(title, text){
+  $('#host').innerHTML = `<div class="state"><h1>${esc(title)}</h1><p>${text}</p></div>`;
+}
+
+$('#printBtn').addEventListener('click', () => window.print());
+$('#backBtn').addEventListener('click', () => window.close());
+load();
+</script>
+</body>
+</html>

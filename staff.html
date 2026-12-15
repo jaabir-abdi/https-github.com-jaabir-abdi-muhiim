@@ -1,0 +1,2498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Muhiim Staff — Sign in to your dashboard</title>
+<meta name="theme-color" content="#0a1a2b" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --background:#ffffff; --foreground:#111111;
+  --ink:#0a1a2b; --muted:#8d8d8d; --subtle:#b6b6b6;
+  --line:#e6e5e2; --surface:#f1f0ee; --surface-2:#e3e2df;
+  --accent:#157a52; --accent-from:#2f9a6c; --accent-to:#0f5a3d;
+  --radius-pill:9999px; --radius-card:2rem; --radius-card-sm:1.25rem; --radius-control:.875rem;
+  --text-watermark:13rem; --container-shell:88rem;
+  --spring:cubic-bezier(.22,1,.36,1);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --ease-line:cubic-bezier(.215,.61,.355,1);
+  --ease-word:cubic-bezier(.165,.84,.44,1);
+  --ease-snap:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;-webkit-font-smoothing:antialiased}
+body{background:var(--background);color:var(--foreground);font-family:'Onest',sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+ul{list-style:none}
+img{display:block}
+h1,h2,h3,p{font-weight:inherit}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
+
+.shell{max-width:var(--container-shell);margin-inline:auto;padding-inline:1.25rem}
+@media (min-width:640px){.shell{padding-inline:2rem}}
+.i{width:1em;height:1em;display:block;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.i.fill{fill:currentColor;stroke:none}
+.i.thin{stroke-width:1.4}
+
+.skip{position:absolute;left:-9999px;top:0}
+.skip:focus{position:fixed;left:1rem;top:1rem;z-index:60;border-radius:var(--radius-control);background:var(--ink);padding:.5rem 1rem;font-size:.875rem;color:#fff}
+
+/* refresh chip */
+.fresh{position:fixed;right:1.25rem;bottom:1.25rem;z-index:50;align-items:center;gap:.5rem;opacity:.7;font-size:.75rem;font-weight:500;color:rgba(10,26,43,.55);transition:opacity .3s}
+.fresh .i{width:.875rem;height:.875rem;color:var(--accent)}
+@media (min-width:640px){.fresh{right:2rem;bottom:2rem}}
+@media (hover:hover){.fresh{opacity:1}}
+
+/* loader */
+.loader{position:fixed;inset:0;z-index:130;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;background:var(--ink);color:#fff;border-radius:0 0 2rem 2rem;transition:transform .8s var(--spring)}
+.loader.exit{transform:translateY(-100%)}
+.loader-center{display:flex;flex-direction:column;align-items:center;gap:1.25rem;text-align:center;transition:opacity .5s var(--ease-snap),transform .5s var(--ease-snap)}
+.loader.exit .loader-center{opacity:0;transform:translateY(-12px)}
+.loader-brand{display:flex;align-items:center;gap:.5rem;font-weight:600;font-size:1.5rem}
+.loader-brand .i{width:1.875rem;height:1.875rem;color:var(--accent-from)}
+.loader-center p{max-width:24ch;font-size:.875rem;color:rgba(255,255,255,.55)}
+.loader-progress{width:min(22rem,72vw);display:flex;flex-direction:column;gap:.75rem}
+.loader-track{height:1px;background:rgba(255,255,255,.15)}
+.loader-fill{height:100%;background:var(--accent-from);width:0%;transition:width .1s ease-out}
+.loader-meta{display:flex;justify-content:space-between;font-size:.75rem;font-weight:500;text-transform:uppercase;letter-spacing:.05em;color:rgba(255,255,255,.45)}
+.loader-meta span:last-child{font-variant-numeric:tabular-nums;color:rgba(255,255,255,.8)}
+
+/* sign in shell */
+.signin{position:relative;z-index:1;background:var(--background);display:flex;flex-direction:column;min-height:100vh}
+.signin-bg{position:absolute;inset:0;z-index:0;overflow:hidden}
+.signin-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.08}
+.signin-grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr;min-height:100vh}
+.signin-left{display:flex;flex-direction:column;justify-content:center;min-height:100vh;padding-block:5rem 5rem}
+.signin-right{position:relative;z-index:10;display:flex;flex-direction:column;justify-content:center;min-height:100vh}
+@media (min-width:640px){
+  .signin-bg img{object-position:top center;opacity:.14}
+  .signin-left{padding-block:7.5rem}
+  .signin-right{min-height:100lvh}
+}
+@media (min-width:1024px){
+  .signin-grid{grid-template-columns:1fr 1fr;gap:0;padding-inline:0;align-items:center}
+  .signin-left{padding-inline:2rem}
+  .signin-right{flex:1;max-width:28rem;padding-inline:2rem}
+}
+
+.signin-brand{display:flex;align-items:center;gap:.5rem;font-weight:600;font-size:1.125rem;letter-spacing:-.01em}
+.signin-brand .i{width:1.25rem;height:1.25rem;color:var(--accent)}
+.signin-kicker{margin-top:1.5rem;display:inline-flex;align-items:center;gap:.5rem;font-size:.875rem;font-weight:500;color:rgba(10,26,43,.6)}
+.signin-kicker::before{content:"";width:.375rem;height:.375rem;border-radius:var(--radius-pill);background:rgba(10,26,43,.5);flex:none}
+.signin-h1{font-size:1.75rem;font-weight:600;letter-spacing:-.015em;line-height:1.1;margin-top:1rem;max-width:26ch}
+.signin-copy{margin-top:1rem;font-size:.875rem;color:rgba(10,26,43,.55);max-width:32ch}
+.signin-actor{margin-top:2rem;display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.signin-caption{font-size:.875rem;font-weight:500;color:rgba(10,26,43,.6)}
+.signin-actor .i{width:.875rem;height:.875rem;color:var(--accent)}
+
+.signin-card{position:relative;width:100%;max-width:38rem}
+.signin-card .accent{width:100%;height:1px;background:linear-gradient(to right,var(--accent-from),var(--accent-to));position:absolute;top:1.25rem;left:1.25rem;opacity:0}
+@media (min-width:640px){.signin-card .accent{opacity:1}}
+
+.form-face{display:flex;flex-direction:column;gap:2rem;padding-block:2rem 1.75rem 1.75rem;border-radius:var(--radius-card-sm);background:var(--surface)}
+.form-row{display:flex;flex-direction:column;gap:.375rem}
+.field{display:flex;flex-direction:column;gap:.375rem}
+.control{width:100%;border:1px solid var(--line);background:var(--background);border-radius:var(--radius-control);padding:.875rem 1rem;font-size:.875rem;font-family:inherit;color:#111;outline:none;transition:border-color .3s,background .3s}
+.control:focus{border-color:rgba(10,26,43,.3);background:var(--surface)}
+.password-row{display:flex;align-items:center;justify-content:space-between;gap:.75rem;position:relative}
+.password-row input{padding-right:3rem}
+.show-pwd{display:inline-flex;align-items:center;gap:.4rem;position:absolute;right:1rem;top:50%;transform:translateY(-50%);background:none;border:none}
+.show-pwd .i{transition:transform .3s var(--ease-snap)}
+
+.divider{display:flex;align-items:center;gap:1rem;color:rgba(10,26,43,.45);font-size:.75rem;font-weight:500}
+.divider .i{width:.5rem;height:.5rem}
+
+.role-list{display:flex;flex-wrap:wrap;gap:.5rem}
+.role-list span{padding:.375rem .75rem;border:1px solid var(--line);border-radius:var(--radius-pill);background:var(--background);font-size:.8125rem;font-weight:500;color:rgba(10,26,43,.7)}
+.role-desc{font-size:.8125rem;line-height:1.5;color:rgba(10,26,43,.55)}
+
+.submit-btn{display:flex;align-items:center;justify-content:center;min-height:3.25rem;border-radius:var(--radius-pill);padding-inline:2rem;font-weight:500;font-size:.875rem;letter-spacing:.01em;transition:transform .35s var(--ease-snap)}
+.submit-btn .pill-inner{display:inline-flex;align-items:center;gap:.5rem}
+.submit-arrow{padding-inline:2.5rem}
+.submit-arrow .arrow-ico{transition:transform .35s var(--ease-snap)}
+@media (hover:hover){
+  .submit-btn:hover .pill-inner{transform:scale(1.03)}
+  .submit-arrow:hover .arrow-ico.right{transform:translate(3px,0)}
+  .submit-arrow:hover .arrow-ico.up{transform:translate(2px,-2px)}
+}
+
+.error-msg{display:none;align-items:center;gap:.5rem;color:#b3261e;background:rgba(179,38,30,.06);border:1px solid rgba(179,38,30,.2);border-radius:var(--radius-control);padding:.5rem 1rem;font-size:.8125rem;font-weight:500}
+.error-msg.show{display:flex}
+.error-msg .i{width:1rem;height:1rem;color:#b3261e}
+
+.state-line{display:none;margin-top:2rem;flex-direction:column;align-items:center;gap:.75rem;text-align:center}
+.state-line.show{display:flex}
+.state-line .badge{width:3rem;height:3rem;display:grid;place-items:center;border-radius:var(--radius-pill);background:var(--ink);color:var(--accent-from);font-size:1.25rem}
+.state-line h3{font-size:1.125rem;font-weight:600;letter-spacing:-.01em}
+.state-line p{max-width:30ch;font-size:.8125rem;color:rgba(10,26,43,.55)}
+
+.back-row{display:flex;align-items:center;gap:.5rem;font-size:.75rem;color:rgba(10,26,43,.5);margin-top:1.5rem;justify-content:center}
+.back-row a{text-decoration:underline;text-underline-offset:2px}
+
+[hidden]{display:none !important}
+
+/* desk styles */
+.desk{display:flex;flex-direction:column;position:relative;background:var(--background);flex:1;min-height:100vh;overflow-x:hidden}
+.desk.signedout{display:none}
+
+.desk-chrome{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;width:100%;padding-block:.875rem;border-bottom:1px solid var(--line)}
+.desk-brand{display:flex;align-items:center;gap:.5rem;font-size:.95rem;font-weight:600}
+.desk-brand .i{width:1.1rem;height:1.1rem;color:var(--accent)}
+.desk-tag{margin-left:.6rem;margin-right:.5rem;padding:.125rem .375rem;border-radius:var(--radius-pill);background:var(--surface);font-size:.6875rem;font-weight:500;text-transform:uppercase;letter-spacing:.025em;color:rgba(10,26,43,.55)}
+.desk-title{font-size:1rem;font-weight:500;letter-spacing:-.01em}
+.desk-title .muted{color:var(--muted);font-weight:400}
+.desk-meta{display:flex;align-items:center;gap:.5rem;font-size:.75rem;color:rgba(10,26,43,.45);font-variant-numeric:tabular-nums}
+.desk-meta .i{width:.75rem;height:.75rem}
+.desk-user{display:flex;align-items:center;gap:.5rem;border:1px solid var(--line);border-radius:var(--radius-pill);padding:.25rem .5rem .25rem .875rem;cursor:pointer;background:var(--surface)}
+.desk-user .dot{width:.75rem;height:.75rem;border-radius:50%;background:var(--muted)}
+.desk-user .name{font-size:.75rem;font-weight:500;color:rgba(10,26,43,.7)}
+.desk-nav{display:flex;flex-direction:column;gap:.625rem;padding-block:1.5rem;width:100%;padding-inline:1.5rem;border-block:1px solid var(--line)}
+@media (min-width:640px){.desk-nav{flex-direction:row;align-items:center;flex-wrap:wrap;gap:.5rem 1rem;padding-block:1rem 1rem 1rem 0}}
+
+.ribbon{display:inline-flex;align-items:center;gap:.625rem;padding:.5rem 1rem;border-radius:var(--radius-pill);font-size:.875rem;font-weight:500;text-align:left;transition:background .3s,transform .35s var(--ease-snap);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ribbon .i{width:.875rem;height:.875rem;color:var(--accent)}
+.ribbon:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--radius-pill)}
+@media (hover:hover){.ribbon:hover{transform:translateY(-2px)}}
+@media (hover:hover) and (min-width:0){.ribbon:hover{background:var(--surface)}}
+
+.desk-actions{display:flex;align-items:center;gap:.5rem;padding-block:.875rem}
+.btn-pill{display:inline-flex;align-items:center;gap:.5rem;border-radius:var(--radius-pill);font-size:.875rem;font-weight:500;padding:.5rem 1rem;transition:transform .35s var(--ease-snap),background .3s}
+.btn-pill .i{width:.875rem;height:.875rem}
+.btn-ghost{border:1px solid rgba(10,26,43,.12);background:var(--surface);color:111}
+.btn-accent{background:var(--accent);color:#fff}
+.btn-accent .i{color:#fff}
+.btn-ghost:hover{background:var(--surface-2)}
+.btn-accent:hover{transform:translateY(-1px)}
+@media (hover:hover) and (min-width:0){.btn-accent:hover{transform:translateY(-2px)}}
+
+.desk-body{display:flex;flex-direction:column;gap:1.5rem;padding:1.5rem;width:100%;max-width:100%}
+.desk-menu{flex:1 1 auto;min-width:0;width:100%;display:flex;flex-direction:column;gap:1.5rem}
+@media (min-width:640px){.desk-body{flex-direction:row;gap:1.5rem;padding:2.5rem}}
+
+.heading-row{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.heading-row h3{font-size:1.25rem;font-weight:600;letter-spacing:-.015em;line-height:1.15}
+.heading-row .sub{font-size:.8125rem;color:var(--muted);margin-top:.25rem}
+.heading-row .ctl{margin-top:.25rem}
+
+.tile-grid{display:grid;grid-template-columns:1fr;gap:1rem}
+.tile{min-height:9rem;padding:1.25rem;border-radius:var(--radius-card-sm);border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;justify-content:space-between;transition:transform .4s var(--spring),box-shadow .4s}
+.tile .cap{font-size:.75rem;font-weight:500;text-transform:uppercase;letter-spacing:.025em;color:var(--muted);margin-bottom:.25rem}
+.tile h4{font-size:1.125rem;font-weight:500;letter-spacing:-.01em;line-height:1.3}
+.tile .muted{font-size:.8125rem;color:var(--muted);line-height:1.5;font-weight:400}
+.tile .facts{position:absolute;right:.75rem;bottom:.75rem;font-size:.6875rem;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right;max-width:10ch}
+@media (min-width:640px){
+  .tile-grid{grid-template-columns:repeat(2,1fr);gap:1rem}
+  .tile{min-height:11rem;padding:1.5rem}
+  .tile .facts{display:none}
+}
+@media (min-width:1024px){.tile-grid{grid-template-columns:repeat(4,1fr);gap:1.25rem}}
+
+.tile-head{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
+.tile-id{width:2.25rem;height:2.25rem;display:grid;place-items:center;background:var(--ink);color:#fff;border-radius:var(--radius-pill);font-size:1rem;font-weight:700}
+.tile-edit{min-width:1.875rem;height:1.875rem;display:grid;place-items:center;border-radius:var(--radius-pill);border:1px solid var(--line);background:var(--background);color:rgba(10,26,43,.5);transition:border-color .3s,color .3s}
+.tile-edit:hover{border-color:rgba(10,26,43,.3);color:#111}
+@media (hover:hover){.tile:hover{transform:translateY(-4px) scale(1.01)}}
+
+.muted{color:var(--muted)}
+.tr{font-weight:600}
+
+.empty{font-size:.875rem;color:var(--muted);padding:1.5rem;border:1px dashed var(--line);border-radius:var(--radius-card-sm);background:var(--surface)}
+
+table.plain{width:100%;border-collapse:collapse;font-size:.8125rem;color:rgba(10,26,43,.6)}
+table.plain thead th{text-align:left;padding:.5rem .75rem;font-weight:500;text-transform:uppercase;letter-spacing:.025em;font-size:.6875rem;color:var(--muted);border-bottom:1px solid var(--line)}
+table.plain tbody td{padding:.5rem .75rem;border-bottom:1px solid var(--line)}
+table.plain tbody tr:last-child td{border-bottom:none}
+table.plain .num{font-variant-numeric:tabular-nums;font-weight:500}
+table.plain .act{display:inline-flex;gap:.375rem;padding:.25rem .5rem;border-radius:var(--radius-pill);border:1px solid var(--line);font-size:.75rem;text-decoration:underline;text-underline-offset:2px;transition:border-color .3s,color .3s}
+table.plain .act:hover{border-color:rgba(10,26,43,.35);color:#111}
+@media (min-width:640px){table.plain{font-size:.875rem}}
+@media (min-width:1024px){table.plain{font-size:1rem}}
+
+.stagger-line{display:flex;flex-direction:column;gap:1rem}
+.stagger-line span{display:block;opacity:0;transform:translateY(20px);transition:opacity .9s var(--ease-out),transform .9s var(--ease-out);font-size:.8125rem}
+.stagger-line span.in{opacity:1;transform:none}
+.stagger-line .lbl{font-size:.75rem;font-weight:500;text-transform:uppercase;letter-spacing:.025em;color:var(--muted)}
+.stagger-line .meta{font-size:.6875rem;color:var(--subtle);font-variant-numeric:tabular-nums}
+
+.log{font-size:.75rem;color:var(--subtle);font-variant-numeric:tabular-nums}
+
+@media (prefers-contrast: more){
+  .control{border-color:#000}
+  .submit-btn{border:2px solid #000}
+}
+
+@media (forced-colors: active){
+  .control{border:2px solid Highlight}
+  .submit-btn{border:2px solid Highlight}
+}
+
+/* dialog */
+.desk-notice{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:1.25rem;background:rgba(10,26,43,.45);backdrop-filter:blur(4px)}
+.desk-notice-card{background:var(--surface);border-radius:var(--radius-card-sm);border:1px solid var(--line);padding:1.5rem;max-width:26rem;display:flex;flex-direction:column;gap:.75rem}
+.desk-notice-card.wide{max-width:36rem;max-height:88vh;overflow:auto}
+.desk-notice-card h3{font-size:1.125rem;font-weight:600;letter-spacing:-.01em}
+.desk-notice-card p{font-size:.875rem;color:var(--muted);line-height:1.55}
+.desk-notice-card .btn-pill{align-self:flex-start;margin-top:.25rem}
+.detail-list{display:grid;gap:.45rem;font-size:.875rem}
+.detail-list div{display:flex;gap:1rem;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:.4rem}
+.detail-list dt{color:var(--muted);flex:0 0 auto}
+.detail-list dd{text-align:right;overflow-wrap:anywhere}
+
+/* forms, search, small actions */
+.form-grid{display:grid;grid-template-columns:1fr;gap:.875rem}
+@media (min-width:640px){.form-grid{grid-template-columns:1fr 1fr}.form-grid .wide{grid-column:1/-1}}
+.form-label{display:block;font-size:.75rem;font-weight:500;text-transform:uppercase;letter-spacing:.025em;color:var(--muted);margin-bottom:.375rem}
+textarea.control{min-height:4.25rem;resize:vertical}
+select.control{appearance:none;background-image:linear-gradient(45deg,transparent 50%,rgba(10,26,43,.5) 50%),linear-gradient(135deg,rgba(10,26,43,.5) 50%,transparent 50%);background-position:calc(100% - 16px) calc(50% + 3px),calc(100% - 11px) calc(50% + 3px);background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:2rem}
+select.control.slim{width:auto;min-width:9rem;padding:.3rem 1.75rem .3rem .5rem;font-size:.8125rem}
+.search-row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.search-row .control{max-width:20rem}
+.row-actions{display:inline-flex;gap:.375rem;flex-wrap:wrap;align-items:center}
+.mini{font-size:.75rem;font-weight:500;padding:.3rem .625rem;border-radius:var(--radius-pill);border:1px solid var(--line);background:var(--surface);white-space:nowrap;transition:border-color .3s,color .3s}
+.mini:hover{border-color:rgba(10,26,43,.35);color:#111}
+.badge-state{display:inline-flex;padding:.125rem .5rem;border-radius:var(--radius-pill);background:var(--surface-2);font-size:.75rem;font-weight:500;color:rgba(10,26,43,.7);white-space:nowrap}
+.desk-toast{position:fixed;left:50%;bottom:1.5rem;transform:translateX(-50%);z-index:120;background:var(--ink);color:#fff;padding:.625rem 1.125rem;border-radius:var(--radius-pill);font-size:.8125rem;box-shadow:0 10px 30px rgba(10,26,43,.28)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* wide lists, paging, follow-up cards, small screens */
+.table-wrap{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:var(--radius-card-sm)}
+.table-wrap table{min-width:42rem}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;font-size:.8125rem;color:var(--muted);margin-top:.25rem}
+.mini[disabled]{opacity:.4;cursor:not-allowed}
+.mini.danger{color:#b3261e;border-color:rgba(179,38,30,.25)}
+.wa{display:inline-flex;align-items:center;gap:.25rem;color:var(--accent);border:1px solid rgba(21,122,82,.3);background:rgba(21,122,82,.06);border-radius:var(--radius-pill);padding:.15rem .5rem;font-size:.75rem;font-weight:500;white-space:nowrap}
+.filter-row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.filter-row .control{width:auto;min-width:9rem;padding:.45rem .75rem;font-size:.8125rem}
+.field-note{font-size:.75rem;color:var(--muted);line-height:1.5}
+.attn{display:grid;grid-template-columns:1fr;gap:.75rem}
+@media (min-width:640px){.attn{grid-template-columns:repeat(2,1fr)}}
+.attn-card{border:1px solid var(--line);border-radius:var(--radius-card-sm);padding:1rem;background:var(--surface)}
+.attn-card .n{font-size:1.5rem;font-weight:600;line-height:1.1}
+.attn-card .t{font-size:.8125rem;color:var(--muted);margin-top:.25rem}
+.attn-list{margin-top:.5rem;display:flex;flex-direction:column;gap:.35rem}
+.attn-list button{text-align:left;font-size:.8125rem;color:rgba(10,26,43,.7);text-decoration:underline;text-underline-offset:2px}
+.msg-text{white-space:pre-line;line-height:1.65;overflow-wrap:anywhere}
+.pick-list{display:flex;flex-direction:column;gap:.5rem}
+.pick-list button{text-align:left;border:1px solid var(--line);background:var(--background);border-radius:var(--radius-control);padding:.625rem .875rem;font-size:.875rem}
+.pick-list button:hover{border-color:rgba(10,26,43,.35)}
+@media (max-width:639px){
+  .desk-chrome{flex-wrap:wrap;gap:.5rem}
+  .desk-nav{overflow-x:auto;flex-direction:row;flex-wrap:nowrap;gap:.4rem;padding:1rem}
+  .desk-nav .ribbon{padding:.45rem .75rem;font-size:.8125rem}
+  .desk-body{padding:1rem}
+  .desk-actions{flex-wrap:wrap}
+  .desk-notice-card{max-height:92vh}
+  .heading-row h3{font-size:1.1rem}
+  .form-grid{grid-template-columns:1fr}
+  .table-wrap{margin-inline:-.25rem}
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#signinForm">Skip to sign-in</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="logo" viewBox="0 0 48 48"><path fill="currentColor" d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"/></symbol>
+  <symbol id="dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v6M12 13.75l-3 1.6"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M3 21c0-4.7 4-8.5 9-8.5s9 3.8 9 8.5"/></symbol>
+  <symbol id="folder" viewBox="0 0 24 24"><path d="M4 6h4l2 4 2-6 4 8 2-3h2"/><path d="M4 6V4h16v2"/></symbol>
+  <symbol id="clip" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6" rx="1"/><path d="M9 12h6M8 16c-1.3 1.5-2 4-2 6.5H20c0-2.5-1.6-5-2-6.5"/></symbol>
+  <symbol id="rename" viewBox="0 0 24 24"><path d="M4 6h16M8 12h12M8 16h8M4 8h4"/></symbol>
+  <symbol id="settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><path d="M12 2.75c-4.4 0-8 2.5-8 5.75S7.6 14.3 12 14.3 20 11.5 20 6.75 16.4 2.75 12 2.75z"/></symbol>
+  <symbol id="chart" viewBox="0 0 24 24"><rect x="3" y="11" width="4" height="8" rx="1"/><rect x="10" y="7" width="4" height="12" rx="1"/><rect x="17" y="3" width="4" height="16" rx="1"/><path d="M3 19h18"/></symbol>
+  <symbol id="team" viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="3"/><path d="M4 20c1.2-4 7.4-4 3.7-1.3A6.3 6.3 0 0 1 12 16a4.6 4.6 0 0 1 3.1-1.8c3.9-2.7 3.7-3 3.7-1.3"/></symbol>
+  <symbol id="file" viewBox="0 0 24 24"><path d="M4 4h8v16H4z"/><path d="M14 4h6v4h-6z"/><path d="M11 13l4 4 4-4"/><path d="M15 13h3v2"/></symbol>
+  <symbol id="inbox" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 4V3a3 3 0 0 1 3-3h9a3 3 0 0 1 3 3v1"/></symbol>
+  <symbol id="bell" viewBox="0 0 24 24"><path d="M6 8c-2.5 1.3-3 4.3-3 6.2 0 4.9 3.6 8.8 8.5 8.8s8.5-3.9 8.5-8.8c0-1.9-.5-4.9-3-6.2M12 2v2m0 14v2"/><path d="M9.5 4V2.5"/></symbol>
+  <symbol id="home" viewBox="0 0 24 24"><path d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4M4 7h16M9 7V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4M4 12v2a2 2 0 0 0 2 2h2v2h6v-2h4a2 2 0 0 0 2-2Z"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="6" y="8" width="12" height="10" rx="1"/><path d="M9 13l4-2-2-2"/><path d="M4 8h5v10H4"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="M15 15l4 4"/></symbol>
+  <symbol id="arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="8" r="3.2"/><path d="M1 20c0-4 4-7 7-7s7 3 7 7"/><path d="M17 20c0-3.4-2.6-5.6-4.3-6.1"/></symbol>
+</svg>
+
+<!-- Loader -->
+<div class="loader" id="loader" aria-label="Loading Muhiim Staff">
+  <div class="loader-center">
+    <div class="loader-brand"><svg class="i fill" aria-hidden="true"><use href="#logo"/></svg><span>Muhiim Staff</span></div>
+    <p>Sign in to see your dashboard.</p>
+  </div>
+  <div class="loader-progress">
+    <div class="loader-track"><div class="loader-fill" id="loaderFill"></div></div>
+    <div class="loader-meta"><span>Loading</span><span id="loaderCount">000</span></div>
+  </div>
+</div>
+
+<!-- Sign in view -->
+<div class="signin" id="signinView">
+  <div class="signin-bg" aria-hidden="true">
+    <img src="assets/hero/after.jpg" alt="" />
+  </div>
+
+  <div class="signin-grid">
+    <div class="signin-left">
+      <div class="signin-brand"><svg class="i fill" aria-hidden="true"><use href="#logo"/></svg>Muhiim</div>
+      <p class="signin-kicker">Staff portal</p>
+      <h1 class="signin-h1">Sign in to the staff dashboard.</h1>
+      <p class="signin-copy">Daily status, client and staff records, and the work that gets reported to your team.</p>
+      <div class="signin-actor">
+        <div>
+          <p class="signin-caption">Your roles: Manager, Receptionist, and Operations Coordinator.</p>
+        </div>
+        <p class="signin-actor"><svg class="i thin" aria-hidden="true"><use href="#team"/></svg></p>
+      </div>
+    </div>
+
+    <div class="signin-right">
+      <div class="signin-card" id="signinCard">
+        <svg class="accent" aria-hidden="true" focusable="false" d=""/>
+        <div class="form-face" id="signinCardFace">
+          <div class="form-row">
+            <div class="role-list" aria-label="Staff roles">
+              <span>Manager</span><span>Receptionist</span><span>Operations coordinator</span>
+            </div>
+            <p class="role-desc">Use the account your manager created for you. Each account opens only its own part of the desk.</p>
+          </div>
+
+          <div class="field" id="signinField">
+            <label for="signinUser" class="cap">Username</label>
+            <input class="control" id="signinUser" name="username" type="text" autocomplete="username" placeholder="muhim.manager" spellcheck="false" autocapitalize="none"/>
+          </div>
+
+          <div class="field" id="passwordField">
+            <label for="signinPassword" class="cap">Password</label>
+            <div class="password-row">
+              <input class="control" id="signinPassword" name="password" type="password" autocomplete="current-password"/>
+              <button type="button" class="show-pwd" id="showPassword" aria-label="Show password"><svg class="i" aria-hidden="true"><use href="#dot"/></svg></button>
+            </div>
+          </div>
+
+          <div class="divider"><span class="i" aria-hidden="true"><use href="#copy"/></span><span>Keep your password to yourself</span></div>
+
+          <button type="submit" form="signinForm" class="submit-btn submit-arrow pill-dark" id="signinSubmit">
+            <span class="pill-inner"><span id="submitLabel">Sign in</span><span class="pill-badge"><svg class="i arrow-ico up" aria-hidden="true"><use href="#arrow-up"/></svg></span></span>
+          </button>
+
+          <div class="error-msg" id="signinError" role="alert"><span class="i" aria-hidden="true"><use href="#x"/></span>            <span id="signinErrorText">Couldn't sign you in. Check your username and password, then try again.</span></div>
+
+          <div class="state-line" id="signinState">
+            <div class="badge"><svg class="i fill" aria-hidden="true"><use href="#logo"/></svg></div>
+            <h3 id="stateHeading">Signed in</h3>
+            <p id="stateBody">Opening your dashboard…</p>
+          </div>
+
+          <div class="back-row">
+            <a href="#" id="backToPublic">Back to public site</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Staff forms -->
+<form id="signinForm" novalidate></form>
+
+<!-- Desk shell (hidden until signed in) -->
+<div class="desk signedout" id="deskShell">
+  <div class="desk-chrome">
+    <div class="desk-brand">
+      <svg class="i fill" aria-hidden="true"><use href="#logo"/></svg>Muhiim
+      <span class="desk-tag" id="deskTag">Staff portal</span>
+    </div>
+    <div class="desk-title">Staff desk</div>
+    <div class="desk-meta">
+      <svg class="i" aria-hidden="true"><use href="#clock"/></svg>
+      <span id="deskClock">--:--</span>
+    </div>
+    <div class="desk-user" id="deskUser" role="button" tabindex="0" aria-label="Sign out">
+      <span class="dot" id="deskAvatar"></span>
+      <span class="name" id="deskUserName">Staff</span>
+      <svg class="i" aria-hidden="true"><use href="#user"/></svg>
+    </div>
+  </div>
+
+  <div class="desk-nav" id="deskNav">
+    <button type="button" class="ribbon" data-desk="panel" aria-current="true"><svg class="i" aria-hidden="true"><use href="#home"/></svg><span class="desk-label">Overview</span></button>
+    <button type="button" class="ribbon" data-desk="staff"><svg class="i" aria-hidden="true"><use href="#people"/></svg><span class="desk-label">Staff</span></button>
+    <button type="button" class="ribbon" data-desk="clients"><svg class="i" aria-hidden="true"><use href="#folder"/></svg><span class="desk-label">Clients</span></button>
+    <button type="button" class="ribbon" data-desk="jobs"><svg class="i" aria-hidden="true"><use href="#clip"/></svg><span class="desk-label">Jobs</span></button>
+    <button type="button" class="ribbon" data-desk="messages" id="ribbonMessages"><svg class="i" aria-hidden="true"><use href="#bell"/></svg><span class="desk-label">Messages</span></button>
+    <button type="button" class="ribbon" data-desk="projects" id="ribbonProjects"><svg class="i" aria-hidden="true"><use href="#folder"/></svg><span class="desk-label">Projects</span></button>
+    <button type="button" class="ribbon" data-desk="stock" id="ribbonStock"><svg class="i" aria-hidden="true"><use href="#clip"/></svg><span class="desk-label">Stock</span></button>
+    <button type="button" class="ribbon" data-desk="reports"><svg class="i" aria-hidden="true"><use href="#chart"/></svg><span class="desk-label">Reports</span></button>
+    <button type="button" class="ribbon" data-desk="team" id="ribbonTeam" hidden><svg class="i" aria-hidden="true"><use href="#team"/></svg><span class="desk-label">Team</span></button>
+  </div>
+
+  <div class="desk-body" id="deskBody">
+    <!-- menu slots -->
+    <div class="desk-menu" id="deskMenuHome"></div>
+    <div class="desk-menu" id="deskMenuStaff" style="display:none"></div>
+    <div class="desk-menu" id="deskMenuClients" style="display:none"></div>
+    <div class="desk-menu" id="deskMenuJobs" style="display:none"></div>
+    <div class="desk-menu" id="deskMenuMessages" style="display:none"></div>
+    <div class="desk-menu" id="deskMenuProjects" style="display:none"></div>
+    <div class="desk-menu" id="deskMenuStock" style="display:none"></div>
+    <div class="desk-menu" id="deskMenuReports" style="display:none"></div>
+    <div class="desk-menu" id="deskMenuTeam" style="display:none"></div>
+  </div>
+
+  <div class="desk-actions">
+    <button type="button" class="btn-pill btn-ghost" id="deskSearch"><svg class="i" aria-hidden="true"><use href="#search"/></svg>Search</button>
+    <button type="button" class="btn-pill btn-ghost" id="deskNotif"><svg class="i" aria-hidden="true"><use href="#bell"/></svg>Alerts</button>
+    <button type="button" class="btn-pill btn-accent" data-new-job><svg class="i" aria-hidden="true"><use href="#clip"/></svg><span class="desk-label">New job</span></button>
+  </div>
+</div>
+
+<!-- Refresh -->
+<div class="fresh" id="freshChip"><svg class="i" aria-hidden="true"><use href="#clock"/></svg><span id="freshLabel">Refreshes every 30s</span></div>
+
+<script type="importmap">
+{ "imports": { "lenis": "https://unpkg.com/lenis@1.3.23/dist/lenis.mjs" } }
+</script>
+<script type="module">
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+/* ---------- adaptive grid ---------- */
+const FONT_BASE = 16, baseWidth = 1920, coef = 0.6666;
+function applyAdaptiveGrid(){
+  const w = window.innerWidth;
+  const widthReduction = ((baseWidth - w) / baseWidth) * 100;
+  const size = FONT_BASE - (FONT_BASE * (widthReduction * coef)) / 100;
+  if (size > FONT_BASE) document.documentElement.style.fontSize = size + 'px';
+  else document.documentElement.style.removeProperty('font-size');
+}
+applyAdaptiveGrid();
+addEventListener('resize', applyAdaptiveGrid);
+
+/* ---------- smooth scroll ---------- */
+let lenis = null;
+import('lenis').then(mod => {
+  const Lenis = mod.default || mod.Lenis;
+  lenis = new Lenis({ smoothWheel: true });
+  function raf(t){ lenis.raf(t); requestAnimationFrame(raf); }
+  requestAnimationFrame(raf);
+}).catch(err => {
+  console.warn('Smooth scroll unavailable:', err);
+});
+
+/* ---------- clock ---------- */
+function tickClock(){
+  const now = new Date();
+  const h = now.getHours() % 12 || 12;
+  const m = String(now.getMinutes()).padStart(2, '0');
+  const time = h + ':' + m + (now.getHours() >= 12 ? 'pm' : 'am');
+  $('#deskClock').textContent = time;
+}
+tickClock();
+setInterval(tickClock, 1000);
+
+/* ---------- loader ---------- */
+const loader = $('#loader');
+function stopScroll(){
+  if (lenis) lenis.stop();
+  const d = document.documentElement;
+  d.style.position = 'relative';
+  d.style.overflow = 'hidden';
+  d.style.height = '100%';
+}
+function startScroll(){
+  if (lenis) lenis.start();
+  const d = document.documentElement;
+  d.style.removeProperty('position');
+  d.style.removeProperty('overflow');
+  d.style.removeProperty('height');
+}
+const FILL_MS = 1300;
+const t0 = performance.now();
+const easeInOutCubic = t => t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+let counterDone = false;
+function countTick(now){
+  const p = Math.min(1, (now - t0) / FILL_MS);
+  const val = Math.round(easeInOutCubic(p) * 100);
+  $('#loaderFill').style.width = val + '%';
+  $('#loaderCount').textContent = String(val).padStart(3, '0');
+  if (p < 1) requestAnimationFrame(countTick);
+  else finishLoader();
+}
+requestAnimationFrame(countTick);
+function finishLoader(){
+  if (counterDone) return;
+  counterDone = true;
+  loader.classList.add('exit');
+  setTimeout(() => {
+    startScroll();
+    if (loader.parentNode) loader.remove();
+  }, 820);
+}
+
+/* ---------- reveal ---------- */
+function reveal(el, delay){
+  el.style.transitionDelay = delay + 'ms';
+  el.classList.add('in');
+  const stagger = +(el.dataset.stagger || 0);
+  const lineSpans = $$('.line > span', el);
+  if (lineSpans.length && (stagger || el.classList.contains('lines'))){
+    lineSpans.forEach((s, i) => s.style.transitionDelay = (delay + i * (stagger || 0)) + 'ms');
+  }
+}
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    reveal(el, +(el.dataset.delay || 0));
+    io.unobserve(el);
+  });
+}, { threshold: 0.15, rootMargin: '0px 0px -5% 0px' });
+$$('.rv').forEach(el => io.observe(el));
+
+/* ---------- api ---------- */
+const state = {
+  me: null, view: 'panel', fees: { currency: 'USD', employee: 10, placementMin: 30, placementMax: 50 },
+  employees: [], employers: [], jobs: [], staff: [], invoices: [], categories: [], enquiries: [], idleMinutes: 30,
+  tz: 'Africa/Mogadishu', todayISO: '',
+  page: { staff: 1, clients: 1, jobs: 1, messages: 1, projects: 1, stock: 1, payments: 1, invoices: 1, expenses: 1, audit: 1 },
+  q: { staff: '', clients: '', jobs: '', messages: '', projects: '', stock: '', audit: '' },
+  filter: { staff: '', clients: '', jobs: '', messages: '', projects: '', stock: '', payments: '', invoices: '', expenses: '', audit: '' }
+};
+
+const ROLE_TAG = { manager: 'Manager', receptionist: 'Receptionist', operations: 'Operations' };
+const ROLE_FULL = { manager: 'Manager', receptionist: 'Receptionist', operations: 'Operations coordinator' };
+
+const LABELS = {
+  new_applicant: 'New applicant', documents_pending: 'Documents pending',
+  verification_in_progress: 'Verification in progress', verified: 'Verified',
+  available: 'Available for work', matched: 'Matched', interview: 'Interview scheduled',
+  placed: 'Placed', working: 'Working', unavailable: 'Unavailable',
+  suspended: 'Suspended', archived: 'Archived', notice: 'On notice',
+  new: 'New', matching: 'Matching', cancelled: 'Cancelled', read: 'Read', done: 'Done',
+  active: 'Active', paused: 'Paused', closed: 'Closed',
+  unpaid: 'Unpaid', paid: 'Paid',
+  cash: 'Cash', mobile_money: 'Mobile money', bank: 'Bank transfer',
+  not_checked: 'Not checked', pending: 'Pending', rejected: 'Rejected',
+  new_enquiry: 'New enquiry', inspection: 'Inspection scheduled', quotation: 'Quotation sent',
+  awaiting_approval: 'Awaiting approval', approved: 'Approved', team_assigned: 'Team assigned',
+  in_progress: 'In progress', quality_check: 'Quality check', completed: 'Completed',
+  payment_pending: 'Payment pending', partial: 'Part paid', voided: 'Cancelled',
+  purchase: 'Purchase', received: 'Stock received', issued: 'Stock issued', project_use: 'Used on project',
+  adjust: 'Count correction', opening: 'Opening stock', draft: 'Draft', scheduled: 'Scheduled',
+  ended: 'Ended', email: 'Email'
+};
+
+function esc(v){
+  return String(v === null || v === undefined ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function label(k){ return LABELS[k] || (k ? String(k) : '—'); }
+function money(v){
+  try {
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency: state.fees.currency || 'USD', maximumFractionDigits: 2 }).format(Number(v) || 0);
+  } catch {
+    return '$' + (Number(v) || 0).toFixed(2);
+  }
+}
+function shortDate(v){
+  if (!v) return '—';
+  const d = new Date(v.length <= 10 ? v + 'T00:00:00' : v);
+  if (isNaN(d)) return v;
+  return d.toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+function clockTime(v){
+  if (!v) return '—';
+  const d = new Date(v);
+  if (isNaN(d)) return v;
+  return d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+}
+
+class ApiError extends Error {
+  constructor(message, status, data){ super(message); this.status = status || 0; this.data = data || null; }
+}
+
+async function api(path, opts = {}){
+  const init = { method: opts.method || 'GET', credentials: 'same-origin', headers: {} };
+  if (opts.body !== undefined){
+    init.headers['Content-Type'] = 'application/json';
+    init.body = JSON.stringify(opts.body);
+  }
+  let res;
+  try {
+    res = await fetch('/api' + path, init);
+  } catch {
+    throw new ApiError('The server is not reachable. Check your connection.');
+  }
+  let data = {};
+  try { data = await res.json(); } catch { /* empty body */ }
+  if (res.status === 401){
+    if (state.me) sessionEnded();
+    throw new ApiError('Your session ended. Sign in again.');
+  }
+  if (!res.ok) throw new ApiError(data.error || 'The server refused the request.', res.status, data);
+  return data;
+}
+
+/* ---------- sign in ---------- */
+const signinView = $('#signinView');
+const signinForm = $('#signinForm');
+const signinUser = $('#signinUser');
+const signinPassword = $('#signinPassword');
+const signinSubmit = $('#signinSubmit');
+const submitLabel = $('#submitLabel');
+const signinError = $('#signinError');
+const signinErrorText = $('#signinErrorText');
+const signinState = $('#signinState');
+const stateHeading = $('#stateHeading');
+const stateBody = $('#stateBody');
+
+function showSigninError(text){
+  signinErrorText.textContent = text;
+  signinError.classList.add('show');
+  signinState.classList.remove('show');
+  submitLabel.textContent = 'Sign in';
+  signinSubmit.disabled = false;
+}
+
+function clearSigninError(){
+  signinError.classList.remove('show');
+}
+
+function busy(on, text){
+  signinSubmit.disabled = on;
+  submitLabel.textContent = on ? (text || 'Signing in…') : 'Sign in';
+}
+
+async function doSignIn(){
+  clearSigninError();
+  const username = signinUser.value.trim();
+  const password = signinPassword.value;
+  if (!username){
+    showSigninError('Enter your username.');
+    signinUser.focus();
+    return;
+  }
+  if (!password){
+    showSigninError('Enter your password.');
+    signinPassword.focus();
+    return;
+  }
+  busy(true);
+  try {
+    const data = await api('/login', { method: 'POST', body: { username, password } });
+    state.me = data.user;
+    stateHeading.textContent = 'Signed in';
+    stateBody.textContent = 'Opening your desk as ' + ROLE_FULL[data.user.role] + '.';
+    signinState.classList.add('show');
+    submitLabel.textContent = 'Signed in';
+    await loadMe();
+    setTimeout(() => {
+      showDesk(data.user);
+      signinPassword.value = '';
+      signinState.classList.remove('show');
+      busy(false);
+    }, 700);
+  } catch (err){
+    showSigninError(err.message);
+  }
+}
+
+signinForm.addEventListener('submit', e => { e.preventDefault(); doSignIn(); });
+signinSubmit.addEventListener('click', e => { e.preventDefault(); doSignIn(); });
+
+/* show / hide password */
+const showPwdBtn = $('#showPassword');
+let pwdVisible = false;
+showPwdBtn.addEventListener('click', () => {
+  pwdVisible = !pwdVisible;
+  signinPassword.type = pwdVisible ? 'text' : 'password';
+  showPwdBtn.setAttribute('aria-label', pwdVisible ? 'Hide password' : 'Show password');
+  const icon = showPwdBtn.querySelector('svg');
+  if (icon) icon.setAttribute('class', pwdVisible ? 'i fill' : 'i');
+});
+
+async function loadMe(){
+  const me = await api('/me');
+  state.me = me.user;
+  state.fees = me.fees;
+  state.idleMinutes = me.idleMinutes || 30;
+  state.tz = me.timezone || 'Africa/Mogadishu';
+  state.todayISO = me.today || '';
+  return me.user;
+}
+
+/* ---------- desk ---------- */
+const deskNav = $('#deskNav');
+const deskBody = $('#deskBody');
+const MENUS = {
+  panel: $('#deskMenuHome'), staff: $('#deskMenuStaff'), clients: $('#deskMenuClients'),
+  jobs: $('#deskMenuJobs'), messages: $('#deskMenuMessages'),
+  projects: $('#deskMenuProjects'), stock: $('#deskMenuStock'),
+  reports: $('#deskMenuReports'), team: $('#deskMenuTeam')
+};
+
+function showDesk(user){
+  signinView.style.display = 'none';
+  $('#deskShell').classList.remove('signedout');
+  $('#deskUser').classList.add('on');
+  $('#deskUser').querySelector('.name').textContent = user.name;
+  $('#deskTag').textContent = ROLE_TAG[user.role];
+  $('#deskAvatar').textContent = (user.name || 'S').slice(0, 1).toUpperCase();
+  $('#ribbonTeam').hidden = user.role !== 'manager';
+  $('#ribbonMessages').hidden = user.role === 'operations';
+  $('#ribbonProjects').hidden = user.role === 'receptionist';
+  $('#ribbonStock').hidden = user.role === 'receptionist';
+  $('#freshLabel').textContent = 'Live data';
+  openDeskPanel('panel');
+  startRefresh();
+  lastActivity = Date.now();
+}
+
+function sessionEnded(){
+  stopRefresh();
+  $('#deskShell').classList.add('signedout');
+  signinView.style.display = '';
+  clearSigninError();
+  showSigninError('Your session ended. Sign in again.');
+  signinPassword.value = '';
+}
+
+/* ---------- builders ---------- */
+function stamp(textMeta, meta){
+  return `<div class="stagger-line rv"><span class="lbl">${esc(textMeta)}</span><span class="meta">${esc(meta)}</span></div>`;
+}
+function heading(title, sub){
+  return `<div class="heading-row"><div><h3>${esc(title)}</h3><p class="sub">${esc(sub)}</p></div></div>`;
+}
+function headingCtl(title, sub, ctl){
+  return `<div class="heading-row"><div><h3>${esc(title)}</h3><p class="sub">${esc(sub)}</p></div><div class="ctl">${ctl}</div></div>`;
+}
+function cards(list){
+  return `<div class="tile-grid">${list.map(c => `
+    <div class="tile">
+      <div class="tile-head"><span class="tile-id">${esc(c.value)}</span></div>
+      <div>
+        <p class="cap">${esc(c.label)}</p>
+        <p class="muted">${esc(c.note || '')}</p>
+      </div>
+    </div>`).join('')}</div>`;
+}
+function table(head, rows){
+  return `
+    <table class="plain">
+      <thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+      <tbody>${rows.length ? rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')
+        : `<tr><td colspan="${head.length}" class="muted">No records yet.</td></tr>`}</tbody>
+    </table>`;
+}
+function emptyNote(text){ return `<div class="empty">${esc(text)}</div>`; }
+function statusBadge(value){ return `<span class="badge-state">${esc(label(value))}</span>`; }
+
+const nowDate = new Date();
+const today = nowDate.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+
+/* ---------- panels ---------- */
+function canCreateClients(){
+  return state.me.role === 'manager' || state.me.role === 'receptionist';
+}
+
+function pagerRow(data, key){
+  if (!data) return '';
+  const page = data.page || 1, pages = data.pages || 1;
+  return `<div class="pager"><span>${data.total || 0} record(s) · page ${page} of ${pages}</span>
+    <span class="row-actions">
+      <button type="button" class="mini" data-page-key="${key}" data-page="${Math.max(1, page - 1)}"${page <= 1 ? ' disabled' : ''}>Previous</button>
+      <button type="button" class="mini" data-page-key="${key}" data-page="${Math.min(pages, page + 1)}"${page >= pages ? ' disabled' : ''}>Next</button>
+    </span></div>`;
+}
+function searchRow(panel, placeholder, statuses, extra){
+  const opts = (statuses || []).map(v => `<option value="${esc(v)}"${state.filter[panel] === v ? ' selected' : ''}>${esc(label(v))}</option>`).join('');
+  return `<div class="filter-row">
+    <input class="control" id="search-${panel}" type="search" placeholder="${esc(placeholder)}" value="${esc(state.q[panel] || '')}" aria-label="${esc(placeholder)}"/>
+    <button type="button" class="mini" data-search-go="${panel}">Search</button>
+    ${(statuses && statuses.length) ? `<select class="control slim" data-filter-panel="${panel}" aria-label="Filter by state"><option value="">All states</option>${opts}</select>` : ''}
+    ${extra || ''}
+    ${(state.q[panel] || state.filter[panel]) ? `<button type="button" class="mini" data-clear-filter="${panel}">Clear</button>` : ''}
+  </div>`;
+}
+function tableWrap(html){ return `<div class="table-wrap">${html}</div>`; }
+function waButton(phone, name){
+  const digits = String(phone || '').replace(/\D/g, '');
+  if (digits.length < 7) return '';
+  const text = encodeURIComponent('Hello ' + (name || '') + ', this is Muhiim Facility Services.');
+  return `<a class="wa" href="https://wa.me/${digits}?text=${text}" target="_blank" rel="noopener">WhatsApp</a>`;
+}
+function openDoc(type, id){
+  const w = window.open('/doc.html?type=' + encodeURIComponent(type) + '&id=' + encodeURIComponent(id), '_blank', 'noopener');
+  if (!w) toast('Please allow pop-ups to open the document.');
+}
+function quickTable(head, rows){
+  return tableWrap(`
+    <table class="plain">
+      <thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+      <tbody>${rows.length ? rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')
+        : `<tr><td colspan="${head.length}" class="muted">No records yet.</td></tr>`}</tbody>
+    </table>`);
+}
+
+async function overviewPanel(){
+  const data = await api('/overview');
+  let follow = '';
+  if (state.me.role !== 'operations'){
+    const f = await api('/followups');
+    const c = f.counts;
+    const list = arr => arr.slice(0, 4).map(m => `<button type="button" data-open-message="${m.id}">${esc(m.name)} — ${esc(m.follow_up_at ? 'due ' + shortDate(m.follow_up_at) : 'waiting ' + m.waiting_days + ' day(s)')}</button>`).join('');
+    follow = `
+      ${heading('Follow-ups requiring attention', 'Messages that need a call or an answer now.')}
+      <div class="attn">
+        <div class="attn-card"><p class="n">${c.overdue}</p><p class="t">Overdue follow-ups</p><div class="attn-list">${list(f.overdue)}</div></div>
+        <div class="attn-card"><p class="n">${c.dueToday}</p><p class="t">Due today</p><div class="attn-list">${list(f.dueToday)}</div></div>
+        <div class="attn-card"><p class="n">${c.waiting}</p><p class="t">Waiting 2 days or more</p><div class="attn-list">${list(f.waiting)}</div></div>
+        <div class="attn-card"><p class="n">${c.noDate}</p><p class="t">New messages with no follow-up date</p><div class="attn-list">${list(f.noDate)}</div></div>
+      </div>`;
+  }
+  return `
+    ${stamp('Staff desk — ' + (data.today || today), 'Signed in as ' + ROLE_FULL[state.me.role] + ' · ' + state.tz)}
+    ${headingCtl('Overview', 'Live numbers from the business database.',
+      `<button type="button" class="btn-pill btn-accent" data-new-job><svg class="i" aria-hidden="true"><use href="#clip"/></svg><span class="desk-label">New job</span></button>`)}
+    ${cards(data.cards)}
+    ${follow}
+    <p class="muted">Registration fee (fixed): ${esc(money(state.fees.employee))}. Placement fee ${esc(money(state.fees.placementMin))} to ${esc(money(state.fees.placementMax))}. Today's records use the business day (${esc(data.today || state.todayISO || '')}).</p>
+  `;
+}
+
+async function staffPanel(){
+  const qs = new URLSearchParams({ page: String(state.page.staff), pageSize: '25' });
+  if (state.q.staff) qs.set('q', state.q.staff);
+  if (state.filter.staff) qs.set('status', state.filter.staff);
+  const data = await api('/employees?' + qs.toString());
+  state.employees = data.rows;
+  const canEdit = state.me.role !== 'operations';
+  const canRegister = state.me.role === 'receptionist';
+  const canAssign = state.me.role !== 'receptionist';
+  const head = ['Worker', 'Phone', 'Category', 'Status', 'Available', '<span class="sr-only">Action</span>'];
+  const rows = state.employees.map(e => [
+    `<span class="tr">${esc(e.full_name)}</span><br><span class="log">${esc(e.area || '—')}</span>`,
+    `${esc(e.phone)}<br>${waButton(e.phone, e.full_name)}`,
+    esc(e.category || '—'),
+    statusBadge(e.status),
+    esc(label(e.availability)),
+    `<span class="row-actions">`
+      + (canEdit
+        ? `<button type="button" class="mini" data-edit-employee="${e.id}">Edit</button><button type="button" class="mini" data-guarantor="${e.id}">Guarantor</button>`
+        : `<button type="button" class="mini" data-available="${e.id}">Set available</button>`)
+      + (canAssign ? `<button type="button" class="mini" data-new-placement="${e.id}">Assign</button>` : '')
+      + `</span>`
+  ]);
+  return `
+    ${stamp('Workers', (data.total || 0) + ' record(s) on file' + (state.q.staff ? ' · search: ' + state.q.staff : ''))}
+    ${headingCtl('Workers and job seekers', 'Everyone Muhiim has on file. Use search to find older records.',
+      canRegister ? `<button type="button" class="btn-pill btn-accent" data-new-employee><svg class="i" aria-hidden="true"><use href="#people"/></svg>New worker</button>` : '')}
+    ${searchRow('staff', 'Search name, phone, area or category', data.statuses)}
+    ${quickTable(head, rows)}
+    ${pagerRow(data, 'staff')}
+  `;
+}
+
+async function clientsPanel(){
+  const qs = new URLSearchParams({ page: String(state.page.clients), pageSize: '25' });
+  if (state.q.clients) qs.set('q', state.q.clients);
+  if (state.filter.clients) qs.set('status', state.filter.clients);
+  const data = await api('/employers?' + qs.toString());
+  state.employers = data.rows;
+  const canAdd = canCreateClients();
+  const canEdit = state.me.role === 'manager';
+  const head = ['Client', 'Contact', 'Phone', 'Area', 'Status', '<span class="sr-only">Action</span>'];
+  const rows = state.employers.map(e => [
+    `<span class="tr">${esc(e.name)}</span><br><span class="log">${esc(e.business_type || '—')}</span>`,
+    esc(e.contact_name || '—'),
+    `${esc(e.phone)}<br>${waButton(e.phone, e.name)}`,
+    esc(e.address || '—'),
+    statusBadge(e.status),
+    `<span class="row-actions"><button type="button" class="mini" data-open-client="${e.id}">Open</button>${canEdit ? `<button type="button" class="mini" data-edit-employer="${e.id}">Edit</button>` : ''}</span>`
+  ]);
+  return `
+    ${stamp('Clients', (data.total || 0) + ' record(s) on file' + (state.q.clients ? ' · search: ' + state.q.clients : ''))}
+    ${headingCtl('Clients and employers', 'Businesses that hire workers or book cleaning.',
+      canAdd ? `<button type="button" class="btn-pill btn-accent" data-new-employer><svg class="i" aria-hidden="true"><use href="#folder"/></svg>New client</button>` : '')}
+    ${searchRow('clients', 'Search name, phone, contact or area', ['active', 'paused', 'closed'])}
+    ${quickTable(head, rows)}
+    ${pagerRow(data, 'clients')}
+  `;
+}
+
+async function jobsPanel(){
+  const qs = new URLSearchParams({ page: String(state.page.jobs), pageSize: '25' });
+  if (state.q.jobs) qs.set('q', state.q.jobs);
+  if (state.filter.jobs) qs.set('status', state.filter.jobs);
+  const data = await api('/jobs?' + qs.toString());
+  state.jobs = data.rows;
+  const isManager = state.me.role === 'manager';
+  const canAssign = state.me.role !== 'receptionist';
+  const head = ['Job', 'Client', 'Workers'].concat(isManager ? ['Fee'] : [], ['Start', 'State', '<span class="sr-only">Action</span>']);
+  const rows = state.jobs.map(j => [
+    `<span class="tr">${esc(j.title)}</span>` + (j.active_placements ? `<br><span class="log">${j.active_placements} active placement(s)</span>` : ''),
+    esc(j.employer_name || '—'),
+    String(j.workers_needed || 0)
+  ].concat(isManager ? [esc(money(j.fee))] : [], [
+    esc(shortDate(j.start_date)),
+    isManager
+      ? `<select class="control slim" data-job-status="${j.id}">${['new', 'matching', 'interview', 'placed', 'cancelled'].map(s => `<option value="${s}"${s === j.status ? ' selected' : ''}>${esc(label(s))}</option>`).join('')}</select>`
+      : statusBadge(j.status),
+    `<span class="row-actions"><button type="button" class="mini" data-open-job="${j.id}">Open</button>${isManager ? `<button type="button" class="mini" data-edit-job="${j.id}">Edit</button>` : ''}${canAssign ? `<button type="button" class="mini" data-new-placement="" data-job="${j.id}">Assign worker</button>` : ''}</span>`
+  ]));
+
+  const plQ = new URLSearchParams({ page: String(state.page.placements || 1), pageSize: '10' });
+  if (state.q.jobs) plQ.set('q', state.q.jobs);
+  const pl = await api('/placements?' + plQ.toString());
+  state.placements = pl.rows;
+  const plHead = ['Worker', 'Client / job', 'Start', 'End', 'State'].concat(isManager ? ['Fee'] : [], ['<span class="sr-only">Action</span>']);
+  const plRows = pl.rows.map(p => [
+    `<span class="tr">${esc(p.worker_name)}</span><br><span class="log">${esc(p.worker_phone || '')}</span>`,
+    `${esc(p.employer_name || '—')}${p.job_title ? `<br><span class="log">${esc(p.job_title)}</span>` : ''}`,
+    esc(shortDate(p.start_date)),
+    esc(p.end_date ? shortDate(p.end_date) : '—'),
+    statusBadge(p.status)
+  ].concat(isManager ? [esc(money(p.fee)) + (p.invoice_number ? `<br><span class="log">${esc(p.invoice_number)} · ${esc(label(p.invoice_status))}</span>` : '')] : [], [
+    `<span class="row-actions">`
+      + (p.status === 'active' ? `<button type="button" class="mini" data-end-placement="${p.id}">End</button>` : '')
+      + (state.me.role === 'receptionist' && !p.fee_invoice_id ? `<button type="button" class="mini" data-invoice-placement="${p.id}">Make invoice</button>` : '')
+      + (p.fee_invoice_id && state.me.role !== 'operations' ? `<button type="button" class="mini" data-print-doc="invoice" data-doc-id="${p.fee_invoice_id}">Invoice</button>` : '')
+      + (isManager && p.status === 'active' ? `<button type="button" class="mini" data-edit-placement="${p.id}">Edit placement</button>` : '')
+      + `</span>`
+  ]));
+  const counts = pl.counts || {};
+  return `
+    ${stamp('Jobs', (data.total || 0) + ' request(s) · ' + (counts.active || 0) + ' active placement(s)')}
+    ${headingCtl('Job requests', 'Employer requests and the workers matched to them.',
+      `<button type="button" class="btn-pill btn-accent" data-new-job><svg class="i" aria-hidden="true"><use href="#clip"/></svg>New job</button>`)}
+    ${searchRow('jobs', 'Search job, client, category', data.statuses)}
+    ${quickTable(head, rows)}
+    ${pagerRow(data, 'jobs')}
+    ${heading('Worker placements', 'Each placement links a registered worker to a real client or job.')}
+    ${quickTable(plHead, plRows)}
+    ${pagerRow(pl, 'placements')}
+    <p class="muted">Active ${counts.active || 0} · ended ${counts.ended || 0} · cancelled ${counts.cancelled || 0}${isManager ? ` · placement fees invoiced ${esc(money(pl.invoicedFees))}, still unpaid ${esc(money(pl.unpaidFees))}` : ''}</p>
+  `;
+}
+
+async function messagesPanel(){
+  if (state.me.role === 'operations') return emptyNote('Only the manager and the receptionist can open the website messages.');
+  const qs = new URLSearchParams({ page: String(state.page.messages), pageSize: '20' });
+  if (state.q.messages) qs.set('q', state.q.messages);
+  if (state.filter.messages) qs.set('status', state.filter.messages);
+  const data = await api('/enquiries?' + qs.toString());
+  state.enquiries = data.rows;
+  const fresh = (data.counts && data.counts.new) || 0;
+  const canConvert = canCreateClients();
+  const todayStr = state.todayISO || new Date().toISOString().slice(0, 10);
+  const rows = state.enquiries.map(m => {
+    const due = m.follow_up_at ? m.follow_up_at.slice(0, 10) : '';
+    const late = due && due < todayStr && m.status !== 'done';
+    const dueToday = due && due === todayStr && m.status !== 'done';
+    const waiting = !due && (m.waiting_days || 0) >= 2 && m.status !== 'done';
+    const flag = late ? `<br><span class="log" style="color:#b3261e">Follow-up late: ${esc(shortDate(m.follow_up_at))}</span>`
+      : dueToday ? `<br><span class="log" style="color:#157a52">Follow-up due today</span>`
+      : waiting ? `<br><span class="log" style="color:#b3261e">Waiting ${m.waiting_days} day(s)</span>`
+      : due ? `<br><span class="log">Follow-up ${esc(shortDate(m.follow_up_at))}</span>` : '';
+    return [
+      `<span class="tr">${esc(m.name)}</span><br><span class="log">${esc(shortDate(m.created_at))} ${esc(clockTime(m.created_at))}</span>${flag}`,
+      `${esc(m.phone || '—')}<br>${waButton(m.phone, m.name)}${m.email ? `<br><span class="log">${esc(m.email)}</span>` : ''}`,
+      `${esc(m.request_type || '—')}${m.preferred_date ? `<br><span class="log">Date: ${esc(shortDate(m.preferred_date))}</span>` : ''}`,
+      `<span class="log">${esc(String(m.message || '').replace(/\s+/g, ' ').slice(0, 110))}</span>`,
+      `<span class="row-actions"><button type="button" class="mini" data-open-message="${m.id}">Open</button></span><br><select class="control slim" data-enquiry-status="${m.id}">${['new', 'read', 'done'].map(s => `<option value="${s}"${s === m.status ? ' selected' : ''}>${esc(label(s))}</option>`).join('')}</select>`
+        + (m.job_id
+          ? `<br><span class="log">Client <button type="button" class="mini" data-open-client="${m.employer_id}">${esc(m.employer_name || '#' + m.employer_id)}</button> Job <button type="button" class="mini" data-open-job="${m.job_id}">${esc(m.job_title || '#' + m.job_id)}</button></span>`
+          : canConvert ? `<br><button type="button" class="mini" data-convert-message="${m.id}">Make client and job</button>` : '')
+    ];
+  });
+  return `
+    ${stamp('Messages', (data.total || 0) + ' on file' + (fresh ? ' · ' + fresh + ' new to answer' : ' · nothing new'))}
+    ${heading('Website messages', 'Bookings and questions sent from the public site.')}
+    ${searchRow('messages', 'Search name, phone, type or message', ['new', 'read', 'done'])}
+    ${quickTable(['From', 'Contact', 'Type', 'Message', 'State'], rows)}
+    ${pagerRow(data, 'messages')}
+  `;
+}
+
+function finActions(entity, id){
+  return `<span class="row-actions">`
+    + (entity === 'invoices'
+      ? `<button type="button" class="mini" data-print-doc="__doc" data-doc-id="${id}">Print</button>` : '')
+    + (entity === 'payments' ? `<button type="button" class="mini" data-print-doc="receipt" data-doc-id="${id}">Receipt</button>` : '')
+    + (state.me.role === 'receptionist' ? '' : `<button type="button" class="mini" data-fin-history="${entity}:${id}">History</button>`)
+    + `</span>`;
+}
+
+async function receptionistFinancePanel(){
+  const invQ = new URLSearchParams({ page: String(state.page.invoices), pageSize: '8' });
+  if (state.q.invoices) invQ.set('q', state.q.invoices);
+  if (state.filter.invoices) invQ.set('status', state.filter.invoices);
+  const inv = await api('/invoices?' + invQ.toString());
+  state.invoices = inv.rows;
+  const payQ = new URLSearchParams({ page: String(state.page.payments), pageSize: '8' });
+  if (state.q.payments) payQ.set('q', state.q.payments);
+  if (state.filter.payments) payQ.set('status', state.filter.payments);
+  const pays = await api('/payments?' + payQ.toString());
+  state.payments = pays.rows;
+  const expQ = new URLSearchParams({ page: String(state.page.expenses), pageSize: '8' });
+  if (state.q.expenses) expQ.set('q', state.q.expenses);
+  if (state.filter.expenses) expQ.set('status', state.filter.expenses);
+  const exps = await api('/expenses?' + expQ.toString());
+  state.expenses = exps.rows;
+  const invRows = inv.rows.map(i => {
+    const paid = Number(i.paid) || 0;
+    const bal = Math.max(0, (Number(i.amount) || 0) - paid);
+    return [
+      `<span class="tr">${esc(i.number)}</span><br><span class="log">${i.doc_type === 'quotation' ? 'Quotation' : 'Invoice'} · ${esc(shortDate(i.issued_at))}</span>`,
+      esc(i.party_name),
+      `<span class="tr">${esc(money(i.amount))}</span>` + (bal > 0 && !i.voided && i.doc_type === 'invoice' ? `<br><span class="log">Balance ${esc(money(bal))}</span>` : ''),
+      statusBadge(i.status),
+      finActions('invoices', i.id).replace('__doc', i.doc_type === 'quotation' ? 'quotation' : 'invoice')
+    ];
+  });
+  const payRows = pays.rows.map(p => [
+    `<span class="tr">${esc(money(p.amount))}</span><br><span class="log">${esc(shortDate(p.paid_at))}</span>`,
+    esc(label(p.method)),
+    esc(p.party_name || p.invoice_number || p.note || 'Walk-in'),
+    esc(p.received_by_name || '—'),
+    p.voided ? statusBadge('voided') : `<span class="badge-state">Active</span>`,
+    finActions('payments', p.id)
+  ]);
+  const expRows = exps.rows.map(x => [
+    esc(shortDate(x.spent_at)),
+    esc(x.category),
+    esc(x.description || '—'),
+    `<span class="tr">${esc(money(x.amount))}</span>`,
+    x.voided ? statusBadge('voided') : `<span class="badge-state">Active</span>`,
+    finActions('expenses', x.id)
+  ]);
+  const tz = state.tz || 'Africa/Mogadishu';
+  return `
+    ${stamp('Finance entries', 'Business day ' + esc(state.todayISO || '') + ' · ' + esc(tz))}
+    ${heading('Daily finance entries', 'Add invoices, payments and expenses. Saved records cannot be changed or deleted. Only the developer can correct a mistake.')}
+
+    ${headingCtl('Invoices and quotations', 'Create a document and print it or save it as PDF.',
+      `<span class="row-actions"><button type="button" class="btn-pill btn-ghost" data-new-quotation>New quotation</button><button type="button" class="btn-pill btn-accent" data-new-invoice>New invoice</button></span>`)}
+    ${searchRow('invoices', 'Search number, name or description', ['unpaid', 'partial', 'paid', 'voided'])}
+    ${quickTable(['Number', 'Customer', 'Amount', 'State', '<span class="sr-only">Action</span>'], invRows)}
+    ${pagerRow(inv, 'invoices')}
+
+    ${headingCtl('Payments', 'Money received. These records are permanent.',
+      `<button type="button" class="btn-pill btn-accent" data-new-payment>Record payment</button>`)}
+    ${searchRow('payments', 'Search party, invoice number, method or note', ['active', 'voided'])}
+    ${quickTable(['Amount', 'Method', 'From / invoice', 'Received by', 'State', '<span class="sr-only">Action</span>'], payRows)}
+    ${pagerRow(pays, 'payments')}
+
+    ${headingCtl('Expenses', 'Money spent. These records are permanent.',
+      `<button type="button" class="btn-pill btn-accent" data-new-expense>Add expense</button>`)}
+    ${searchRow('expenses', 'Search category or description', ['active', 'voided'])}
+    ${quickTable(['Date', 'Category', 'Description', 'Amount', 'State', '<span class="sr-only">Action</span>'], expRows)}
+    ${pagerRow(exps, 'expenses')}
+  `;
+}
+
+async function reportsPanel(){
+  if (state.me.role === 'operations'){
+    return `${stamp('Reports', today)}${heading('Reports', 'Money reports are for the manager and receptionist.')}
+      ${emptyNote('Your role cannot open finance records.')}`;
+  }
+  if (state.me.role === 'receptionist') return receptionistFinancePanel();
+  const s = await api('/reports/summary');
+  const invQ = new URLSearchParams({ page: String(state.page.invoices), pageSize: '8' });
+  if (state.q.invoices) invQ.set('q', state.q.invoices);
+  if (state.filter.invoices) invQ.set('status', state.filter.invoices);
+  const inv = await api('/invoices?' + invQ.toString());
+  state.invoices = inv.rows;
+  const payQ = new URLSearchParams({ page: String(state.page.payments), pageSize: '8' });
+  if (state.q.payments) payQ.set('q', state.q.payments);
+  if (state.filter.payments) payQ.set('status', state.filter.payments);
+  const pays = await api('/payments?' + payQ.toString());
+  state.payments = pays.rows;
+  const expQ = new URLSearchParams({ page: String(state.page.expenses), pageSize: '8' });
+  if (state.q.expenses) expQ.set('q', state.q.expenses);
+  if (state.filter.expenses) expQ.set('status', state.filter.expenses);
+  const exps = await api('/expenses?' + expQ.toString());
+  state.expenses = exps.rows;
+  const st = await api('/settings');
+  state.settings = st.settings;
+  const bk = await api('/backups');
+  state.backups = bk.rows;
+
+  const invRows = inv.rows.map(i => {
+    const paid = Number(i.paid) || 0;
+    const bal = Math.max(0, (Number(i.amount) || 0) - paid);
+    return [
+      `<span class="tr">${esc(i.number)}</span><br><span class="log">${i.doc_type === 'quotation' ? 'Quotation' : 'Invoice'} · ${esc(shortDate(i.issued_at))}</span>`,
+      esc(i.party_name),
+      `<span class="tr">${esc(money(i.amount))}</span>` + (bal > 0 && !i.voided && i.doc_type === 'invoice' ? `<br><span class="log">Balance ${esc(money(bal))}</span>` : ''),
+      statusBadge(i.status),
+      finActions('invoices', i.id).replace('__doc', i.doc_type === 'quotation' ? 'quotation' : 'invoice')
+    ];
+  });
+  const payRows = pays.rows.map(p => [
+    `<span class="tr">${esc(money(p.amount))}</span><br><span class="log">${esc(shortDate(p.paid_at))}</span>`,
+    esc(label(p.method)),
+    esc(p.party_name || p.invoice_number || p.note || 'Walk-in'),
+    esc(p.received_by_name || '—'),
+    p.voided ? statusBadge('voided') : `<span class="badge-state">Active</span>`,
+    finActions('payments', p.id)
+  ]);
+  const expRows = exps.rows.map(x => [
+    esc(shortDate(x.spent_at)),
+    esc(x.category),
+    esc(x.description || '—'),
+    `<span class="tr">${esc(money(x.amount))}</span>`,
+    x.voided ? statusBadge('voided') : `<span class="badge-state">Active</span>`,
+    finActions('expenses', x.id)
+  ]);
+  const bkRows = (bk.rows || []).slice(0, 6).map(b => [
+    `<span class="tr">${esc(b.name)}</span>`,
+    esc(shortDate(b.at) + ' ' + clockTime(b.at)),
+    esc((b.size / 1024).toFixed(1) + ' KB'),
+    `<button type="button" class="mini" data-download-backup="${esc(b.name)}">Download</button>`
+  ]);
+  const exports = ['employees', 'employers', 'jobs', 'placements', 'projects', 'inventory', 'invoices', 'payments', 'expenses']
+    .map(t => `<button type="button" class="mini" data-export="${t}">${t}.csv</button>`).join(' ');
+  const tz = s.timezone || state.tz;
+  return `
+    ${stamp('Finance', 'Business day ' + esc(s.today) + ' · ' + esc(tz) + ' · ' + esc(s.currency))}
+    ${heading('Money', 'Read only. You can view income, invoices, payments and expenses but cannot add or change them.')}
+    ${cards([
+      { label: 'Income (all)', value: money(s.income), note: 'Money received, cancelled payments excluded' },
+      { label: 'Expenses (all)', value: money(s.expenses), note: 'Money spent, cancelled expenses excluded' },
+      { label: 'Net balance', value: money(s.net), note: 'Income minus expenses' },
+      { label: 'Outstanding', value: money(s.outstanding), note: 'Unpaid invoices' },
+      { label: 'Today', value: money(s.todayIncome), note: 'Received today (' + esc(s.today) + ')' },
+      { label: 'This month', value: money(s.monthIncome), note: 'Received this month' },
+      { label: 'Today spent', value: money(s.todayExpenses), note: 'Expenses today' },
+      { label: 'Cancelled records', value: (s.voided.invoices + s.voided.payments + s.voided.expenses), note: 'Kept in history, not in totals' }
+    ])}
+
+    ${heading('Invoices and quotations', 'Print a clean A4 document or save it as PDF.')}
+    ${searchRow('invoices', 'Search number, name or description', ['unpaid', 'partial', 'paid', 'voided'])}
+    ${quickTable(['Number', 'Customer', 'Amount', 'State', '<span class="sr-only">Action</span>'], invRows)}
+    ${pagerRow(inv, 'invoices')}
+
+    ${heading('Payments', 'Money received. These records are permanent. Only the developer can correct a mistake.')}
+    ${searchRow('payments', 'Search party, invoice number, method or note', ['active', 'voided'])}
+    ${quickTable(['Amount', 'Method', 'From / invoice', 'Received by', 'State', '<span class="sr-only">Action</span>'], payRows)}
+    ${pagerRow(pays, 'payments')}
+
+    ${heading('Expenses', 'Money spent. These records are permanent.')}
+    ${searchRow('expenses', 'Search category or description', ['active', 'voided'])}
+    ${quickTable(['Date', 'Category', 'Description', 'Amount', 'State', '<span class="sr-only">Action</span>'], expRows)}
+    ${pagerRow(exps, 'expenses')}
+
+    ${headingCtl('Backups and settings', 'Daily automatic backup, time zone and business details.',
+      `<span class="row-actions"><button type="button" class="btn-pill btn-ghost" data-open-settings>Edit settings</button><button type="button" class="btn-pill btn-accent" data-run-backup>Run backup now</button></span>`)}
+    <p class="muted">Last successful backup: <strong>${esc(bk.last ? shortDate(bk.last) + ' ' + clockTime(bk.last) : 'none yet')}</strong>. Automatic backup runs once a day at ${String(bk.scheduledHour).padStart(2, '0')}:00 (${esc(bk.timezone)}). Backups older than ${esc(bk.retentionDays)} days are removed (newest 5 are always kept). Files are stored in a private folder, not in the website.</p>
+    ${quickTable(['Backup file', 'Date and time', 'Size', '<span class="sr-only">Action</span>'], bkRows)}
+    ${headingCtl('Export', 'Download a CSV file. Excel and Numbers open it.', exports)}
+  `;
+}
+
+async function teamPanel(){
+  if (state.me.role !== 'manager') return emptyNote('Only the manager can open this panel.');
+  const data = await api('/staff');
+  state.staff = data.rows;
+  const sess = await api('/sessions');
+  state.sessions = sess.rows;
+  const aq = new URLSearchParams({ page: String(state.page.audit), pageSize: '20' });
+  if (state.q.audit) aq.set('q', state.q.audit);
+  const audit = await api('/audit?' + aq.toString());
+  state.audit = audit.rows;
+  const rows = state.staff.map(u => [
+    `<span class="tr">${esc(u.name)}</span><br><span class="log">${esc(u.username)}</span>`,
+    esc(ROLE_FULL[u.role] || u.role),
+    u.active ? '<span class="badge-state">On</span>' : '<span class="badge-state">Off</span>',
+    esc(u.last_login ? shortDate(u.last_login) + ' ' + clockTime(u.last_login) : 'Never'),
+    `<span class="row-actions">
+      <button type="button" class="mini" data-reset-staff="${u.id}">Reset password</button>
+      <button type="button" class="mini" data-toggle-staff="${u.id}" data-active="${u.active}">${u.active ? 'Switch off' : 'Switch on'}</button>
+    </span>`
+  ]);
+  const sessRows = sess.rows.map(x => [
+    `<span class="tr">${esc(x.name)}</span><br><span class="log">${esc(x.username)} · ${esc(ROLE_TAG[x.role] || x.role)}</span>`,
+    esc(shortDate(x.created_at) + ' ' + clockTime(x.created_at)),
+    esc(shortDate(x.last_seen) + ' ' + clockTime(x.last_seen)),
+    x.current ? `<span class="badge-state">This session</span>` : `<button type="button" class="mini danger" data-end-session="${esc(x.sid)}">End session</button>`
+  ]);
+  const logRows = audit.rows.map(a => [
+    esc(a.at ? shortDate(a.at) + ' ' + clockTime(a.at) : '—'),
+    esc(a.username || '—'),
+    esc(a.action),
+    esc(a.detail || '—')
+  ]);
+  return `
+    ${stamp('Team', state.staff.length + ' staff account(s) · ' + sess.rows.length + ' active session(s)')}
+    ${headingCtl('Staff accounts', 'Passwords are never shown here. You can reset one without seeing it.',
+      `<button type="button" class="btn-pill btn-accent" data-new-staff>New account</button>`)}
+    ${quickTable(['Staff', 'Role', 'State', 'Last sign-in', '<span class="sr-only">Action</span>'], rows)}
+    ${heading('Active sessions', 'Signed-in devices. End a session to sign that device out now.')}
+    ${quickTable(['Staff', 'Signed in', 'Last activity', '<span class="sr-only">Action</span>'], sessRows)}
+    <div class="search-row">
+      <input class="control" id="search-audit" type="search" placeholder="Search action, user or detail" value="${esc(state.q.audit || '')}"/>
+      <button type="button" class="mini" data-search-go="audit">Search</button>
+      ${state.q.audit ? `<button type="button" class="mini" data-clear-filter="audit">Clear</button>` : ''}
+    </div>
+    ${heading('Activity log', 'Important actions, with the account that did each one.')}
+    ${quickTable(['When', 'Who', 'Action', 'Detail'], logRows)}
+    ${pagerRow(audit, 'audit')}
+  `;
+}
+
+async function projectsPanel(){
+  if (state.me.role === 'receptionist') return emptyNote('Only the manager and the operations coordinator can open projects.');
+  const qs = new URLSearchParams({ page: String(state.page.projects), pageSize: '25' });
+  if (state.q.projects) qs.set('q', state.q.projects);
+  if (state.filter.projects) qs.set('status', state.filter.projects);
+  const data = await api('/projects?' + qs.toString());
+  state.projects = data.rows;
+  const c = data.counts || {};
+  const sum = keys => keys.reduce((a, k) => a + (c[k] || 0), 0);
+  const active = sum(['team_assigned', 'in_progress', 'quality_check']);
+  const pending = sum(['new_enquiry', 'inspection', 'quotation', 'awaiting_approval', 'approved']);
+  const completed = sum(['completed', 'payment_pending', 'closed']);
+  const todayStr = state.todayISO || new Date().toISOString().slice(0, 10);
+  const attention = data.rows.filter(p => p.due_date && p.due_date.slice(0, 10) <= todayStr && !['completed', 'closed', 'cancelled'].includes(p.status)).length;
+  const head = ['Project', 'Client', 'Location', 'Dates', 'Progress', 'State', '<span class="sr-only">Action</span>'];
+  const rows = data.rows.map(p => [
+    `<span class="tr">${esc(p.project_name || p.service_type)}</span><br><span class="log">${esc(p.service_type)}${p.coordinator_name ? ' · ' + esc(p.coordinator_name) : ''}</span>`,
+    esc(p.employer_name || '—'),
+    esc(p.location || '—'),
+    `${esc(shortDate(p.start_date))}<br><span class="log">due ${esc(shortDate(p.due_date))}</span>`,
+    `${Number(p.progress) || 0}%`,
+    `<select class="control slim" data-project-status="${p.id}">${data.statuses.map(s => `<option value="${s}"${s === p.status ? ' selected' : ''}>${esc(label(s))}</option>`).join('')}</select>`,
+    `<span class="row-actions"><button type="button" class="mini" data-open-project="${p.id}">Open</button><button type="button" class="mini" data-edit-project="${p.id}">Edit</button><button type="button" class="mini" data-project-material="${p.id}">Use material</button></span>`
+  ]);
+  return `
+    ${stamp('Projects', (data.total || 0) + ' cleaning project(s)')}
+    ${headingCtl('Cleaning projects', 'Plan the work, assign a team, record materials, verify and close.',
+      `<button type="button" class="btn-pill btn-accent" data-new-project>New project</button>`)}
+    ${cards([
+      { label: 'Total projects', value: data.total || 0, note: 'All projects on file' },
+      { label: 'Active', value: active, note: 'Team assigned, running or in review' },
+      { label: 'Pending', value: pending, note: 'Enquiry up to approved' },
+      { label: 'Completed', value: completed, note: 'Completed, payment pending or closed' },
+      { label: 'Cancelled', value: c.cancelled || 0, note: 'Cancelled projects' },
+      { label: 'Needing attention', value: attention, note: 'Due today or late on this page' }
+    ])}
+    ${searchRow('projects', 'Search project, client, service or location', data.statuses)}
+    ${quickTable(head, rows)}
+    ${pagerRow(data, 'projects')}
+  `;
+}
+
+async function stockPanel(){
+  if (state.me.role === 'receptionist') return emptyNote('Only the manager and the operations coordinator can open stock.');
+  const qs = new URLSearchParams({ page: String(state.page.stock), pageSize: '25' });
+  if (state.q.stock) qs.set('q', state.q.stock);
+  if (state.filter.stock === 'low') qs.set('low', '1');
+  const data = await api('/inventory?' + qs.toString());
+  state.inventory = data.rows;
+  state.lowStock = data.low || [];
+  const head = ['Item', 'Category', 'In stock', 'Minimum', 'Unit price', 'Supplier', 'Updated', '<span class="sr-only">Action</span>'];
+  const rows = data.rows.map(i => {
+    const low = Number(i.quantity) <= Number(i.reorder_level);
+    return [
+      `<span class="tr">${esc(i.name)}</span>${low ? ' <span class="badge-state" style="color:#b3261e">Low stock</span>' : ''}${i.description ? `<br><span class="log">${esc(i.description)}</span>` : ''}`,
+      esc(i.category || '—'),
+      `<span class="tr">${esc(String(i.quantity))}</span> ${esc(i.unit)}`,
+      `${esc(String(i.reorder_level))} ${esc(i.unit)}`,
+      esc(i.purchase_price !== null && i.purchase_price !== undefined ? money(i.purchase_price) : '—'),
+      esc(i.supplier || '—'),
+      esc(shortDate(i.updated_at)),
+      `<span class="row-actions"><button type="button" class="mini" data-edit-stock="${i.id}">Edit</button><button type="button" class="mini" data-stock-move="${i.id}">Stock in / out</button><button type="button" class="mini" data-stock-history="${i.id}">History</button></span>`
+    ];
+  });
+  const lowRows = (data.low || []).map(l => [
+    `<span class="tr">${esc(l.name)}</span>`,
+    `<span style="color:#b3261e">${esc(String(l.quantity))} ${esc(l.unit)}</span>`,
+    `${esc(String(l.reorder_level))} ${esc(l.unit)}`,
+    `<button type="button" class="mini" data-stock-move="${l.id}">Restock</button>`
+  ]);
+  const lowFilter = `<select class="control slim" data-filter-panel="stock" aria-label="Filter stock"><option value="">All items</option><option value="low"${state.filter.stock === 'low' ? ' selected' : ''}>Low stock only</option></select>`;
+  return `
+    ${stamp('Stock', (data.total || 0) + ' item(s) · ' + (data.low || []).length + ' low stock warning(s)')}
+    ${headingCtl('Stock and supplies', 'Cleaning supplies and equipment. Counts change only through recorded movements.',
+      `<button type="button" class="btn-pill btn-accent" data-new-stock>Add item</button>`)}
+    ${(!data.low || !data.low.length) ? '' : `${heading('Low stock warnings', 'These items are at or below the minimum level.')}${quickTable(['Item', 'Available', 'Minimum', '<span class="sr-only">Action</span>'], lowRows)}`}
+    ${searchRow('stock', 'Search item, category or supplier', null, lowFilter)}
+    ${quickTable(head, rows)}
+    ${pagerRow(data, 'stock')}
+  `;
+}
+
+/* ---------- panel switching ---------- */
+async function openDeskPanel(name){
+  const slot = MENUS[name];
+  if (!slot) return;
+  state.view = name;
+  $$('.desk-menu', deskBody).forEach(m => { m.style.display = 'none'; });
+  slot.style.display = '';
+  slot.innerHTML = `<div class="empty">Loading…</div>`;
+  $$('.ribbon', deskNav).forEach(b => {
+    const on = b.dataset.desk === name;
+    b.setAttribute('aria-current', on ? 'true' : 'false');
+    b.classList.toggle('on', on);
+  });
+  let html;
+  try {
+    if (name === 'panel') html = await overviewPanel();
+    else if (name === 'staff') html = await staffPanel();
+    else if (name === 'clients') html = await clientsPanel();
+    else if (name === 'jobs') html = await jobsPanel();
+    else if (name === 'messages') html = await messagesPanel();
+    else if (name === 'projects') html = await projectsPanel();
+    else if (name === 'stock') html = await stockPanel();
+    else if (name === 'reports') html = await reportsPanel();
+    else html = await teamPanel();
+  } catch (err){
+    if (err instanceof ApiError && /session ended/.test(err.message)) return;
+    html = emptyNote(err.message || 'Could not load this panel.');
+  }
+  slot.innerHTML = html;
+  slot.querySelectorAll('.stagger-line span').forEach(s => s.classList.add('in'));
+}
+
+$$('.ribbon', deskNav).forEach(b => {
+  b.addEventListener('click', () => openDeskPanel(b.dataset.desk));
+});
+
+/* ---------- forms ---------- */
+let dialogCancel = null;
+function closeModal(){
+  const el = $('.desk-notice');
+  if (el) el.remove();
+  startScroll();
+  const cancel = dialogCancel;
+  dialogCancel = null;
+  if (cancel) cancel();
+}
+
+/* Read every page of a list, for selection boxes in forms. */
+async function listAll(path){
+  const rows = [];
+  for (let page = 1; page < 100; page++){
+    const sep = path.includes('?') ? '&' : '?';
+    const data = await api(path + sep + 'page=' + page + '&pageSize=100');
+    rows.push(...data.rows);
+    if (page >= (data.pages || 1)) break;
+  }
+  return rows;
+}
+
+function fieldHTML(f){
+  const id = 'f-' + f.name;
+  const wide = f.wide ? ' wide' : '';
+  let input;
+  if (f.type === 'select'){
+    input = `<select class="control" id="${id}" name="${f.name}">${(f.options || []).map(o => {
+      const val = typeof o === 'string' ? o : o.value;
+      const text = typeof o === 'string' ? label(o) : o.text;
+      return `<option value="${esc(val)}"${String(f.value || '') === String(val) ? ' selected' : ''}>${esc(text)}</option>`;
+    }).join('')}</select>`;
+  } else if (f.type === 'textarea'){
+    input = `<textarea class="control" id="${id}" name="${f.name}" rows="3">${esc(f.value || '')}</textarea>`;
+  } else {
+    input = `<input class="control" id="${id}" name="${f.name}" type="${esc(f.type || 'text')}" value="${esc(f.value || '')}"${f.step ? ` step="${esc(f.step)}"` : ''}${f.placeholder ? ` placeholder="${esc(f.placeholder)}"` : ''}${f.readonly ? ' readonly' : ''}/>`;
+  }
+  return `<label class="field${wide}" for="${id}"><span class="form-label">${esc(f.label)}${f.required ? ' *' : ''}</span>${input}</label>`;
+}
+
+function openDetail(title, rows){
+  if ($('.desk-notice')) return;
+  const wrap = document.createElement('div');
+  wrap.className = 'desk-notice';
+  wrap.innerHTML = `
+    <div class="desk-notice-card wide" role="dialog" aria-modal="true" aria-label="${esc(title)}">
+      <h3>${esc(title)}</h3>
+      <dl class="detail-list">${rows.map(r => `<div><dt>${esc(r[0])}</dt><dd>${r[1] || '—'}</dd></div>`).join('')}</dl>
+      <div class="row-actions"><button type="button" class="btn-pill btn-ghost" data-notice-close>Close</button></div>
+    </div>`;
+  document.body.appendChild(wrap);
+  stopScroll();
+  wrap.addEventListener('click', e => {
+    if (e.target === wrap || e.target.closest('[data-notice-close]')) closeModal();
+  });
+}
+
+function showClientRecord(c){
+  openDetail('Client — ' + c.name, [
+    ['Phone', esc(c.phone)],
+    ['Contact person', esc(c.contact_name || '')],
+    ['Email', esc(c.email || '')],
+    ['Address or area', esc(c.address || '')],
+    ['Type of business', esc(c.business_type || '')],
+    ['State', esc(label(c.status))],
+    ['Notes', esc(c.notes || '')]
+  ]);
+}
+
+function showJobRecord(j){
+  const rows = [
+    ['Job', esc(j.title)],
+    ['Client', esc(j.employer_name || '')],
+    ['Workers needed', String(j.workers_needed || 0)],
+    ['Start date', esc(shortDate(j.start_date))],
+    ['State', esc(label(j.status))]
+  ];
+  if (state.me.role === 'manager') rows.push(['Fee', esc(money(j.fee))]);
+  rows.push(['Notes', esc(j.notes || '')]);
+  openDetail('Job — ' + j.title, rows);
+}
+
+function openForm(config){
+  if ($('.desk-notice')) return;
+  const wrap = document.createElement('div');
+  wrap.className = 'desk-notice';
+  wrap.innerHTML = `
+    <div class="desk-notice-card wide" role="dialog" aria-modal="true" aria-label="${esc(config.title)}">
+      <h3>${esc(config.title)}</h3>
+      ${config.intro ? `<p>${esc(config.intro)}</p>` : ''}
+      <form class="form-grid" id="deskForm" novalidate>
+        ${config.fields.map(fieldHTML).join('')}
+      </form>
+      <p class="error-msg" id="formError"><span class="i" aria-hidden="true"><use href="#x"/></span><span id="formErrorText"></span></p>
+      <div class="row-actions">
+        <button type="button" class="btn-pill btn-accent" id="formSave">${esc(config.submit || 'Save')}</button>
+        <button type="button" class="btn-pill btn-ghost" data-notice-close>Cancel</button>
+      </div>
+    </div>`;
+  document.body.appendChild(wrap);
+  stopScroll();
+
+  const form = wrap.querySelector('#deskForm');
+  const errBox = wrap.querySelector('#formError');
+  const errText = wrap.querySelector('#formErrorText');
+  const saveBtn = wrap.querySelector('#formSave');
+
+  wrap.addEventListener('click', e => {
+    if (e.target === wrap || e.target.closest('[data-notice-close]')) closeModal();
+  });
+
+  async function submit(){
+    errBox.classList.remove('show');
+    const values = {};
+    for (const f of config.fields){
+      const el = form.querySelector('[name="' + f.name + '"]');
+      values[f.name] = el ? el.value.trim() : '';
+    }
+    saveBtn.disabled = true;
+    saveBtn.textContent = 'Saving…';
+    try {
+      await config.onSubmit(values);
+      closeModal();
+      toast(config.done || 'Saved.');
+      openDeskPanel(state.view);
+    } catch (err){
+      saveBtn.disabled = false;
+      saveBtn.textContent = config.submit || 'Save';
+      if (err && err.handled) return;
+      errText.textContent = err.message;
+      errBox.classList.add('show');
+    }
+  }
+
+  saveBtn.addEventListener('click', submit);
+  form.addEventListener('submit', e => { e.preventDefault(); submit(); });
+  const first = form.querySelector('input, select, textarea');
+  if (first) first.focus();
+}
+
+function toast(text){
+  const old = $('.desk-toast');
+  if (old) old.remove();
+  const el = document.createElement('div');
+  el.className = 'desk-toast';
+  el.textContent = text;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 3200);
+}
+
+/* ---------- dialogs, follow-ups, projects, stock, placements, finance ---------- */
+function overlay(content){
+  const wrap = document.createElement('div');
+  wrap.className = 'desk-notice';
+  wrap.innerHTML = content;
+  document.body.appendChild(wrap);
+  stopScroll();
+  wrap.addEventListener('click', e => { if (e.target === wrap) closeModal(); });
+  return wrap;
+}
+
+function dialogConfirm({ title, text, submit, danger }){
+  return new Promise(resolve => {
+    if ($('.desk-notice')) return resolve(false);
+    const wrap = overlay(`<div class="desk-notice-card" role="dialog" aria-modal="true" aria-label="${esc(title)}">
+      <h3>${esc(title)}</h3><p>${esc(text || '')}</p>
+      <div class="row-actions"><button type="button" class="btn-pill ${danger ? 'btn-ghost' : 'btn-accent'}" id="dlgOk">${esc(submit || 'Continue')}</button><button type="button" class="btn-pill btn-ghost" id="dlgNo">Cancel</button></div>
+    </div>`);
+    const done = v => { dialogCancel = null; closeModal(); resolve(v); };
+    dialogCancel = () => resolve(false);
+    wrap.querySelector('#dlgOk').addEventListener('click', () => done(true));
+    wrap.querySelector('#dlgNo').addEventListener('click', () => done(false));
+  });
+}
+
+function dialogPrompt(cfg){
+  return new Promise(resolve => {
+    if ($('.desk-notice')) return resolve(null);
+    const field = cfg.multiline
+      ? `<textarea class="control" id="dlgInput" rows="3" placeholder="${esc(cfg.placeholder || '')}">${esc(cfg.value || '')}</textarea>`
+      : `<input class="control" id="dlgInput" type="${esc(cfg.type || 'text')}" value="${esc(cfg.value || '')}" placeholder="${esc(cfg.placeholder || '')}"/>`;
+    const wrap = overlay(`<div class="desk-notice-card wide" role="dialog" aria-modal="true" aria-label="${esc(cfg.title)}">
+      <h3>${esc(cfg.title)}</h3>${cfg.text ? `<p>${esc(cfg.text)}</p>` : ''}
+      <label class="field"><span class="form-label">${esc(cfg.label || '')}</span>${field}</label>
+      <p class="error-msg" id="dlgErr"><span class="i" aria-hidden="true"><use href="#x"/></span><span id="dlgErrText"></span></p>
+      <div class="row-actions"><button type="button" class="btn-pill btn-accent" id="dlgOk">${esc(cfg.submit || 'Continue')}</button><button type="button" class="btn-pill btn-ghost" id="dlgNo">Cancel</button></div>
+    </div>`);
+    const input = wrap.querySelector('#dlgInput');
+    const done = v => { dialogCancel = null; closeModal(); resolve(v); };
+    dialogCancel = () => resolve(null);
+    const accept = () => {
+      const val = input.value.trim();
+      if (cfg.required && !val){
+        wrap.querySelector('#dlgErrText').textContent = 'This field is required.';
+        wrap.querySelector('#dlgErr').classList.add('show');
+        input.focus();
+        return;
+      }
+      done(val);
+    };
+    wrap.querySelector('#dlgOk').addEventListener('click', accept);
+    wrap.querySelector('#dlgNo').addEventListener('click', () => done(null));
+    if (!cfg.multiline) input.addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); accept(); } });
+    input.focus();
+  });
+}
+
+function dialogChoice({ title, text, options }){
+  return new Promise(resolve => {
+    if ($('.desk-notice')) return resolve(null);
+    const wrap = overlay(`<div class="desk-notice-card wide" role="dialog" aria-modal="true" aria-label="${esc(title)}">
+      <h3>${esc(title)}</h3>${text ? `<p>${esc(text)}</p>` : ''}
+      <div class="pick-list">${options.map(o => `<button type="button" data-choice="${esc(o.value)}">${esc(o.label)}</button>`).join('')}</div>
+      <div class="row-actions"><button type="button" class="btn-pill btn-ghost" id="dlgNo">Cancel</button></div>
+    </div>`);
+    const done = v => { dialogCancel = null; closeModal(); resolve(v); };
+    dialogCancel = () => resolve(null);
+    wrap.querySelectorAll('[data-choice]').forEach(b => b.addEventListener('click', () => done(b.getAttribute('data-choice'))));
+    wrap.querySelector('#dlgNo').addEventListener('click', () => done(null));
+  });
+}
+
+async function openMessageDetail(id){
+  const data = await api('/enquiries/' + id);
+  const m = data.enquiry;
+  const h = data.history || [];
+  if ($('.desk-notice')) closeModal();
+  const hist = h.length
+    ? `<ul class="attn-list">${h.map(f => `<li style="font-size:.8125rem;color:rgba(10,26,43,.7)">${esc(shortDate(f.created_at))} — ${esc(f.staff_name || 'staff')}: ${esc(f.note || '')}${f.completed_at ? ' (done)' : f.due_at ? ' (next: ' + esc(shortDate(f.due_at)) + ')' : ''}</li>`).join('')}</ul>`
+    : `<p class="muted">No follow-up recorded yet.</p>`;
+  const wrap = overlay(`<div class="desk-notice-card wide" role="dialog" aria-modal="true" aria-label="Message from ${esc(m.name)}">
+    <h3>${esc(m.name)} <span class="badge-state">${esc(label(m.status))}</span></h3>
+    <dl class="detail-list">
+      <div><dt>Phone</dt><dd>${esc(m.phone || '—')} ${waButton(m.phone, m.name)}</dd></div>
+      <div><dt>Email</dt><dd>${esc(m.email || '—')}</dd></div>
+      <div><dt>Request type</dt><dd>${esc(m.request_type || '—')}</dd></div>
+      <div><dt>Preferred date</dt><dd>${esc(shortDate(m.preferred_date))}</dd></div>
+      <div><dt>Received</dt><dd>${esc(shortDate(m.created_at) + ' ' + clockTime(m.created_at))}</dd></div>
+      <div><dt>Waiting</dt><dd>${esc(String(data.waiting_days || 0))} day(s)</dd></div>
+      <div><dt>Next follow-up</dt><dd>${esc(m.follow_up_at ? shortDate(m.follow_up_at) : 'Not set')}</dd></div>
+      <div><dt>Last follow-up</dt><dd>${esc(m.last_follow_up_at ? shortDate(m.last_follow_up_at) + ' ' + clockTime(m.last_follow_up_at) : '—')}</dd></div>
+    </dl>
+    <div><span class="form-label">Message</span><p class="msg-text">${esc(m.message)}</p></div>
+    <div><span class="form-label">Follow-up history</span>${hist}</div>
+    <div class="row-actions">
+      <button type="button" class="mini" data-followup-message="${m.id}">Add follow-up</button>
+      <button type="button" class="mini" data-followup-done="${m.id}">Mark follow-up done</button>
+      ${m.job_id ? `<button type="button" class="mini" data-open-client="${m.employer_id}">Client</button><button type="button" class="mini" data-open-job="${m.job_id}">Job</button>` : `<button type="button" class="mini" data-convert-message="${m.id}">Make client and job</button>`}
+      <button type="button" class="btn-pill btn-ghost" data-notice-close>Close</button>
+    </div>
+  </div>`);
+}
+
+function openFollowUpForm(m){
+  openForm({
+    title: 'Follow-up with ' + m.name,
+    intro: 'Record what was said and set the next date.',
+    submit: 'Save follow-up',
+    fields: [
+      { name: 'note', label: 'What was said / next step', type: 'textarea', wide: true, required: true, value: m.follow_up_note || '' },
+      { name: 'due_at', label: 'Next follow-up date', type: 'date', required: true, value: m.follow_up_at ? String(m.follow_up_at).slice(0, 10) : '' }
+    ],
+    onSubmit: async v => { await api('/enquiries/' + m.id + '/followup', { method: 'POST', body: { note: v.note, due_at: v.due_at } }); }
+  });
+}
+
+async function openProjectForm(project){
+  const emps = { rows: await listAll('/employers') };
+  const coords = (await api('/coordinators')).rows;
+  const isManager = state.me.role === 'manager';
+  const statuses = ['new_enquiry', 'inspection', 'quotation', 'awaiting_approval', 'approved', 'team_assigned', 'in_progress', 'quality_check', 'completed', 'payment_pending', 'closed', 'cancelled'];
+  openForm({
+    title: project ? 'Edit project' : 'New cleaning project',
+    submit: project ? 'Save changes' : 'Create project',
+    fields: [
+      { name: 'project_name', label: 'Project name', required: true, value: project ? project.project_name : '' },
+      { name: 'employer_id', label: 'Client', type: 'select', value: project && project.employer_id ? String(project.employer_id) : '',
+        options: [{ value: '', text: 'No client selected' }].concat(emps.rows.map(e => ({ value: String(e.id), text: e.name }))) },
+      { name: 'service_type', label: 'Cleaning service', required: true, value: project ? project.service_type : '', placeholder: 'Deep clean, post-construction…' },
+      { name: 'location', label: 'Location', value: project ? project.location : '' },
+      { name: 'building_type', label: 'Building type', value: project ? project.building_type : '' },
+      { name: 'team', label: 'Assigned team or workers', value: project ? project.team : '', placeholder: 'Team A, names…' },
+      { name: 'coordinator_id', label: 'Coordinator', type: 'select', value: project && project.coordinator_id ? String(project.coordinator_id) : '',
+        options: [{ value: '', text: 'Not assigned' }].concat(coords.map(c => ({ value: String(c.id), text: c.name + ' — ' + (ROLE_TAG[c.role] || c.role) }))) },
+      { name: 'start_date', label: 'Start date', type: 'date', value: project ? project.start_date : '' },
+      { name: 'due_date', label: 'Expected completion', type: 'date', value: project ? project.due_date : '' },
+      { name: 'services', label: 'Required services', value: project ? project.services : '', placeholder: 'Windows, floors, sanitising…' },
+      { name: 'status', label: 'State', type: 'select', value: project ? project.status : 'new_enquiry', options: statuses.map(v => ({ value: v, text: label(v) })) },
+      { name: 'progress', label: 'Progress %', type: 'number', value: project ? String(project.progress || 0) : '0' },
+      ...(isManager ? [{ name: 'price', label: 'Budget or agreed price', type: 'number', step: '0.01', value: project ? String(project.price || 0) : '0' }] : []),
+      { name: 'description', label: 'Description', type: 'textarea', wide: true, value: project ? project.description : '' },
+      { name: 'documents', label: 'Document or image links', wide: true, value: project ? project.documents : '', placeholder: 'Link to photos or files' },
+      { name: 'notes', label: 'Project notes', type: 'textarea', wide: true, value: project ? project.notes : '' }
+    ],
+    onSubmit: async v => {
+      const body = { ...v, progress: Number(v.progress) || 0 };
+      body.employer_id = v.employer_id ? Number(v.employer_id) : null;
+      body.coordinator_id = v.coordinator_id ? Number(v.coordinator_id) : null;
+      if (body.price !== undefined) body.price = Number(body.price) || 0;
+      if (project) await api('/projects/' + project.id, { method: 'PATCH', body });
+      else await api('/projects', { method: 'POST', body });
+    }
+  });
+}
+
+async function openProjectDetail(id){
+  const data = await api('/projects/' + id);
+  const p = data.project;
+  if ($('.desk-notice')) closeModal();
+  const matRows = (data.materials || []).map(m => `<tr><td>${esc(m.item_name)}</td><td>${esc(String(m.quantity))} ${esc(m.unit)}</td><td>${esc(shortDate(m.created_at))}</td></tr>`).join('');
+  const history = (data.history || []).map(h => `<li style="font-size:.8125rem;color:rgba(10,26,43,.7)">${esc(shortDate(h.at) + ' ' + clockTime(h.at))} — ${esc(h.staff_name || h.username || 'system')}: ${esc(h.action)} ${esc(h.detail || '')}</li>`).join('');
+  overlay(`<div class="desk-notice-card wide" role="dialog" aria-modal="true" aria-label="Project details">
+    <h3>${esc(p.project_name || p.service_type)}</h3>
+    <dl class="detail-list">
+      <div><dt>Client</dt><dd>${esc(p.employer_name || '—')}</dd></div>
+      <div><dt>Service</dt><dd>${esc(p.service_type)}</dd></div>
+      <div><dt>Description</dt><dd>${esc(p.description || '—')}</dd></div>
+      <div><dt>Required services</dt><dd>${esc(p.services || '—')}</dd></div>
+      <div><dt>Location</dt><dd>${esc(p.location || '—')}${p.building_type ? ' · ' + esc(p.building_type) : ''}</dd></div>
+      <div><dt>Team / workers</dt><dd>${esc(p.team || '—')}</dd></div>
+      <div><dt>Coordinator</dt><dd>${esc(p.coordinator_name || '—')}</dd></div>
+      <div><dt>Start</dt><dd>${esc(shortDate(p.start_date))}</dd></div>
+      <div><dt>Expected completion</dt><dd>${esc(shortDate(p.due_date))}</dd></div>
+      <div><dt>Progress</dt><dd>${esc(String(p.progress || 0))}%</dd></div>
+      <div><dt>State</dt><dd>${esc(label(p.status))}</dd></div>
+      ${state.me.role === 'manager' ? `<div><dt>Price</dt><dd>${esc(money(p.price))}</dd></div>` : ''}
+      <div><dt>Verified</dt><dd>${esc(p.verified_at ? shortDate(p.verified_at) : '—')}</dd></div>
+      <div><dt>Closed</dt><dd>${esc(p.closed_at ? shortDate(p.closed_at) : '—')}</dd></div>
+      <div><dt>Documents</dt><dd>${esc(p.documents || '—')}</dd></div>
+      <div><dt>Notes</dt><dd>${esc(p.notes || '—')}</dd></div>
+    </dl>
+    <div><span class="form-label">Materials used</span>
+      ${matRows ? `<div class="table-wrap"><table class="plain"><thead><tr><th>Item</th><th>Qty</th><th>Date</th></tr></thead><tbody>${matRows}</tbody></table></div>` : `<p class="muted">No materials recorded.</p>`}
+    </div>
+    <div><span class="form-label">Activity history</span>${history ? `<ul class="attn-list">${history}</ul>` : `<p class="muted">No history yet.</p>`}</div>
+    <div class="row-actions">
+      ${!['completed', 'closed', 'cancelled'].includes(p.status) ? `<button type="button" class="mini" data-verify-project="${p.id}">Verify / mark completed</button>` : ''}
+      ${p.status !== 'closed' && p.status !== 'cancelled' ? `<button type="button" class="mini" data-close-project="${p.id}">Close project</button>` : ''}
+      <button type="button" class="mini" data-project-material="${p.id}">Use material</button>
+      <button type="button" class="mini" data-edit-project="${p.id}">Edit</button>
+      <button type="button" class="btn-pill btn-ghost" data-notice-close>Close</button>
+    </div>
+  </div>`);
+}
+
+async function openMaterialForm(projectId){
+  const inv = { rows: await listAll('/inventory') };
+  if (!inv.rows.length) return toast('Add stock items first.');
+  openForm({
+    title: 'Use material on project',
+    intro: 'The stock count goes down and the movement is recorded.',
+    submit: 'Record material use',
+    fields: [
+      { name: 'inventory_id', label: 'Item', type: 'select', wide: true, options: inv.rows.map(i => ({ value: String(i.id), text: i.name + ' — ' + i.quantity + ' ' + i.unit + ' in stock' })) },
+      { name: 'quantity', label: 'Quantity used', type: 'number', step: '0.01', required: true },
+      { name: 'note', label: 'Note', wide: true }
+    ],
+    onSubmit: async v => { await api('/projects/' + projectId + '/materials', { method: 'POST', body: { inventory_id: Number(v.inventory_id), quantity: Number(v.quantity), note: v.note } }); }
+  });
+}
+
+function openStockForm(item){
+  openForm({
+    title: item ? 'Edit stock item' : 'Add stock item',
+    submit: item ? 'Save changes' : 'Add item',
+    fields: [
+      { name: 'name', label: 'Item name', required: true, value: item ? item.name : '' },
+      { name: 'category', label: 'Category', value: item ? item.category : '', placeholder: 'Supplies, equipment…' },
+      { name: 'description', label: 'Description', wide: true, value: item ? item.description : '' },
+      ...(item ? [] : [{ name: 'quantity', label: 'Quantity available', type: 'number', step: '0.01', value: '0' }]),
+      { name: 'unit', label: 'Unit', value: item ? item.unit : 'pcs', placeholder: 'pcs, litres, boxes…' },
+      { name: 'reorder_level', label: 'Minimum stock level', type: 'number', step: '0.01', value: item ? String(item.reorder_level) : '0' },
+      { name: 'purchase_price', label: 'Purchase price', type: 'number', step: '0.01', value: item && item.purchase_price !== null ? String(item.purchase_price) : '' },
+      { name: 'supplier', label: 'Supplier', value: item ? item.supplier : '' },
+      { name: 'condition', label: 'Condition', type: 'select', value: item ? item.condition : 'good', options: ['good', 'fair', 'repair', 'retired'].map(v => ({ value: v, text: v })) },
+      { name: 'notes', label: 'Notes', type: 'textarea', wide: true, value: item ? item.notes : '' }
+    ],
+    onSubmit: async v => {
+      const body = { ...v, reorder_level: Number(v.reorder_level) || 0 };
+      if (!item) body.quantity = Number(v.quantity) || 0;
+      else delete body.quantity;
+      if (v.purchase_price !== '') body.purchase_price = Number(v.purchase_price);
+      if (item) await api('/inventory/' + item.id, { method: 'PATCH', body });
+      else await api('/inventory', { method: 'POST', body });
+    }
+  });
+}
+
+function openMoveForm(item){
+  openForm({
+    title: 'Stock movement — ' + item.name,
+    intro: 'In stock now: ' + item.quantity + ' ' + item.unit + '.',
+    submit: 'Record movement',
+    fields: [
+      { name: 'kind', label: 'Movement type', type: 'select', options: [
+        { value: 'purchase', text: 'Purchase' }, { value: 'received', text: 'Stock received' },
+        { value: 'issued', text: 'Stock issued' }, { value: 'project_use', text: 'Used on project' },
+        { value: 'adjust', text: 'Count correction (set new total)' }
+      ] },
+      { name: 'quantity', label: 'Quantity', type: 'number', step: '0.01', required: true },
+      { name: 'note', label: 'Note', wide: true }
+    ],
+    onSubmit: async v => { await api('/inventory/' + item.id + '/move', { method: 'POST', body: { kind: v.kind, quantity: Number(v.quantity), note: v.note } }); }
+  });
+}
+
+async function openStockHistory(item){
+  const data = await api('/inventory/movements?item_id=' + item.id + '&pageSize=50');
+  if ($('.desk-notice')) closeModal();
+  const rows = data.rows.map(m => `<tr><td>${esc(shortDate(m.created_at) + ' ' + clockTime(m.created_at))}</td><td>${esc(label(m.kind))}</td><td>${esc(String(m.quantity))} ${esc(m.unit)}</td><td>${esc(m.staff_name || '—')}</td><td>${esc(m.project_name || m.note || '—')}</td></tr>`).join('');
+  overlay(`<div class="desk-notice-card wide" role="dialog" aria-modal="true" aria-label="Stock history">
+    <h3>Stock history — ${esc(item.name)}</h3>
+    ${rows ? `<div class="table-wrap"><table class="plain"><thead><tr><th>When</th><th>Type</th><th>Change</th><th>By</th><th>Note</th></tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="muted">No movements yet.</p>`}
+    <div class="row-actions"><button type="button" class="btn-pill btn-ghost" data-notice-close>Close</button></div>
+  </div>`);
+}
+
+async function openPlacementForm(workerId, jobId){
+  const workers = { rows: await listAll('/employees') };
+  const jobs = { rows: await listAll('/jobs') };
+  const employers = { rows: await listAll('/employers') };
+  openForm({
+    title: 'Assign worker',
+    intro: 'Link a registered worker to a real job or client. This is separate from an application.',
+    submit: 'Save placement',
+    fields: [
+      { name: 'employee_id', label: 'Worker', type: 'select', wide: true, value: workerId ? String(workerId) : '', options: workers.rows.map(w => ({ value: String(w.id), text: w.full_name + ' — ' + (w.category || 'worker') })) },
+      { name: 'job_id', label: 'Job', type: 'select', wide: true, value: jobId ? String(jobId) : '', options: [{ value: '', text: 'No job selected' }].concat(jobs.rows.map(j => ({ value: String(j.id), text: j.title + (j.employer_name ? ' — ' + j.employer_name : '') }))) },
+      { name: 'employer_id', label: 'Client (if no job)', type: 'select', wide: true, options: [{ value: '', text: 'Take the client from the job' }].concat(employers.rows.map(e => ({ value: String(e.id), text: e.name }))) },
+      { name: 'start_date', label: 'Assignment start date', type: 'date', value: state.todayISO || '' },
+      { name: 'status', label: 'State', type: 'select', options: ['active', 'ended', 'cancelled'].map(v => ({ value: v, text: label(v) })) },
+      { name: 'terms', label: 'Agreed terms (pay, hours, schedule)', type: 'textarea', wide: true },
+      { name: 'notes', label: 'Notes', type: 'textarea', wide: true }
+    ],
+    onSubmit: async v => {
+      const body = { ...v };
+      body.employee_id = Number(v.employee_id);
+      if (v.job_id) body.job_id = Number(v.job_id); else delete body.job_id;
+      if (v.employer_id) body.employer_id = Number(v.employer_id); else delete body.employer_id;
+      await api('/placements', { method: 'POST', body });
+    }
+  });
+}
+
+function openPlacementEdit(p){
+  openForm({
+    title: 'Placement — ' + p.worker_name,
+    submit: 'Save changes',
+    fields: [
+      { name: 'start_date', label: 'Start date', type: 'date', value: p.start_date || '' },
+      { name: 'end_date', label: 'End date', type: 'date', value: p.end_date || '' },
+      { name: 'status', label: 'State', type: 'select', value: p.status, options: ['active', 'ended', 'cancelled'].map(v => ({ value: v, text: label(v) })) },
+      { name: 'terms', label: 'Agreed terms', type: 'textarea', wide: true, value: p.terms || '' },
+      { name: 'notes', label: 'Notes', type: 'textarea', wide: true, value: p.notes || '' }
+    ],
+    onSubmit: async v => { await api('/placements/' + p.id, { method: 'PATCH', body: v }); }
+  });
+}
+
+function diffText(before, after){
+  try {
+    const b = JSON.parse(before || '{}'), a = JSON.parse(after || '{}');
+    const keys = [...new Set([...Object.keys(b), ...Object.keys(a)])].filter(k => !['updated_at'].includes(k) && String(b[k] ?? '') !== String(a[k] ?? ''));
+    return keys.map(k => k + ': ' + (b[k] ?? '—') + ' → ' + (a[k] ?? '—')).join('; ') || '—';
+  } catch { return '—'; }
+}
+
+async function openFinanceHistory(entity, id){
+  const data = await api('/finance/history?entity=' + encodeURIComponent(entity) + '&id=' + encodeURIComponent(id));
+  const rows = (data.rows || []).map(h => [
+    esc((h.at ? shortDate(h.at) + ' ' + clockTime(h.at) : '—') + ' · ' + (h.username || '—')),
+    esc(entity.slice(0, -1) + ' #' + h.entity_id + ' · ' + h.action) + '<br>' + esc(h.reason)
+      + '<br><span class="log">' + esc(diffText(h.before_json, h.after_json)) + '</span>'
+  ]);
+  openDetail('Change history — ' + entity.slice(0, -1) + ' #' + id, rows);
+}
+
+function openSettingsForm(){
+  const s = state.settings || {};
+  openForm({
+    title: 'Business settings',
+    intro: 'Business details, time zone and backup settings. Currency and placement fees are finance settings and only the developer can change them.',
+    submit: 'Save settings',
+    fields: [
+      { name: 'business_name', label: 'Business name', value: s.business_name || '' },
+      { name: 'business_phone', label: 'Business phone', value: s.business_phone || '' },
+      { name: 'business_email', label: 'Business email', value: s.business_email || '' },
+      { name: 'business_address', label: 'Business address', value: s.business_address || '' },
+      { name: 'business_timezone', label: 'Business time zone', value: s.business_timezone || 'Africa/Mogadishu', placeholder: 'Africa/Mogadishu' },
+      { name: 'backup_retention_days', label: 'Keep backups for (days)', type: 'number', value: s.backup_retention_days || '14' },
+      { name: 'backup_hour', label: 'Daily backup hour (0–23, business time)', type: 'number', value: s.backup_hour || '2' }
+    ],
+    onSubmit: async v => {
+      const body = { ...v };
+      body.backup_retention_days = Number(v.backup_retention_days);
+      body.backup_hour = Number(v.backup_hour);
+      await api('/settings', { method: 'PATCH', body });
+      await loadMe();
+    }
+  });
+}
+
+function openPasswordForm(){
+  openForm({
+    title: 'Change my password',
+    intro: 'Other devices signed in to your account are signed out.',
+    submit: 'Change password',
+    fields: [
+      { name: 'current_password', label: 'Current password', type: 'password', required: true },
+      { name: 'new_password', label: 'New password (8+ characters, letters and numbers)', type: 'password', required: true },
+      { name: 'confirm_password', label: 'Confirm new password', type: 'password', required: true }
+    ],
+    onSubmit: async v => {
+      if (v.new_password !== v.confirm_password) throw new Error('The two new passwords do not match.');
+      await api('/me/password', { method: 'POST', body: { current_password: v.current_password, new_password: v.new_password } });
+    }
+  });
+}
+
+async function runGlobalSearch(q){
+  const term = encodeURIComponent(q);
+  const [workers, clients, jobs, projects] = await Promise.all([
+    api('/employees?q=' + term + '&pageSize=10'),
+    api('/employers?q=' + term + '&pageSize=10'),
+    api('/jobs?q=' + term + '&pageSize=10'),
+    state.me.role === 'receptionist' ? Promise.resolve({ rows: [] }) : api('/projects?q=' + term + '&pageSize=10')
+  ]);
+  const rows = []
+    .concat(workers.rows.map(w => ['Worker', esc(w.full_name) + ' — ' + esc(label(w.status)) + ' · ' + esc(w.phone)]))
+    .concat(clients.rows.map(c => ['Client', esc(c.name) + ' — ' + esc(c.phone)]))
+    .concat(jobs.rows.map(j => ['Job', esc(j.title) + ' — ' + esc(j.employer_name || '—') + ' · ' + esc(label(j.status))]))
+    .concat(projects.rows.map(p => ['Project', esc(p.project_name || p.service_type) + ' — ' + esc(label(p.status))]));
+  if (!rows.length) return openDetail('Search — ' + q, [['Result', 'Nothing found for "' + esc(q) + '".']]);
+  openDetail('Search — ' + q, rows);
+}
+
+async function downloadBackup(name){
+  const data = await api('/backups/download?name=' + encodeURIComponent(name));
+  const bin = atob(data.base64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  const blob = new Blob([bytes], { type: 'application/octet-stream' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = name; a.click();
+  URL.revokeObjectURL(url);
+  toast('Downloaded ' + name);
+}
+
+/* ---------- actions ---------- */
+async function openEmployeeForm(employee){
+  if (!employee && state.me.role !== 'receptionist') return toast('Only the receptionist can register a worker.');
+  const cats = state.categories.length ? state.categories : (await api('/categories')).rows;
+  state.categories = cats;
+  const active = cats.filter(c => c.active);
+  openForm({
+    title: employee ? 'Edit worker' : 'New worker',
+    intro: employee ? null : 'Collect the registration fee before you save. The fee is fixed and cannot be changed.',
+    submit: employee ? 'Save changes' : 'Add worker',
+    fields: [
+      { name: 'full_name', label: 'Full name', required: true, value: employee ? employee.full_name : '' },
+      { name: 'phone', label: 'Phone', type: 'tel', required: true, value: employee ? employee.phone : '' },
+      { name: 'area', label: 'Area', value: employee ? employee.area : '' },
+      { name: 'category', label: 'Job category', type: 'select', value: employee ? employee.category : '', options: active.map(c => ({ value: c.name, text: c.name })) },
+      { name: 'status', label: 'Application status', type: 'select', value: employee ? employee.status : 'new_applicant',
+        options: ['new_applicant', 'documents_pending', 'verification_in_progress', 'verified', 'available', 'matched', 'interview', 'placed', 'working', 'unavailable', 'suspended', 'archived'].map(v => ({ value: v, text: label(v) })) },
+      { name: 'availability', label: 'Availability', type: 'select', value: employee ? employee.availability : 'available',
+        options: ['available', 'notice', 'unavailable'].map(v => ({ value: v, text: label(v) })) },
+      { name: 'id_type', label: 'ID document type', value: employee ? employee.id_type : '', placeholder: 'National ID, passport…' },
+      { name: 'id_number', label: 'ID number', value: employee ? employee.id_number : '' },
+      { name: 'skills', label: 'Skills and experience', type: 'textarea', wide: true, value: employee ? employee.skills : '' },
+      ...(employee ? [] : [
+        { name: 'registration_fee', label: 'Registration fee (fixed)', value: money(state.fees.employee), readonly: true },
+        { name: 'registration_method', label: 'Registration fee paid by', type: 'select', required: true, value: '',
+          options: [{ value: '', text: 'Choose payment method' }].concat(['cash', 'mobile_money', 'bank'].map(v => ({ value: v, text: label(v) }))) }
+      ]),
+      { name: 'notes', label: 'Office notes', type: 'textarea', wide: true, value: employee ? employee.notes : '' }
+    ],
+    onSubmit: async v => {
+      if (employee) await api('/employees/' + employee.id, { method: 'PATCH', body: v });
+      else await api('/employees', { method: 'POST', body: v });
+    }
+  });
+}
+
+function openGuarantorForm(employeeId){
+  const employee = state.employees.find(e => String(e.id) === String(employeeId));
+  openForm({
+    title: 'Guarantor (Damiin)',
+    intro: 'Record the guarantor for ' + (employee ? employee.full_name : 'this worker') + '. Get consent before you save.',
+    submit: 'Save guarantor',
+    fields: [
+      { name: 'full_name', label: 'Guarantor name', required: true },
+      { name: 'phone', label: 'Phone', type: 'tel', required: true },
+      { name: 'area', label: 'Area' },
+      { name: 'relationship', label: 'Relationship', placeholder: 'Brother, employer…' },
+      { name: 'id_status', label: 'ID check', type: 'select', options: ['not_checked', 'pending', 'verified', 'rejected'].map(v => ({ value: v, text: label(v) })) },
+      { name: 'agreement_date', label: 'Agreement date', type: 'date' },
+      { name: 'consent', label: 'Consent given (yes / no)', value: 'yes' },
+      { name: 'notes', label: 'Verification notes', type: 'textarea', wide: true }
+    ],
+    onSubmit: async v => {
+      await api('/employees/' + employeeId + '/guarantor', {
+        method: 'POST',
+        body: { ...v, consent: /^y/i.test(v.consent || '') }
+      });
+    }
+  });
+}
+
+function openEmployerForm(employer){
+  openForm({
+    title: employer ? 'Edit client' : 'New client',
+    submit: employer ? 'Save changes' : 'Add client',
+    done: employer ? 'Saved.' : 'Client added.',
+    fields: [
+      { name: 'name', label: 'Business or customer name', required: true, value: employer ? employer.name : '' },
+      { name: 'contact_name', label: 'Contact person', value: employer ? employer.contact_name : '' },
+      { name: 'phone', label: 'Phone', type: 'tel', required: true, value: employer ? employer.phone : '' },
+      { name: 'email', label: 'Email', type: 'email', value: employer ? employer.email : '' },
+      { name: 'address', label: 'Address or area', wide: true, value: employer ? employer.address : '' },
+      { name: 'business_type', label: 'Type of business', value: employer ? employer.business_type : '' },
+      { name: 'workers_needed', label: 'Workers requested', type: 'number', value: employer ? employer.workers_needed : '' },
+      { name: 'categories', label: 'Categories needed', wide: true, value: employer ? employer.categories : '', placeholder: 'Cleaner, waiter…' },
+      { name: 'status', label: 'State', type: 'select', value: employer ? employer.status : 'active',
+        options: ['active', 'paused', 'closed'].map(v => ({ value: v, text: label(v) })) },
+      { name: 'notes', label: 'Notes', type: 'textarea', wide: true, value: employer ? employer.notes : '' }
+    ],
+    onSubmit: async v => {
+      if (employer){
+        await api('/employers/' + employer.id, { method: 'PATCH', body: v });
+        return;
+      }
+      try {
+        await api('/employers', { method: 'POST', body: v });
+      } catch (err){
+        if (err.status !== 409 || !err.data || !err.data.existing) throw err;
+        closeIfOpen();
+        const ex = err.data.existing;
+        const choice = await dialogChoice({
+          title: 'Existing client found',
+          text: 'This phone number already belongs to "' + ex.name + '" (' + ex.phone + ').',
+          options: [
+            { label: 'Open the existing client', value: 'open' },
+            { label: 'Create a new client anyway', value: 'new' },
+            { label: 'Cancel', value: 'cancel' }
+          ]
+        });
+        if (choice === 'open'){
+          const data = await api('/employers/' + ex.id);
+          showClientRecord(data.employer);
+        } else if (choice === 'new'){
+          await api('/employers', { method: 'POST', body: { ...v, force_duplicate: true } });
+          return;
+        }
+        err.handled = true;
+        throw err;
+      }
+    }
+  });
+}
+
+async function openJobForm(job){
+  state.employers = await listAll('/employers');
+  const statuses = ['new', 'matching', 'interview', 'placed', 'cancelled'];
+  openForm({
+    title: job ? 'Edit job request' : 'New job request',
+    intro: 'Workers an employer asks for.',
+    submit: job ? 'Save changes' : 'Add job',
+    fields: [
+      { name: 'title', label: 'Job', required: true, value: job ? job.title : '', placeholder: '2 cleaners' },
+      { name: 'employer_id', label: 'Client', type: 'select', wide: true, value: job && job.employer_id ? String(job.employer_id) : '',
+        options: [{ value: '', text: 'No client selected' }].concat(state.employers.map(e => ({ value: String(e.id), text: e.name }))) },
+      { name: 'category', label: 'Category', value: job ? job.category || '' : '' },
+      { name: 'workers_needed', label: 'Workers needed', type: 'number', value: job ? String(job.workers_needed || 1) : '1' },
+      { name: 'start_date', label: 'Start date', type: 'date', value: job ? job.start_date || '' : '' },
+      ...(job ? [{ name: 'status', label: 'State', type: 'select', value: job.status, options: statuses.map(v => ({ value: v, text: label(v) })) }] : []),
+      { name: 'notes', label: 'Notes', type: 'textarea', wide: true, value: job ? job.notes || '' : '' }
+    ],
+    onSubmit: async v => {
+      const body = { ...v, workers_needed: Number(v.workers_needed) || 1, employer_id: v.employer_id ? Number(v.employer_id) : null };
+      if (job) await api('/jobs/' + job.id, { method: 'PATCH', body });
+      else await api('/jobs', { method: 'POST', body });
+    }
+  });
+}
+
+async function openPaymentForm(){
+  const canLink = state.me.role === 'receptionist';
+  let options = [{ value: '', text: 'No invoice linked' }];
+  if (canLink){
+    const inv = await listAll('/invoices');
+    options = options.concat(inv.filter(i => ['unpaid', 'partial'].includes(i.status) && i.doc_type === 'invoice').map(i => ({
+      value: String(i.id), text: i.number + ' — ' + i.party_name + ' — ' + money(i.amount)
+    })));
+  }
+  openForm({
+    title: 'Record payment',
+    submit: 'Save payment',
+    fields: [
+      { name: 'invoice_id', label: 'Invoice', type: 'select', wide: true, options },
+      { name: 'amount', label: 'Amount', type: 'number', step: '0.01', required: true },
+      { name: 'method', label: 'Method', type: 'select', options: ['cash', 'mobile_money', 'bank'].map(v => ({ value: v, text: label(v) })) },
+      { name: 'note', label: 'Note', wide: true, placeholder: 'Who paid, or what for' }
+    ],
+    onSubmit: async v => {
+      const body = { amount: Number(v.amount), method: v.method, note: v.note };
+      if (v.invoice_id) body.invoice_id = Number(v.invoice_id);
+      await api('/payments', { method: 'POST', body });
+    }
+  });
+}
+
+async function openInvoiceForm(docType){
+  const type = docType === 'quotation' ? 'quotation' : 'invoice';
+  const emps = { rows: await listAll('/employers') };
+  openForm({
+    title: type === 'quotation' ? 'New quotation' : 'New invoice',
+    intro: 'After saving you can print it or save it as PDF.',
+    submit: type === 'quotation' ? 'Create quotation' : 'Create invoice',
+    fields: [
+      { name: 'party_type', label: 'Bill to', type: 'select', options: [{ value: 'employer', text: 'Employer / customer' }, { value: 'employee', text: 'Employee' }] },
+      { name: 'employer_id', label: 'Linked client (optional)', type: 'select', wide: true, options: [{ value: '', text: 'No client linked' }].concat(emps.rows.map(e => ({ value: String(e.id), text: e.name + ' — ' + e.phone }))) },
+      { name: 'party_name', label: 'Name on the document', required: true },
+      { name: 'amount', label: 'Amount', type: 'number', step: '0.01', required: true },
+      { name: 'description', label: 'Service description', wide: true, placeholder: 'Deep cleaning of 3 floors' },
+      { name: type === 'quotation' ? 'valid_until' : 'due_date', label: type === 'quotation' ? 'Valid until' : 'Due date', type: 'date' },
+      { name: 'terms', label: 'Terms and conditions', type: 'textarea', wide: true }
+    ],
+    onSubmit: async v => {
+      const body = { ...v, doc_type: type, amount: Number(v.amount) };
+      if (v.employer_id) body.employer_id = Number(v.employer_id); else delete body.employer_id;
+      const out = await api('/invoices', { method: 'POST', body });
+      toast((type === 'quotation' ? 'Quotation ' : 'Invoice ') + out.number + ' created.');
+    }
+  });
+}
+
+function openExpenseForm(){
+  openForm({
+    title: 'Add expense',
+    submit: 'Save expense',
+    fields: [
+      { name: 'category', label: 'Category', required: true, placeholder: 'Supplies, transport…' },
+      { name: 'amount', label: 'Amount', type: 'number', step: '0.01', required: true },
+      { name: 'spent_at', label: 'Date', type: 'date' },
+      { name: 'description', label: 'Description', wide: true }
+    ],
+    onSubmit: async v => { await api('/expenses', { method: 'POST', body: { ...v, amount: Number(v.amount) } }); }
+  });
+}
+
+function openStaffForm(){
+  openForm({
+    title: 'New staff account',
+    intro: 'Give this password to the person in private. You cannot see it later.',
+    submit: 'Create account',
+    fields: [
+      { name: 'name', label: 'Full name', required: true },
+      { name: 'username', label: 'Username', required: true, placeholder: 'muhim.newstaff' },
+      { name: 'role', label: 'Role', type: 'select', options: ['manager', 'receptionist', 'operations'].map(v => ({ value: v, text: ROLE_FULL[v] })) },
+      { name: 'password', label: 'First password', type: 'password', required: true }
+    ],
+    onSubmit: async v => { await api('/staff', { method: 'POST', body: v }); }
+  });
+}
+
+function openResetForm(staffRow){
+  openForm({
+    title: 'Reset password',
+    intro: 'Set a new password for ' + staffRow.name + '. Their open sessions are closed.',
+    submit: 'Set password',
+    fields: [
+      { name: 'password', label: 'New password', type: 'password', required: true }
+    ],
+    onSubmit: async v => { await api('/staff/' + staffRow.id, { method: 'PATCH', body: { password: v.password } }); }
+  });
+}
+
+/* ---------- desk events ---------- */
+const PANEL_FOR = { staff: 'staff', clients: 'clients', jobs: 'jobs', placements: 'jobs', messages: 'messages', projects: 'projects', stock: 'stock', invoices: 'reports', payments: 'reports', expenses: 'reports', audit: 'team' };
+function refreshFor(key){ openDeskPanel(PANEL_FOR[key] || key); }
+function closeIfOpen(){ if ($('.desk-notice')) closeModal(); }
+async function getEnquiryRow(id){
+  let row = state.enquiries.find(x => String(x.id) === String(id));
+  if (!row){ const d = await api('/enquiries/' + id); row = d.enquiry; }
+  return row;
+}
+async function doConvert(row){
+  const body = {};
+  if (!row.phone){
+    const phone = await dialogPrompt({ title: 'Phone number', text: 'This message has no phone number. Enter one to make a client.', label: 'Phone number', type: 'tel', required: true, submit: 'Continue' });
+    if (!phone) return;
+    body.phone = phone;
+  }
+  try {
+    await api('/enquiries/' + row.id + '/convert', { method: 'POST', body });
+  } catch (err){
+    if (err.status === 409 && err.data && err.data.existing){
+      closeIfOpen();
+      const ex = err.data.existing;
+      const choice = await dialogChoice({
+        title: 'Existing client found',
+        text: 'This phone number already belongs to "' + ex.name + '" (' + ex.phone + ').',
+        options: [
+          { label: 'Attach this message and a new job to ' + ex.name, value: 'attach' },
+          { label: 'Create a new client anyway', value: 'new' },
+          { label: 'Cancel', value: 'cancel' }
+        ]
+      });
+      if (!choice || choice === 'cancel') return;
+      const payload = choice === 'attach' ? { ...body, employer_id: ex.id } : { ...body, force_new_client: true };
+      await api('/enquiries/' + row.id + '/convert', { method: 'POST', body: payload });
+    } else throw err;
+  }
+  toast('Client and job request created.');
+  closeIfOpen();
+  openDeskPanel(state.view);
+}
+async function doSignOut(){
+  try { await api('/logout', { method: 'POST' }); } catch { /* already gone */ }
+  stopRefresh();
+  closeIfOpen();
+  $('#deskShell').classList.add('signedout');
+  signinView.style.display = '';
+  signinUser.value = '';
+  signinPassword.value = '';
+  signinPassword.type = 'password';
+  pwdVisible = false;
+  showPwdBtn.setAttribute('aria-label', 'Show password');
+  clearSigninError();
+  busy(false);
+  startScroll();
+}
+
+const CLICK_ATTRS = ['data-new-job','data-edit-job','data-new-employee','data-edit-employee','data-guarantor','data-new-employer','data-edit-employer','data-new-payment','data-new-invoice','data-new-quotation','data-new-expense','data-new-staff','data-reset-staff','data-toggle-staff','data-export','data-available','data-convert-message','data-open-client','data-open-job','data-search-go','data-clear-filter','data-page-key','data-open-message','data-followup-message','data-followup-done','data-new-project','data-edit-project','data-open-project','data-project-material','data-verify-project','data-close-project','data-new-stock','data-edit-stock','data-stock-move','data-stock-history','data-new-placement','data-end-placement','data-invoice-placement','data-edit-placement','data-fin-history','data-print-doc','data-open-settings','data-run-backup','data-download-backup','data-end-session'];
+
+document.addEventListener('click', async e => {
+  const el = e.target.closest('button, a');
+  if (!el) return;
+  const has = name => el.hasAttribute(name);
+  const attr = name => el.getAttribute(name);
+  if (has('data-notice-close')){ closeModal(); return; }
+  if (!CLICK_ATTRS.some(has)) return;
+  try {
+    if (has('data-new-job')) openJobForm(null);
+    else if (has('data-edit-job')){
+      const row = state.jobs.find(x => String(x.id) === attr('data-edit-job'));
+      if (row) openJobForm(row);
+    }
+    else if (has('data-new-employee')) openEmployeeForm(null);
+    else if (has('data-edit-employee')){
+      const row = state.employees.find(x => String(x.id) === attr('data-edit-employee'));
+      if (row) openEmployeeForm(row);
+    } else if (has('data-guarantor')) openGuarantorForm(attr('data-guarantor'));
+    else if (has('data-new-employer')) openEmployerForm(null);
+    else if (has('data-edit-employer')){
+      const row = state.employers.find(x => String(x.id) === attr('data-edit-employer'));
+      if (row) openEmployerForm(row);
+    } else if (has('data-new-payment')) openPaymentForm();
+    else if (has('data-new-invoice')) openInvoiceForm('invoice');
+    else if (has('data-new-quotation')) openInvoiceForm('quotation');
+    else if (has('data-new-expense')) openExpenseForm();
+    else if (has('data-new-staff')) openStaffForm();
+    else if (has('data-reset-staff')){
+      const row = state.staff.find(x => String(x.id) === attr('data-reset-staff'));
+      if (row) openResetForm(row);
+    } else if (has('data-toggle-staff')){
+      const id = attr('data-toggle-staff');
+      const on = attr('data-active') === '1';
+      await api('/staff/' + id, { method: 'PATCH', body: { active: !on } });
+      toast(on ? 'Account switched off.' : 'Account switched on.');
+      openDeskPanel(state.view);
+    } else if (has('data-end-session')){
+      const ok = await dialogConfirm({ title: 'End this session?', text: 'That device is signed out at once.', submit: 'End session', danger: true });
+      if (!ok) return;
+      await api('/sessions/' + encodeURIComponent(attr('data-end-session')), { method: 'DELETE' });
+      toast('Session ended.');
+      openDeskPanel('team');
+    } else if (has('data-available')){
+      await api('/employees/' + attr('data-available'), { method: 'PATCH', body: { status: 'available', availability: 'available' } });
+      toast('Worker marked available.');
+      openDeskPanel(state.view);
+    } else if (has('data-open-client')){
+      const data = await api('/employers/' + attr('data-open-client'));
+      showClientRecord(data.employer);
+    } else if (has('data-open-job')){
+      const data = await api('/jobs/' + attr('data-open-job'));
+      showJobRecord(data.job);
+    } else if (has('data-open-message')){
+      await openMessageDetail(attr('data-open-message'));
+    } else if (has('data-convert-message')){
+      const row = await getEnquiryRow(attr('data-convert-message'));
+      await doConvert(row);
+    } else if (has('data-followup-message')){
+      const row = await getEnquiryRow(attr('data-followup-message'));
+      closeIfOpen();
+      openFollowUpForm(row);
+    } else if (has('data-followup-done')){
+      const id = attr('data-followup-done');
+      closeIfOpen();
+      const note = await dialogPrompt({ title: 'Mark follow-up done', text: 'Add a short note (optional).', label: 'Note', multiline: true, submit: 'Mark done' });
+      if (note === null) return;
+      await api('/enquiries/' + id + '/followup/done', { method: 'POST', body: { note } });
+      toast('Follow-up marked done.');
+      openDeskPanel(state.view);
+    } else if (has('data-search-go')){
+      const panel = attr('data-search-go');
+      const input = document.getElementById('search-' + panel);
+      state.q[panel] = input ? input.value.trim() : '';
+      state.page[panel] = 1;
+      refreshFor(panel);
+    } else if (has('data-clear-filter')){
+      const panel = attr('data-clear-filter');
+      state.q[panel] = ''; state.filter[panel] = ''; state.page[panel] = 1;
+      refreshFor(panel);
+    } else if (has('data-page-key')){
+      const key = attr('data-page-key');
+      state.page[key] = Number(attr('data-page')) || 1;
+      refreshFor(key);
+    } else if (has('data-new-project')) openProjectForm(null);
+    else if (has('data-edit-project')){
+      const row = state.projects.find(x => String(x.id) === attr('data-edit-project'));
+      if (row){ closeIfOpen(); openProjectForm(row); }
+    } else if (has('data-open-project')) await openProjectDetail(attr('data-open-project'));
+    else if (has('data-project-material')){
+      const pid = attr('data-project-material');
+      closeIfOpen();
+      await openMaterialForm(pid);
+    } else if (has('data-verify-project')){
+      const ok = await dialogConfirm({ title: 'Verify completed work?', text: 'The project is marked completed at 100%.', submit: 'Mark completed' });
+      if (!ok) return;
+      await api('/projects/' + attr('data-verify-project'), { method: 'PATCH', body: { status: 'completed', progress: 100 } });
+      toast('Project marked completed.');
+      openDeskPanel('projects');
+    } else if (has('data-close-project')){
+      const ok = await dialogConfirm({ title: 'Close this project?', text: 'A closed project keeps all its history.', submit: 'Close project' });
+      if (!ok) return;
+      await api('/projects/' + attr('data-close-project'), { method: 'PATCH', body: { status: 'closed' } });
+      toast('Project closed.');
+      openDeskPanel('projects');
+    } else if (has('data-new-stock')) openStockForm(null);
+    else if (has('data-edit-stock')){
+      const row = state.inventory.find(x => String(x.id) === attr('data-edit-stock'));
+      if (row) openStockForm(row);
+    } else if (has('data-stock-move')){
+      const id = attr('data-stock-move');
+      const row = state.inventory.find(x => String(x.id) === id) || (state.lowStock || []).find(x => String(x.id) === id);
+      if (row) openMoveForm(row);
+    } else if (has('data-stock-history')){
+      const row = state.inventory.find(x => String(x.id) === attr('data-stock-history'));
+      if (row) await openStockHistory(row);
+    } else if (has('data-new-placement')){
+      closeIfOpen();
+      await openPlacementForm(attr('data-new-placement') || null, attr('data-job') || null);
+    } else if (has('data-end-placement')){
+      const ok = await dialogConfirm({ title: 'End this placement?', text: 'The end date is set to today.', submit: 'End placement', danger: true });
+      if (!ok) return;
+      await api('/placements/' + attr('data-end-placement'), { method: 'PATCH', body: { status: 'ended' } });
+      toast('Placement ended.');
+      openDeskPanel('jobs');
+    } else if (has('data-invoice-placement')){
+      const ok = await dialogConfirm({ title: 'Create placement fee invoice?', text: 'One invoice is made for this placement. You cannot charge it twice.', submit: 'Create invoice' });
+      if (!ok) return;
+      const out = await api('/placements/' + attr('data-invoice-placement') + '/invoice', { method: 'POST' });
+      toast('Invoice ' + out.number + ' created.');
+      openDeskPanel('jobs');
+    } else if (has('data-edit-placement')){
+      const row = state.placements.find(x => String(x.id) === attr('data-edit-placement'));
+      if (row) openPlacementEdit(row);
+    } else if (has('data-fin-history')){
+      const parts = attr('data-fin-history').split(':');
+      await openFinanceHistory(parts[0], parts[1]);
+    } else if (has('data-print-doc')){
+      openDoc(attr('data-print-doc'), attr('data-doc-id'));
+    } else if (has('data-open-settings')){
+      const st = await api('/settings');
+      state.settings = st.settings;
+      openSettingsForm();
+    } else if (has('data-run-backup')){
+      el.disabled = true;
+      try {
+        const out = await api('/backups/run', { method: 'POST' });
+        toast('Backup written: ' + out.name);
+        openDeskPanel('reports');
+      } finally { el.disabled = false; }
+    } else if (has('data-download-backup')){
+      await downloadBackup(attr('data-download-backup'));
+    } else if (has('data-export')){
+      const table = attr('data-export');
+      const data = await api('/export?table=' + encodeURIComponent(table));
+      const blob = new Blob([data.csv], { type: 'text/csv;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = data.filename;
+      a.click();
+      URL.revokeObjectURL(url);
+      toast('Downloaded ' + data.filename);
+    }
+  } catch (err){
+    toast(err.message);
+  }
+});
+
+document.addEventListener('change', async e => {
+  const filt = e.target.closest('[data-filter-panel]');
+  if (filt){
+    const panel = filt.getAttribute('data-filter-panel');
+    state.filter[panel] = filt.value;
+    state.page[panel] = 1;
+    refreshFor(panel);
+    return;
+  }
+  const job = e.target.closest('[data-job-status]');
+  const msg = e.target.closest('[data-enquiry-status]');
+  const proj = e.target.closest('[data-project-status]');
+  if (!job && !msg && !proj) return;
+  try {
+    if (job){
+      await api('/jobs/' + job.getAttribute('data-job-status'), { method: 'PATCH', body: { status: job.value } });
+      toast('Job updated.');
+    } else if (proj){
+      await api('/projects/' + proj.getAttribute('data-project-status'), { method: 'PATCH', body: { status: proj.value } });
+      toast('Project updated.');
+      openDeskPanel('projects');
+    } else {
+      await api('/enquiries/' + msg.getAttribute('data-enquiry-status'), { method: 'PATCH', body: { status: msg.value } });
+      toast('Message marked ' + label(msg.value).toLowerCase() + '.');
+      openDeskPanel(state.view);
+    }
+  } catch (err){
+    toast(err.message);
+    refreshFor(state.view);
+  }
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || !e.target || !e.target.id || !e.target.id.startsWith('search-')) return;
+  e.preventDefault();
+  const panel = e.target.id.slice(7);
+  state.q[panel] = e.target.value.trim();
+  state.page[panel] = 1;
+  refreshFor(panel);
+});
+
+/* ---------- search / alerts / refresh ---------- */
+$('#deskSearch').addEventListener('click', async () => {
+  const q = await dialogPrompt({ title: 'Search the desk', text: 'Find workers, clients, jobs and projects by name, phone or word.', label: 'Name, phone or word', required: true, submit: 'Search' });
+  if (!q) return;
+  try { await runGlobalSearch(q); } catch (err){ toast(err.message); }
+});
+
+$('#deskNotif').addEventListener('click', async () => {
+  try {
+    const data = await api('/notifications');
+    const rows = data.items.length ? data.items.map(i => ['Alert', esc(i.text)]) : [['Alerts', 'No alerts right now.']];
+    openDetail('Alerts', rows);
+  } catch (err){
+    toast(err.message);
+  }
+});
+
+let refreshTimer = null;
+function startRefresh(){
+  stopRefresh();
+  refreshTimer = setInterval(() => {
+    $('#freshLabel').textContent = 'Updated ' + new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+  }, 30000);
+}
+function stopRefresh(){
+  if (refreshTimer){ clearInterval(refreshTimer); refreshTimer = null; }
+}
+$('#freshChip').addEventListener('click', () => {
+  $('#freshLabel').textContent = 'Updated ' + new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+  if (state.me) openDeskPanel(state.view);
+});
+
+/* ---------- sign out ---------- */
+$('#deskUser').addEventListener('click', async () => {
+  const choice = await dialogChoice({
+    title: 'Your account',
+    text: state.me ? state.me.name + ' · ' + ROLE_FULL[state.me.role] : '',
+    options: [
+      { label: 'Change my password', value: 'password' },
+      { label: 'Sign out', value: 'logout' }
+    ]
+  });
+  if (choice === 'password') openPasswordForm();
+  else if (choice === 'logout') doSignOut();
+});
+
+/* ---------- back to public site ---------- */
+$('#backToPublic').addEventListener('click', e => {
+  e.preventDefault();
+  window.location.href = '/index.html';
+});
+
+/* ---------- idle sign-out ---------- */
+let lastActivity = Date.now();
+['click', 'keydown', 'pointerdown', 'scroll'].forEach(ev => addEventListener(ev, () => { lastActivity = Date.now(); }, { passive: true }));
+setInterval(() => {
+  if (!state.me) return;
+  const limit = (state.idleMinutes || 30) * 60000;
+  if (Date.now() - lastActivity > limit){
+    fetch('/api/logout', { method: 'POST' }).catch(() => {});
+    sessionEnded();
+  }
+}, 60000);
+
+/* ---------- keyboard ---------- */
+addEventListener('keydown', e => {
+  if (e.key === 'Escape' && $('.desk-notice')) closeModal();
+});
+
+/* ---------- start ---------- */
+(async function start(){
+  try {
+    const me = await loadMe();
+    showDesk(me);
+  } catch {
+    // No session: stay on the sign-in card.
+  }
+})();
+
+</script>
+</body>
+</html>
