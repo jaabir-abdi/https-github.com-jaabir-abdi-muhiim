@@ -395,6 +395,22 @@ body{background:var(--tpl-panel)}
 .badge-state{background:#e8f4fb;color:var(--tpl-blue-dark);border-radius:3px}
 table.plain thead th{color:#4a6a86}
 .desk-notice-card h3{color:var(--tpl-navy)}
+
+/* Phone layout fixes */
+.desk-nav{scrollbar-width:none}
+.desk-nav::-webkit-scrollbar{display:none}
+.desk-nav .ribbon{flex:0 0 auto}
+body:has(#deskShell.signedout) .fresh{display:none}
+@media (max-width:639px){
+  .signin-grid{padding-inline:1rem}
+  .signin-bg::after{background:linear-gradient(180deg,rgba(240,248,253,.95) 0%,rgba(240,248,253,.88) 45%,rgba(240,248,253,.82) 70%,rgba(240,248,253,.94) 100%)}
+  .signin-left{padding-block:1.25rem 1rem}
+  .signin-right{padding-block:0 1.5rem}
+  .signin-card{max-width:100%}
+  .tpl-topbar{gap:.5rem;padding:.65rem 1rem}
+  .desk-actions{padding-inline:1rem}
+  .fresh{right:.75rem;bottom:.75rem;background:rgba(255,255,255,.94);border:1px solid #d9e4ee;border-radius:999px;padding:.3rem .65rem}
+}
 </style>
 </head>
 <body>
