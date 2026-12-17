@@ -605,8 +605,8 @@ body{background:var(--tpl-panel)}
     <nav class="primary-nav" aria-label="Primary">
       <ul>
         <li><button data-target="home" aria-current="page"><span data-i18n="nav.home">Home</span></button></li>
-        <li><button data-target="recruitment"><span data-i18n="nav.recruitment">Recruitment</span></button></li>
-        <li><button data-target="cleaning"><span data-i18n="nav.cleaning">Cleaning</span></button></li>
+        <li><button data-target="svc-recruitment"><span data-i18n="nav.recruitment">Recruitment</span></button></li>
+        <li><button data-target="svc-cleaning"><span data-i18n="nav.cleaning">Cleaning</span></button></li>
         <li><button data-target="services"><span><span data-i18n="nav.services">Services</span> <em class="caret">▾</em></span></button></li>
         <li><button data-target="about"><span data-i18n="nav.about">About</span></button></li>
         <li><button data-modal><span data-i18n="nav.contact">Contact</span></button></li>
@@ -841,7 +841,7 @@ body{background:var(--tpl-panel)}
       <h2 class="services-h2 lines rv" data-stagger="0"><span class="line"><span data-i18n="svc.h2">What we do best</span></span></h2>
       <ul class="svc-list">
         <li class="rv" data-delay="0">
-          <button class="svc" id="recruitment" data-modal>
+          <button class="svc" id="svc-recruitment" data-modal data-request="Hire workers">
             <span class="svc-idx">01</span>
             <h3 data-i18n="svc.1.t">Recruitment &amp; Placement</h3>
             <p data-i18n="svc.1.d">Verified workers matched to employer requests, from first call to first day.</p>
@@ -849,7 +849,7 @@ body{background:var(--tpl-panel)}
           </button>
         </li>
         <li class="rv" data-delay="80">
-          <button class="svc" id="cleaning" data-modal>
+          <button class="svc" id="svc-cleaning" data-modal data-request="Book cleaning">
             <span class="svc-idx">02</span>
             <h3 data-i18n="svc.2.t">Cleaning &amp; Facility Services</h3>
             <p data-i18n="svc.2.d">Post-construction, commercial, and residential cleaning with photo proof.</p>
@@ -857,7 +857,7 @@ body{background:var(--tpl-panel)}
           </button>
         </li>
         <li class="rv" data-delay="160">
-          <button class="svc" data-modal>
+          <button class="svc" id="svc-hospitality" data-modal data-request="Hire workers">
             <span class="svc-idx">03</span>
             <h3 data-i18n="svc.3.t">Hospitality Staffing</h3>
             <p data-i18n="svc.3.d">Baristas, waiters, cooks, and housekeeping teams for hotels and restaurants.</p>
@@ -865,7 +865,7 @@ body{background:var(--tpl-panel)}
           </button>
         </li>
         <li class="rv" data-delay="240">
-          <button class="svc" data-modal>
+          <button class="svc" id="svc-facility" data-modal data-request="Facility management">
             <span class="svc-idx">04</span>
             <h3 data-i18n="svc.4.t">Facility Management</h3>
             <p data-i18n="svc.4.d">Janitorial teams, equipment, schedules, and quality checks in one contract.</p>
@@ -927,19 +927,19 @@ body{background:var(--tpl-panel)}
       <div class="f-col">
         <h3 data-i18n="foot.company">Company</h3>
         <ul>
-          <li><a class="anim-link" href="#about"><span data-i18n="nav.about">About</span></a></li>
-          <li><a class="anim-link" href="#works"><span data-i18n="nav.work">Our Work</span></a></li>
-          <li><a class="anim-link" href="#numbers"><span data-i18n="foot.numbers">Numbers</span></a></li>
+          <li><a class="anim-link" href="#about" data-target="about"><span data-i18n="nav.about">About</span></a></li>
+          <li><a class="anim-link" href="#works" data-target="works"><span data-i18n="nav.work">Our Work</span></a></li>
+          <li><a class="anim-link" href="#numbers" data-target="numbers"><span data-i18n="foot.numbers">Numbers</span></a></li>
           <li><a class="anim-link" href="#contact" data-modal><span data-i18n="nav.contact">Contact</span></a></li>
         </ul>
       </div>
       <div class="f-col">
         <h3 data-i18n="nav.services">Services</h3>
         <ul>
-          <li><a class="anim-link" href="#recruitment"><span data-i18n="nav.recruitment">Recruitment</span></a></li>
-          <li><a class="anim-link" href="#cleaning"><span data-i18n="nav.cleaning">Cleaning</span></a></li>
-          <li><a class="anim-link" href="#services"><span data-i18n="svc.3.t">Hospitality Staffing</span></a></li>
-          <li><a class="anim-link" href="#services"><span data-i18n="svc.4.t">Facility Management</span></a></li>
+          <li><a class="anim-link" href="#svc-recruitment" data-target="svc-recruitment"><span data-i18n="nav.recruitment">Recruitment</span></a></li>
+          <li><a class="anim-link" href="#svc-cleaning" data-target="svc-cleaning"><span data-i18n="nav.cleaning">Cleaning</span></a></li>
+          <li><a class="anim-link" href="#svc-hospitality" data-target="svc-hospitality"><span data-i18n="svc.3.t">Hospitality Staffing</span></a></li>
+          <li><a class="anim-link" href="#svc-facility" data-target="svc-facility"><span data-i18n="svc.4.t">Facility Management</span></a></li>
         </ul>
       </div>
       <div class="f-col">
@@ -973,8 +973,8 @@ body{background:var(--tpl-panel)}
   <nav class="shell" aria-label="Menu">
     <ul>
       <li><button data-target="home"><span class="nav-index">01</span><span class="nav-label" data-i18n="nav.home">Home</span></button></li>
-      <li><button data-target="recruitment"><span class="nav-index">02</span><span class="nav-label" data-i18n="nav.recruitment">Recruitment</span></button></li>
-      <li><button data-target="cleaning"><span class="nav-index">03</span><span class="nav-label" data-i18n="nav.cleaning">Cleaning</span></button></li>
+      <li><button data-target="svc-recruitment"><span class="nav-index">02</span><span class="nav-label" data-i18n="nav.recruitment">Recruitment</span></button></li>
+      <li><button data-target="svc-cleaning"><span class="nav-index">03</span><span class="nav-label" data-i18n="nav.cleaning">Cleaning</span></button></li>
       <li><button data-target="about"><span class="nav-index">04</span><span class="nav-label" data-i18n="nav.about">About</span></button></li>
       <li><button data-target="works"><span class="nav-index">05</span><span class="nav-label" data-i18n="nav.work">Our Work</span></button></li>
       <li><button data-modal><span class="nav-index">06</span><span class="nav-label" data-i18n="nav.contact">Contact</span></button></li>
@@ -1338,12 +1338,14 @@ const form = $('#requestForm');
 const sendLabel = $('#sendLabel');
 let modalOpen = false;
 
-function openModal(){
+function openModal(requestType){
   closeMenu();
   modalOpen = true;
   modal.classList.add('open');
   modal.setAttribute('aria-hidden', 'false');
   stopScroll();
+  const typeSelect = form.querySelector('[name="request_type"]');
+  if (typeSelect) typeSelect.value = requestType || '';
   setTimeout(() => { const f = $('input', modal); if (f) f.focus(); }, 300);
 }
 function closeModal(){
@@ -1362,7 +1364,7 @@ function closeModal(){
 }
 
 $$('[data-modal]').forEach(el => {
-  el.addEventListener('click', e => { e.preventDefault(); openModal(); });
+  el.addEventListener('click', e => { e.preventDefault(); openModal(el.dataset.request); });
 });
 $('#modalClose').addEventListener('click', closeModal);
 $('#successClose').addEventListener('click', closeModal);
