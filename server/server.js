@@ -28,7 +28,7 @@ const TYPES = {
   '.csv': 'text/csv; charset=utf-8'
 };
 
-const BLOCKED = ['server', 'data', 'node_modules', '.git', '.freebuff', '.cloud-attachments'];
+const PUBLIC_PAGES = new Set(['/index.html', '/staff.html', '/doc.html']);
 
 function sendJson(res, status, data, extraHeaders){
   const body = JSON.stringify(data);
@@ -70,8 +70,9 @@ function serveFile(req, res, pathname){
   const rel = pathname === '/' ? '/index.html' : pathname;
   const target = path.join(ROOT, path.normalize(rel));
   if (!target.startsWith(ROOT + path.sep) || !target.startsWith(ROOT)) return notFound(res);
-  const first = rel.split('/').filter(Boolean)[0];
-  if (first && BLOCKED.includes(first)) return notFound(res);
+  const normalized = path.posix.normalize(rel);
+  if (!PUBLIC_PAGES.has(normalized) && !normalized.startsWith('/assets/')) return notFound(res);
+  if (rel.includes('\\') || normalized !== rel || rel.split('/').some(part => part.startsWith('.'))) return notFound(res);
   fs.stat(target, (err, stat) => {
     if (err || !stat.isFile()) return notFound(res);
     res.writeHead(200, {
@@ -113,7 +114,9 @@ const server = http.createServer(async (req, res) => {
     return sendJson(res, 400, { error: 'Bad request.' });
   }
 
-  const pathname = decodeURIComponent(url.pathname);
+  let pathname;
+  try { pathname = decodeURIComponent(url.pathname); }
+  catch { return sendJson(res, 400, { error: 'Bad request.' }); }
 
   if (pathname.startsWith('/api/')){
     let body;

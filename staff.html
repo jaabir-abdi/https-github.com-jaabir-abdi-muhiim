@@ -292,6 +292,13 @@ select.control.slim{width:auto;min-width:9rem;padding:.3rem 1.75rem .3rem .5rem;
   .form-grid{grid-template-columns:1fr}
   .table-wrap{margin-inline:-.25rem}
 }
+/* Full company lockup using the existing Muhiim logo */
+.staff-company-lockup{display:inline-flex;align-items:center;gap:.5rem;white-space:nowrap}
+.staff-company-lockup .company-text{display:flex;flex-direction:column;line-height:1.1;gap:.18rem}
+.staff-company-lockup .company-sub{font-size:.63rem;font-weight:500;letter-spacing:.025em;color:rgba(10,26,43,.65)}
+.signin-brand .staff-company-lockup .i{width:1.85rem;height:1.85rem}
+.desk-brand .staff-company-lockup .i{width:1.6rem;height:1.6rem}
+@media(max-width:639px){.desk-brand{flex-wrap:wrap;gap:.35rem}.desk-brand .desk-tag{margin-left:0}}
 </style>
 </head>
 <body>
@@ -340,7 +347,7 @@ select.control.slim{width:auto;min-width:9rem;padding:.3rem 1.75rem .3rem .5rem;
 
   <div class="signin-grid">
     <div class="signin-left">
-      <div class="signin-brand"><svg class="i fill" aria-hidden="true"><use href="#logo"/></svg>Muhiim</div>
+      <div class="signin-brand"><span class="staff-company-lockup"><svg class="i fill" aria-hidden="true"><use href="#logo"/></svg><span class="company-text"><span>Muhiim</span><span class="company-sub">Facility Services</span></span></span></div>
       <p class="signin-kicker">Staff portal</p>
       <h1 class="signin-h1">Sign in to the staff dashboard.</h1>
       <p class="signin-copy">Daily status, client and staff records, and the work that gets reported to your team.</p>
@@ -406,7 +413,7 @@ select.control.slim{width:auto;min-width:9rem;padding:.3rem 1.75rem .3rem .5rem;
 <div class="desk signedout" id="deskShell">
   <div class="desk-chrome">
     <div class="desk-brand">
-      <svg class="i fill" aria-hidden="true"><use href="#logo"/></svg>Muhiim
+      <span class="staff-company-lockup"><svg class="i fill" aria-hidden="true"><use href="#logo"/></svg><span class="company-text"><span>Muhiim</span><span class="company-sub">Facility Services</span></span></span>
       <span class="desk-tag" id="deskTag">Staff portal</span>
     </div>
     <div class="desk-title">Staff desk</div>
