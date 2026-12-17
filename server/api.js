@@ -1014,7 +1014,7 @@ on('GET', '/api/finance/history', ['manager'], ctx => {
 function businessInfo(){
   return {
     name: setting('business_name', 'Muhiim Facility Services'),
-    phone: setting('business_phone', '+252 61 000 0000'),
+    phone: setting('business_phone', '+252 61 144 9738'),
     email: setting('business_email', 'info@muhiim.so'),
     address: setting('business_address', 'Mogadishu, Somalia'),
     currency: setting('currency', 'USD')

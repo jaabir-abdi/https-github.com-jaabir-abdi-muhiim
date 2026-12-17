@@ -6,6 +6,7 @@
 <title>Muhiim Facility Services — Recruitment, Staffing & Cleaning</title>
 <meta name="description" content="Muhiim connects employers with verified, dependable workers and delivers professional cleaning and facility services — reliable people, professional services, clean spaces." />
 <meta name="theme-color" content="#0a1a2b" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%230b2b5b'/%3E%3Cpath fill='%2327a55b' d='M24 6c1.8 11 6.3 15.6 17.5 17.5C30.3 25.4 25.8 30 24 41c-1.8-11-6.3-15.6-17.5-17.5C17.7 21.6 22.2 17 24 6Z'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -612,11 +613,11 @@ body{background:var(--tpl-panel)}
 <div class="loader" id="loader" aria-label="Loading Muhiim Facility Services">
   <div class="loader-center">
     <div class="loader-brand"><svg class="i fill" aria-hidden="true"><use href="#logo"/></svg><span>Muhiim</span></div>
-    <p>Reliable People. Professional Services. Clean Spaces.</p>
+    <p data-i18n="loader.tag">Reliable People. Professional Services. Clean Spaces.</p>
   </div>
   <div class="loader-progress">
     <div class="loader-track"><div class="loader-fill" id="loaderFill"></div></div>
-    <div class="loader-meta"><span>Loading</span><span id="loaderCount">000</span></div>
+    <div class="loader-meta"><span data-i18n="loader.loading">Loading</span><span id="loaderCount">000</span></div>
   </div>
 </div>
 
@@ -645,13 +646,13 @@ body{background:var(--tpl-panel)}
         <button type="button" data-lang="so">SO</button>
       </div>
       <div class="clock-chip">
-        <span class="lbl">Local time</span>
+        <span class="lbl" data-i18n="ui.localtime">Local time</span>
         <span class="time" data-clock-time>9:41am</span>
         <span class="dot">•</span>
         <span class="date" data-clock-date>12 March, 2025</span>
       </div>
       <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navmenu">
-        <span><svg class="i" aria-hidden="true"><use href="#grid"/></svg><em>Menu</em></span>
+        <span><svg class="i" aria-hidden="true"><use href="#grid"/></svg><em data-i18n="ui.menu">Menu</em></span>
       </button>
     </div>
   </div>
@@ -779,10 +780,10 @@ body{background:var(--tpl-panel)}
   <!-- Create band -->
   <section class="create" aria-label="We place, we clean">
     <ul class="shell">
-      <li class="rv" data-delay="0"><div class="create-tile create-light">We</div></li>
-      <li class="rv" data-delay="120"><div class="create-tile create-accent">Place</div></li>
+      <li class="rv" data-delay="0"><div class="create-tile create-light" data-i18n="create.we">We</div></li>
+      <li class="rv" data-delay="120"><div class="create-tile create-accent" data-i18n="create.place">Place</div></li>
       <li class="rv" data-delay="240"><div class="create-tile create-dark"><svg class="i" aria-hidden="true"><use href="#arrow-r"/></svg></div></li>
-      <li class="rv" data-delay="360"><div class="create-tile create-ghost">Clean</div></li>
+      <li class="rv" data-delay="360"><div class="create-tile create-ghost" data-i18n="create.clean">Clean</div></li>
     </ul>
   </section>
 
@@ -790,68 +791,68 @@ body{background:var(--tpl-panel)}
   <section id="works" class="works">
     <div class="shell">
       <div class="works-head">
-        <div class="eyebrow boxed rv">Portfolio</div>
+        <div class="eyebrow boxed rv" data-i18n="works.eyebrow">Portfolio</div>
         <h2 class="works-h2 lines rv" data-stagger="0">
-          <span class="line"><span>Selected Work</span></span>
+          <span class="line"><span data-i18n="works.h2">Selected Work</span></span>
         </h2>
       </div>
       <ul class="works-grid">
         <li class="rv" data-delay="0">
-          <a href="#works" aria-label="Hano Mall case study">
+          <a href="#works" data-modal data-request="Book cleaning" aria-label="Hano Mall case study">
             <article class="work-card">
-              <div class="work-meta"><span>Post-construction — 2025</span>
+              <div class="work-meta"><span data-i18n="work.1.meta">Post-construction — 2025</span>
                 <span class="work-badge"><svg class="i" aria-hidden="true"><use href="#arrow-up"/></svg></span>
               </div>
               <div class="work-mark" aria-hidden="true"><div class="wrap"><svg class="i fill"><use href="#logo"/></svg><span class="reg">®</span></div></div>
               <div class="work-body">
                 <h3>Hano Mall</h3>
-                <p>A full post-construction clean for a 12-floor retail build, handed over in nine days.</p>
-                <div class="tags"><span class="tag">Post-Construction</span><span class="tag">Deep Clean</span><span class="tag">Handover</span></div>
+                <p data-i18n="work.1.d">A full post-construction clean for a 12-floor retail build, handed over in nine days.</p>
+                <div class="tags"><span class="tag" data-i18n="work.1.t1">Post-Construction</span><span class="tag" data-i18n="work.1.t2">Deep Clean</span><span class="tag" data-i18n="work.1.t3">Handover</span></div>
               </div>
             </article>
           </a>
         </li>
         <li class="rv" data-delay="90">
-          <a href="#works" aria-label="Amal Hotel case study">
+          <a href="#works" data-modal data-request="Hire workers" aria-label="Amal Hotel case study">
             <article class="work-card">
-              <div class="work-meta"><span>Hospitality — 2024</span>
+              <div class="work-meta"><span data-i18n="work.2.meta">Hospitality — 2024</span>
                 <span class="work-badge"><svg class="i" aria-hidden="true"><use href="#arrow-up"/></svg></span>
               </div>
               <div class="work-mark" aria-hidden="true"><div class="wrap"><svg class="i fill"><use href="#logo"/></svg><span class="reg">®</span></div></div>
               <div class="work-body">
                 <h3>Amal Hotel</h3>
-                <p>Housekeeping and waiting staff placed for a 60-room hotel, verified and trained.</p>
-                <div class="tags"><span class="tag">Hospitality</span><span class="tag">Placement</span><span class="tag">Verification</span></div>
+                <p data-i18n="work.2.d">Housekeeping and waiting staff placed for a 60-room hotel, verified and trained.</p>
+                <div class="tags"><span class="tag" data-i18n="work.2.t1">Hospitality</span><span class="tag" data-i18n="work.2.t2">Placement</span><span class="tag" data-i18n="work.2.t3">Verification</span></div>
               </div>
             </article>
           </a>
         </li>
         <li class="rv" data-delay="180">
-          <a href="#works" aria-label="Sunrise Tower case study">
+          <a href="#works" data-modal data-request="Facility management" aria-label="Sunrise Tower case study">
             <article class="work-card">
-              <div class="work-meta"><span>Commercial — 2024</span>
+              <div class="work-meta"><span data-i18n="work.3.meta">Commercial — 2024</span>
                 <span class="work-badge"><svg class="i" aria-hidden="true"><use href="#arrow-up"/></svg></span>
               </div>
               <div class="work-mark" aria-hidden="true"><div class="wrap"><svg class="i fill"><use href="#logo"/></svg><span class="reg">®</span></div></div>
               <div class="work-body">
                 <h3>Sunrise Tower</h3>
-                <p>A daily janitorial team for 24 floors, with before-and-after reporting on every visit.</p>
-                <div class="tags"><span class="tag">Janitorial</span><span class="tag">Facility</span><span class="tag">Teams</span></div>
+                <p data-i18n="work.3.d">A daily janitorial team for 24 floors, with before-and-after reporting on every visit.</p>
+                <div class="tags"><span class="tag" data-i18n="work.3.t1">Janitorial</span><span class="tag" data-i18n="work.3.t2">Facility</span><span class="tag" data-i18n="work.3.t3">Teams</span></div>
               </div>
             </article>
           </a>
         </li>
         <li class="rv" data-delay="270">
-          <a href="#works" aria-label="Barwaqo Clinic case study">
+          <a href="#works" data-modal data-request="Book cleaning" aria-label="Barwaqo Clinic case study">
             <article class="work-card">
-              <div class="work-meta"><span>Healthcare — 2023</span>
+              <div class="work-meta"><span data-i18n="work.4.meta">Healthcare — 2023</span>
                 <span class="work-badge"><svg class="i" aria-hidden="true"><use href="#arrow-up"/></svg></span>
               </div>
               <div class="work-mark" aria-hidden="true"><div class="wrap"><svg class="i fill"><use href="#logo"/></svg><span class="reg">®</span></div></div>
               <div class="work-body">
                 <h3>Barwaqo Clinic</h3>
-                <p>Hospital-grade cleaning and waste handling under a three-year service contract.</p>
-                <div class="tags"><span class="tag">Healthcare</span><span class="tag">Sanitation</span><span class="tag">Contract</span></div>
+                <p data-i18n="work.4.d">Hospital-grade cleaning and waste handling under a three-year service contract.</p>
+                <div class="tags"><span class="tag" data-i18n="work.4.t1">Healthcare</span><span class="tag" data-i18n="work.4.t2">Sanitation</span><span class="tag" data-i18n="work.4.t3">Contract</span></div>
               </div>
             </article>
           </a>
@@ -994,7 +995,7 @@ body{background:var(--tpl-panel)}
         </ul>
       </div>
       <div class="f-col">
-        <h3>Social</h3>
+        <h3 data-i18n="foot.social">Social</h3>
         <ul>
           <li><a class="anim-link" href="#contact"><span>X / Twitter</span></a></li>
           <li><a class="anim-link" href="#contact"><span>Facebook</span></a></li>
@@ -1005,7 +1006,7 @@ body{background:var(--tpl-panel)}
     </div>
 
     <div class="f-legal">
-      <span data-i18n="foot.rights">© 2025 Muhiim Facility Services. All rights reserved.</span>
+      <span data-i18n="foot.rights">© 2026 Muhiim Facility Services. All rights reserved.</span>
       <div class="links">
         <a class="anim-link" href="#contact"><span data-i18n="foot.privacy">Privacy</span></a>
         <a class="anim-link" href="#contact"><span data-i18n="foot.terms">Terms</span></a>
@@ -1054,7 +1055,7 @@ body{background:var(--tpl-panel)}
         </label>
         <label class="field">
           <span class="cap" data-i18n="form.phone">Phone</span>
-          <input class="control" type="tel" name="phone" placeholder="+252 61 000 0000" maxlength="40" autocomplete="tel" required />
+          <input class="control" type="tel" name="phone" placeholder="+252 61 234 5678" maxlength="40" autocomplete="tel" required />
         </label>
         <label class="field">
           <span class="cap" data-i18n="form.email">Email (optional)</span>
@@ -1133,8 +1134,20 @@ const SO = {
   'cta.btn': 'Bilow mashruuc',
   'foot.about': 'Muhiim waxay isku xirtaa loo shaqeeyayaasha iyo shaqaale la hubiyay, waxayna bixisaa adeegyo nadiifin iyo xarun oo xirfad leh.',
   'foot.company': 'Shirkadda', 'foot.numbers': 'Tirooyinka',
-  'foot.rights': '© 2025 Muhiim Facility Services. Xuquuqda oo dhan way dhowran tahay.',
-  'foot.privacy': 'Asturnaanta', 'foot.terms': 'Shuruudaha',
+  'foot.rights': '© 2026 Muhiim Facility Services. Xuquuqda oo dhan way dhowran tahay.',
+  'foot.privacy': 'Asturnaanta', 'foot.terms': 'Shuruudaha', 'foot.social': 'Baraha Bulshada',
+  'loader.loading': 'Soo rarid', 'loader.tag': 'Dad la aamini karo. Adeegyo xirfad leh. Meelo nadiif ah.',
+  'ui.localtime': 'Waqtiga maxalliga ah', 'ui.menu': 'Liiska',
+  'create.we': 'Waxaan', 'create.place': 'Dhignaa', 'create.clean': 'Nadiifinaa',
+  'works.eyebrow': 'Shaqooyinka', 'works.h2': 'Shaqo La Xushay',
+  'work.1.meta': 'Dhul-dhis ka dib — 2025', 'work.1.d': 'Nadiifin buuxda oo dhul-dhis ka dib loo sameeyay dhismo ganacsi oo 12 dabaq ah, oo lagu dhammeeyay sagaal maalmood.',
+  'work.1.t1': 'Dhul-dhis ka dib', 'work.1.t2': 'Nadiifin qoto dheer', 'work.1.t3': 'Wareejin',
+  'work.2.meta': 'Hoteelada — 2024', 'work.2.d': 'Shaqaale nadiifin iyo adeeg oo loo dhigay hoteel 60 qol ah, oo la hubiyay oo la tababaray.',
+  'work.2.t1': 'Hoteelada', 'work.2.t2': 'Dhigid', 'work.2.t3': 'Hubin',
+  'work.3.meta': 'Ganacsi — 2024', 'work.3.d': 'Koox nadiifin maalinle ah oo 24 dabaq ah, oo leh warbixin sawirro kahor iyo kadib booqasho kasta.',
+  'work.3.t1': 'Nadiifin maalinle', 'work.3.t2': 'Xarunta', 'work.3.t3': 'Kooxo',
+  'work.4.meta': 'Caafimaadka — 2023', 'work.4.d': 'Nadiifin heer caafimaad iyo qaadista qashinka oo hoos yimaada qandaraas adeeg saddex sano ah.',
+  'work.4.t1': 'Caafimaadka', 'work.4.t2': 'Nadiifin caafimaad', 'work.4.t3': 'Qandaraas',
   'wa.title': 'Nala soo xiriir WhatsApp', 'wa.note': 'Riix kaadhka si aad WhatsApp u furto fariin diyaar ah.',
   'wa.job.t': 'Shaqaale raadinaya', 'wa.job.d': 'Shaqo raadinaysaa? Nala soo xiriir.',
   'wa.client.t': 'Macaamiisha', 'wa.client.d': 'Ma u baahan tahay nadiifin ama shaqaale? Nala soo xiriir.', 'wa.go': 'WhatsApp →',

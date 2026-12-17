@@ -359,7 +359,7 @@ const SETTINGS = [
   ['session_idle_minutes', '30'],
   ['business_timezone', 'Africa/Mogadishu'],
   ['business_name', 'Muhiim Facility Services'],
-  ['business_phone', '+252 61 000 0000'],
+  ['business_phone', '+252 61 144 9738'],
   ['business_email', 'info@muhiim.so'],
   ['business_address', 'Mogadishu, Somalia'],
   ['backup_retention_days', '14'],

@@ -282,7 +282,7 @@ INSERT OR IGNORE INTO settings (key, value) VALUES ('backup_retention_days', '14
 INSERT OR IGNORE INTO settings (key, value) VALUES ('business_address', 'Mogadishu, Somalia');
 INSERT OR IGNORE INTO settings (key, value) VALUES ('business_email', 'info@muhiim.so');
 INSERT OR IGNORE INTO settings (key, value) VALUES ('business_name', 'Muhiim Facility Services');
-INSERT OR IGNORE INTO settings (key, value) VALUES ('business_phone', '+252 61 000 0000');
+INSERT OR IGNORE INTO settings (key, value) VALUES ('business_phone', '+252 61 144 9738');
 INSERT OR IGNORE INTO settings (key, value) VALUES ('business_timezone', 'Africa/Mogadishu');
 INSERT OR IGNORE INTO settings (key, value) VALUES ('currency', 'USD');
 INSERT OR IGNORE INTO settings (key, value) VALUES ('placement_fee_max', '50');
