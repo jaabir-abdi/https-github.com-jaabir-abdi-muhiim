@@ -448,6 +448,123 @@ textarea.control{resize:none;min-height:6rem}
 .about-visual .about-note{left:1.25rem;bottom:1.25rem;right:1.25rem}
 @media(min-width:1024px){.about-visual{min-height:25rem}}
 @media(max-width:1023px){.hero-vignette{background:linear-gradient(180deg,rgba(250,250,248,.94),rgba(250,250,248,.83) 32%,rgba(250,250,248,.60) 60%,rgba(250,250,248,.86))}.liquid img{object-position:center}}
+
+/* ===== Template refresh: blue, dark and green look ===== */
+:root{
+  --tpl-blue:#19a3e0; --tpl-blue-dark:#0d7fb8; --tpl-navy:#0b2b5b; --tpl-green:#27a55b; --tpl-line:#cfd9e5; --tpl-panel:#f3f8fc;
+  --ink:#0b2b5b; --line:#dbe6f0; --surface:#f3f8fc; --surface-2:#e3eef7;
+  --accent:#157a52; --accent-from:#33b06a; --accent-to:#1d8a4a;
+  --hero-from:#eaf4fa; --hero-to:#dbeefa;
+  --radius-pill:.35rem; --radius-card:.5rem; --radius-card-sm:.5rem; --radius-control:.35rem;
+}
+body{background:var(--tpl-panel)}
+:focus-visible{outline-color:var(--tpl-blue)}
+
+/* Loader */
+.loader{background:#fff;color:var(--tpl-navy);border-radius:0}
+.loader-brand .i{color:var(--tpl-blue)}
+.loader-center p{color:#5a6f88}
+.loader-track{background:#dbe6f0}
+.loader-fill{background:var(--tpl-blue)}
+.loader-meta{color:#5a6f88}
+.loader-meta span:last-child{color:var(--tpl-navy)}
+
+/* Header */
+.header{background:#fff;border-bottom:1px solid #dbe6f0;box-shadow:0 1px 4px rgba(11,43,91,.08)}
+.header-inner{gap:1rem;padding-block:.75rem}
+.brand .tpl-lockup{gap:.5rem;padding-bottom:.2rem;border-bottom:3px solid var(--tpl-green)}
+.brand .tpl-lockup .i{width:2rem;height:2rem;color:var(--tpl-navy)}
+.brand .tpl-lockup-text{display:flex;flex-direction:column;align-items:flex-start;gap:.12rem;line-height:1.1;font-size:1.25rem;font-weight:700;letter-spacing:.01em;color:var(--tpl-navy)}
+.brand .tpl-lockup-sub{display:block;font-size:.62rem;font-weight:600;letter-spacing:.03em;color:var(--tpl-blue-dark)}
+.tpl-site-title{display:none;font-size:clamp(.9rem,1.5vw,1.35rem);font-weight:700;letter-spacing:.01em;text-transform:uppercase;color:var(--tpl-blue-dark);line-height:1.15;white-space:nowrap}
+@media (min-width:1024px){.tpl-site-title{display:block}}
+@media (min-width:1024px) and (max-width:1279px){.clock-chip{display:none}}
+.primary-nav ul{gap:1.25rem;font-size:.8125rem;font-weight:600}
+.primary-nav button{color:var(--tpl-navy)}
+.primary-nav button[aria-current="page"]>span{color:var(--tpl-blue-dark)}
+.lang-switch{border-color:#cfd9e5;background:#f7fbfe;border-radius:4px}
+.lang-switch button{border-radius:3px;color:var(--tpl-navy)}
+.lang-switch button.on{background:var(--tpl-blue);color:#fff}
+.clock-chip,.menu-btn{border-color:#cfd9e5;background:#f7fbfe;border-radius:4px}
+.clock-chip,.clock-chip .lbl,.clock-chip .dot{color:#48607e}
+.clock-chip .time{color:var(--tpl-navy)}
+.menu-btn{color:var(--tpl-navy)}
+.menu-btn:hover{background:#e8f4fb}
+
+/* Hero */
+.hero{border-radius:0;background:var(--tpl-panel);color:var(--tpl-navy)}
+.hero-vignette{background:linear-gradient(90deg,rgba(240,248,253,.97) 0%,rgba(240,248,253,.92) 25%,rgba(240,248,253,.72) 45%,rgba(240,248,253,.2) 75%),linear-gradient(180deg,rgba(240,248,253,.7),transparent 20%,transparent 78%,rgba(240,248,253,.8))}
+@media (max-width:1023px){.hero-vignette{background:linear-gradient(180deg,rgba(240,248,253,.95) 0%,rgba(240,248,253,.86) 35%,rgba(240,248,253,.65) 62%,rgba(240,248,253,.9) 100%)}}
+.eyebrow{color:var(--tpl-navy);font-weight:700;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+.eyebrow::before{display:none}
+.hero-h1{color:var(--tpl-navy);font-weight:700}
+.hero-h1 .line:last-child>span{display:inline-block;padding:.02em .35em;border-radius:2px;background:linear-gradient(90deg,var(--tpl-navy) 0%,#155e63 55%,var(--tpl-green) 100%);color:#fff}
+.rating p{color:#3d5170}
+.stars{color:var(--tpl-green)}
+.pill-dark .pill-inner{background:linear-gradient(180deg,var(--tpl-blue),var(--tpl-blue-dark));color:#fff}
+.pill-dark .pill-badge{background:#fff;color:var(--tpl-blue-dark);border-radius:4px}
+.pill-outline .pill-inner,.hero .pill-outline .pill-inner{border:1px solid #8fc0de;background:linear-gradient(180deg,#e9f4fc,#cfe6f7);color:var(--tpl-navy)}
+.pill-outline .pill-badge{background:var(--tpl-blue);color:#fff;border-radius:4px}
+.pill-light .pill-inner{background:#fff;border:1px solid #cfd9e5;color:var(--tpl-navy)}
+.pill-light .pill-badge{background:var(--tpl-blue);color:#fff;border-radius:4px}
+.hero-card{background:#fff;border-radius:6px;border-top:4px solid var(--tpl-blue);box-shadow:0 10px 30px rgba(11,43,91,.18)}
+.hc-tile{border-radius:4px;background:linear-gradient(180deg,var(--tpl-blue),var(--tpl-blue-dark))}
+.hc-tile .i{color:#fff}
+.hc-panel{border-radius:4px;background:#eef6fc}
+.hc-cap{color:var(--tpl-blue-dark)}
+.hc-title{color:var(--tpl-navy);font-weight:600}
+.hc-arrows button{border-radius:4px;color:var(--tpl-blue-dark)}
+.hero .partners{background:#fff;border:1px solid #d9e4ee;border-top:4px solid var(--tpl-blue);border-radius:6px}
+.partners .lbl{color:var(--tpl-blue-dark);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.partners li span{color:var(--tpl-navy);opacity:1}
+.partners .i{color:var(--tpl-green)}
+.hero-status{border-top-color:rgba(11,43,91,.12);color:#48607e}
+.hero-watermark{color:rgba(255,255,255,.35)}
+
+/* Sections */
+.about,.create,.works,.services,.stats{background:transparent}
+.about-visual{border-radius:6px}
+.about-h2,.services-h2,.stat-h2{color:var(--tpl-navy);font-weight:700}
+.about-h2 .muted{color:#5a6f88}
+.about-note{color:#3d5170}
+.about-foot{border-top-color:#dbe6f0}
+.social{border-radius:4px}
+.social.accent{background:linear-gradient(180deg,var(--tpl-blue),var(--tpl-blue-dark))}
+.social.soft{background:#e8f4fb;color:var(--tpl-blue-dark)}
+.create-tile{background:#fff;border:1px solid #d9e4ee;border-top:4px solid var(--tpl-blue);color:var(--tpl-navy)}
+.create-accent{background:linear-gradient(180deg,var(--tpl-blue),var(--tpl-blue-dark));color:#fff;border-color:var(--tpl-blue)}
+.create-dark{background:var(--tpl-navy);color:#fff;border-color:var(--tpl-navy)}
+.create-ghost{background:#eef6fc;color:#8aa0b8;border-color:#dbe6f0}
+.works-h2{color:var(--tpl-navy);font-weight:700}
+.work-card{border-radius:6px;background:linear-gradient(160deg,var(--tpl-navy) 0%,#123f78 100%);border-top:4px solid var(--tpl-blue)}
+.work-body h3{font-weight:700}
+.svc-list li{border-top-color:#dbe6f0}
+.svc:hover{background:#fff}
+.svc-idx{color:var(--tpl-blue-dark);font-weight:700}
+.svc h3{color:var(--tpl-navy);font-weight:600}
+.svc p{color:#5a6f88}
+.svc-badge{background:var(--tpl-blue);border-radius:4px}
+.stat-panel{border-radius:6px;background:linear-gradient(160deg,var(--tpl-navy) 0%,#123f78 100%)}
+.stat-num .suf{color:#4fd08a}
+.stat-label{color:rgba(255,255,255,.65)}
+
+/* Footer, menu, modal */
+.footer{border-radius:6px 6px 0 0;background:var(--tpl-navy);border-top:4px solid var(--tpl-blue)}
+.f-brand .i{color:var(--tpl-blue)}
+.f-col h3{color:rgba(255,255,255,.55)}
+.navmenu{background:var(--tpl-navy)}
+.navmenu-brand .i{color:var(--tpl-blue)}
+.navmenu nav button:hover .nav-index{color:var(--tpl-blue)}
+.modal-panel{border-radius:6px}
+.modal-eyebrow{color:var(--tpl-blue-dark);font-weight:600}
+.modal-eyebrow::before{background:var(--tpl-blue)}
+.modal-head h2{color:var(--tpl-navy);font-weight:700}
+.modal-close{border-radius:4px;background:#eef6fc;color:var(--tpl-blue-dark)}
+.control{border-color:var(--tpl-line);background:#fff;color:#16233a;border-radius:4px}
+.control:focus{border-color:var(--tpl-blue);box-shadow:0 0 0 2px rgba(25,163,224,.18)}
+.field .cap{color:#2a3648;font-weight:600;text-transform:none;letter-spacing:0;font-size:.8125rem}
+.success-badge{background:var(--tpl-blue);color:#fff;border-radius:6px}
+.success h2{color:var(--tpl-navy)}
 </style>
 </head>
 <body>
@@ -481,8 +598,9 @@ textarea.control{resize:none;min-height:6rem}
 <header class="header" id="header">
   <div class="shell header-inner">
     <button class="brand" id="brandBtn" aria-label="Muhiim — back to top">
-      <span><svg class="i fill" aria-hidden="true"><use href="#logo"/></svg>Muhiim</span>
+      <span class="tpl-lockup"><svg class="i fill" aria-hidden="true"><use href="#logo"/></svg><span class="tpl-lockup-text"><span>Muhiim</span><span class="tpl-lockup-sub">Facility Services</span></span></span>
     </button>
+    <div class="tpl-site-title">Muhiim Facility Services</div>
 
     <nav class="primary-nav" aria-label="Primary">
       <ul>
