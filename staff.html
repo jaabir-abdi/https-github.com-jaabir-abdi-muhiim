@@ -299,6 +299,102 @@ select.control.slim{width:auto;min-width:9rem;padding:.3rem 1.75rem .3rem .5rem;
 .signin-brand .staff-company-lockup .i{width:1.85rem;height:1.85rem}
 .desk-brand .staff-company-lockup .i{width:1.6rem;height:1.6rem}
 @media(max-width:639px){.desk-brand{flex-wrap:wrap;gap:.35rem}.desk-brand .desk-tag{margin-left:0}}
+
+/* ===== Template refresh: login and desk look ===== */
+:root{
+  --tpl-blue:#19a3e0; --tpl-blue-dark:#0d7fb8; --tpl-navy:#0b2b5b; --tpl-green:#27a55b; --tpl-line:#cfd9e5;
+  --tpl-panel:#f3f8fc;
+  --radius-control:.35rem; --radius-card-sm:.5rem; --radius-card:.5rem; --radius-pill:.35rem;
+}
+body{background:var(--tpl-panel)}
+.control{border-color:var(--tpl-line);border-radius:4px;background:#fff;color:#16233a}
+.control:focus{border-color:var(--tpl-blue);background:#fff;box-shadow:0 0 0 2px rgba(25,163,224,.18)}
+
+/* Loader */
+.loader{background:#fff;color:var(--tpl-navy);border-radius:0}
+.loader-brand .i{color:var(--tpl-blue)}
+.loader-center p{color:#5a6f88}
+.loader-track{background:#dbe6f0}
+.loader-fill{background:var(--tpl-blue)}
+.loader-meta{color:#5a6f88}
+.loader-meta span:last-child{color:var(--tpl-navy)}
+
+/* Sign in page */
+.signin{background:#eaf4fa}
+.signin-bg img{opacity:1}
+.signin-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(240,248,253,.96) 0%,rgba(240,248,253,.90) 30%,rgba(240,248,253,.45) 55%,rgba(10,35,70,.18) 100%)}
+.tpl-topbar{position:relative;z-index:2;display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;background:#fff;padding:.7rem clamp(1rem,4vw,3rem);border-bottom:1px solid #dbe6f0;box-shadow:0 1px 4px rgba(11,43,91,.08)}
+.tpl-topbar .brandbox{display:flex;flex-direction:column;align-items:flex-start;padding-bottom:.25rem;border-bottom:3px solid var(--tpl-green)}
+.tpl-topbar .staff-company-lockup .company-sub{color:var(--tpl-blue-dark);font-size:.68rem;font-weight:600}
+.tpl-topbar .staff-company-lockup .i{width:2.2rem;height:2.2rem;color:var(--tpl-navy)}
+.tpl-topbar .staff-company-lockup>span>span:first-child{font-size:1.45rem;font-weight:700;color:var(--tpl-navy);letter-spacing:.01em}
+.tpl-topbar .tpl-title{font-size:clamp(1rem,2.4vw,1.6rem);font-weight:700;color:var(--tpl-blue-dark);letter-spacing:.01em;text-transform:uppercase;line-height:1.15}
+.signin-grid{flex:1;min-height:0;width:100%;max-width:75rem;margin-inline:auto;padding-block:1.5rem 2rem}
+.signin-left{min-height:0;justify-content:center;padding-block:2rem;gap:.1rem}
+.signin-kicker{margin-top:0;color:var(--tpl-navy);font-weight:700;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+.signin-kicker::before{display:none}
+.signin-h1{display:none}
+.tpl-banner{margin-top:.75rem;display:inline-block;align-self:flex-start;padding:.45rem 1.4rem;border-radius:2px;background:linear-gradient(90deg,var(--tpl-navy) 0%,#155e63 55%,var(--tpl-green) 100%);color:#fff;font-size:clamp(1.7rem,4.4vw,2.9rem);font-weight:700;letter-spacing:.02em;line-height:1.1;text-transform:uppercase;box-shadow:0 6px 16px rgba(11,43,91,.18)}
+.tpl-checks{list-style:none;margin-top:1.5rem;display:flex;flex-direction:column;gap:.9rem}
+.tpl-checks li{display:flex;align-items:center;gap:.75rem;font-size:clamp(1.05rem,2.4vw,1.45rem);font-weight:600;color:var(--tpl-navy);line-height:1.2}
+.tpl-checks .tpl-check{flex:none;width:2rem;height:2rem;display:grid;place-items:center;border-radius:50%;background:var(--tpl-green);color:#fff;font-size:1.05rem;font-weight:700}
+.signin-copy{margin-top:1rem;max-width:36ch;color:#3d5170;font-size:.875rem}
+.signin-actor{margin-top:1.25rem;flex-direction:column;align-items:flex-start;gap:.25rem}
+.signin-caption{font-size:.8125rem;color:#48607e}
+.signin-actor p.signin-actor{display:none}
+.signin-right{min-height:0;flex:1;max-width:none;padding-inline:0}
+.signin-card{max-width:24rem;margin-inline:auto;border-radius:6px;overflow:hidden;box-shadow:0 14px 40px rgba(11,43,91,.24);background:#fff}
+.signin-card .accent{display:none}
+.tpl-card-head{background:var(--tpl-blue);color:#fff;text-align:center;font-weight:700;font-size:1rem;letter-spacing:.06em;text-transform:uppercase;padding:.95rem 1rem}
+.form-face{gap:1rem;padding:1.35rem 1.35rem 1.25rem;border-radius:0;background:#fff}
+.form-face .form-row,.form-face .divider{display:none}
+.field{gap:.25rem}
+.field .cap{font-weight:500;color:#2a3648;font-size:.8125rem;text-transform:none;letter-spacing:0}
+.field [for="signinUser"]::after{content:" *";color:#d62828;font-weight:600}
+.field .control{padding:.65rem .75rem;font-size:.9375rem}
+.password-row .show-pwd{right:.65rem;color:#5e6f86;padding:.25rem}
+.password-row .show-pwd .i{width:1rem;height:1rem}
+.submit-btn{padding:.7rem 1rem;min-height:2.55rem;border-radius:5px;font-size:.9375rem;font-weight:600;letter-spacing:0;color:var(--tpl-navy);border:1px solid #8fc0de;background:linear-gradient(180deg,#e9f4fc,#cfe6f7);box-shadow:0 1px 2px rgba(11,43,91,.12)}
+.submit-btn:hover .pill-inner{transform:none}
+.submit-arrow{padding-inline:1rem}
+.submit-btn .pill-badge{display:none}
+.back-row{margin-top:.25rem;font-size:.8125rem;color:#48607e}
+.state-line{margin-top:1rem}
+.state-line .badge{background:var(--tpl-blue);color:#fff;border-radius:6px}
+.tpl-bottombar{position:relative;z-index:2;height:14px;background:var(--tpl-blue)}
+@media (min-width:640px){.signin-left{padding-block:2rem}.signin-right{min-height:0}}
+@media (min-width:1024px){.signin-left{padding-inline:2rem}.signin-right{padding-inline:2rem}}
+
+/* Desk refresh */
+.desk{background:var(--tpl-panel)}
+.desk-chrome{background:#fff;padding:.7rem 1.25rem;border-bottom:1px solid #dbe6f0;box-shadow:0 1px 4px rgba(11,43,91,.07)}
+.desk-brand{padding-bottom:.15rem;border-bottom:3px solid var(--tpl-green)}
+.desk-brand .staff-company-lockup .i{color:var(--tpl-navy)}
+.desk-brand .staff-company-lockup>span>span:first-child{font-size:1.15rem;font-weight:700;color:var(--tpl-navy)}
+.desk-brand .staff-company-lockup .company-sub{color:var(--tpl-blue-dark)}
+.desk-title{color:var(--tpl-blue-dark);font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.desk-tag{background:#e8f4fb;color:var(--tpl-blue-dark);border-radius:3px}
+.desk-user{background:#f2f8fc;border-color:#cfe0ee;border-radius:4px}
+.desk-user .dot{background:var(--tpl-blue);color:#fff;display:grid;place-items:center;font-size:.6875rem;font-weight:700}
+.desk-nav{background:#fff;border-block:1px solid #dbe6f0;border-bottom:3px solid var(--tpl-blue)}
+.ribbon{border:1px solid #d5e1ec;border-radius:4px;background:#f7fbfe;color:var(--tpl-navy);font-weight:600}
+.ribbon .i{color:var(--tpl-blue-dark)}
+@media (hover:hover) and (min-width:0){.ribbon:hover{background:#e8f4fb}}
+.ribbon.on{background:var(--tpl-blue);border-color:var(--tpl-blue);color:#fff}
+.ribbon.on .i{color:#fff}
+.heading-row h3{color:var(--tpl-navy);font-weight:700}
+.heading-row .sub{color:#5a6f88}
+.tile{background:#fff;border:1px solid #d9e4ee;border-top:4px solid var(--tpl-blue);border-radius:5px;box-shadow:0 2px 10px rgba(11,43,91,.06)}
+.tile .cap{color:#4a6a86;font-weight:600;letter-spacing:.04em}
+.tile-id{background:var(--tpl-blue);border-radius:4px}
+.attn-card,.empty,.desk-notice-card{background:#fff;border:1px solid #d9e4ee;border-radius:5px}
+.attn-card .n{color:var(--tpl-blue-dark)}
+.btn-accent{background:linear-gradient(180deg,var(--tpl-blue),var(--tpl-blue-dark));color:#fff;border-radius:4px}
+.btn-ghost{background:#f2f8fc;border-color:#cfe0ee;border-radius:4px;color:var(--tpl-navy)}
+.mini{background:#f7fbfe;border-color:#cfdce8;border-radius:4px;color:var(--tpl-navy)}
+.badge-state{background:#e8f4fb;color:var(--tpl-blue-dark);border-radius:3px}
+table.plain thead th{color:#4a6a86}
+.desk-notice-card h3{color:var(--tpl-navy)}
 </style>
 </head>
 <body>
@@ -341,15 +437,27 @@ select.control.slim{width:auto;min-width:9rem;padding:.3rem 1.75rem .3rem .5rem;
 
 <!-- Sign in view -->
 <div class="signin" id="signinView">
+  <header class="tpl-topbar">
+    <div class="brandbox">
+      <span class="staff-company-lockup"><svg class="i fill" aria-hidden="true"><use href="#logo"/></svg><span class="company-text"><span>Muhiim</span><span class="company-sub">Facility Services</span></span></span>
+    </div>
+    <div class="tpl-title">Muhiim Facility Services</div>
+  </header>
+
   <div class="signin-bg" aria-hidden="true">
-    <img src="assets/hero/after.jpg" alt="" />
+    <img src="assets/photos/cleaning-team.jpg" alt="" />
   </div>
 
   <div class="signin-grid">
     <div class="signin-left">
-      <div class="signin-brand"><span class="staff-company-lockup"><svg class="i fill" aria-hidden="true"><use href="#logo"/></svg><span class="company-text"><span>Muhiim</span><span class="company-sub">Facility Services</span></span></span></div>
       <p class="signin-kicker">Staff portal</p>
       <h1 class="signin-h1">Sign in to the staff dashboard.</h1>
+      <div class="tpl-banner">Staff Desk</div>
+      <ul class="tpl-checks">
+        <li><span class="tpl-check" aria-hidden="true">&#10003;</span><span>Daily records and reports</span></li>
+        <li><span class="tpl-check" aria-hidden="true">&#10003;</span><span>Clients, staff and jobs</span></li>
+        <li><span class="tpl-check" aria-hidden="true">&#10003;</span><span>Invoices and payments</span></li>
+      </ul>
       <p class="signin-copy">Daily status, client and staff records, and the work that gets reported to your team.</p>
       <div class="signin-actor">
         <div>
@@ -362,6 +470,7 @@ select.control.slim{width:auto;min-width:9rem;padding:.3rem 1.75rem .3rem .5rem;
     <div class="signin-right">
       <div class="signin-card" id="signinCard">
         <svg class="accent" aria-hidden="true" focusable="false" d=""/>
+        <div class="tpl-card-head">User Login</div>
         <div class="form-face" id="signinCardFace">
           <div class="form-row">
             <div class="role-list" aria-label="Staff roles">
@@ -404,6 +513,7 @@ select.control.slim{width:auto;min-width:9rem;padding:.3rem 1.75rem .3rem .5rem;
       </div>
     </div>
   </div>
+  <div class="tpl-bottombar" aria-hidden="true"></div>
 </div>
 
 <!-- Staff forms -->
