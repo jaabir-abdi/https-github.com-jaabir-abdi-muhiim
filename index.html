@@ -591,6 +591,13 @@ body{background:var(--tpl-panel)}
   .wa-card:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3)}
 }
 @media (min-width:768px){.wa-contact{grid-template-columns:1fr 1fr}}
+
+/* Sample markers for demo content */
+.sample-tag{display:inline-flex;align-items:center;padding:.1rem .45rem;border-radius:3px;font-size:.625rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1.6;background:#f5a623;color:#3a2600;vertical-align:middle;white-space:nowrap}
+.sample-note{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem;font-size:.8125rem;font-weight:500;color:#48607e;line-height:1.5}
+.stat-panel .sample-note{justify-content:flex-start;margin-top:.75rem;color:rgba(255,255,255,.78)}
+.partners-note{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;font-size:.75rem;font-weight:500;color:#48607e;line-height:1.5}
+.work-meta-l{display:inline-flex;align-items:center;gap:.5rem;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -684,7 +691,7 @@ body{background:var(--tpl-panel)}
             <svg class="i" aria-hidden="true"><use href="#star"/></svg>
             <svg class="i" aria-hidden="true"><use href="#star"/></svg>
           </span>
-          <p data-i18n="hero.trusted">Trusted by 200+ employers</p>
+          <p><span data-i18n="hero.trusted">Trusted by 200+ employers</span> <span class="sample-tag" data-i18n="sample.tag">Sample</span></p>
         </div>
         <div class="cta-row hero-rv" data-delay="750">
           <button class="pill pill-dark pill-arrow" data-modal>
@@ -720,21 +727,13 @@ body{background:var(--tpl-panel)}
 
         <div class="partners hero-rv" data-delay="550">
           <p class="lbl" data-i18n="hero.partners">Trusted by</p>
-          <ul>
-            <li><span><svg class="i" aria-hidden="true"><use href="#dot"/></svg>Amal Hotel</span></li>
-            <li><span><svg class="i" aria-hidden="true"><use href="#dot"/></svg>Sunrise Tower</span></li>
-            <li><span><svg class="i" aria-hidden="true"><use href="#dot"/></svg>Hano Mall</span></li>
-            <li><span><svg class="i" aria-hidden="true"><use href="#dot"/></svg>Barwaqo Clinic</span></li>
-            <li><span><svg class="i" aria-hidden="true"><use href="#dot"/></svg>Jazeera Cafe</span></li>
-            <li><span><svg class="i" aria-hidden="true"><use href="#dot"/></svg>Deeqa School</span></li>
-            <li><span><svg class="i" aria-hidden="true"><use href="#dot"/></svg>Ocean Group</span></li>
-          </ul>
+          <p class="partners-note" data-i18n="partners.note">Client names will be added here when they are confirmed.</p>
         </div>
       </div>
     </div>
 
     <div class="shell hero-status hero-rv" data-delay="900">
-      <span data-i18n="status.since">Serving Mogadishu since 2014</span>
+      <span><span data-i18n="status.since">Serving Mogadishu since 2014</span> <span class="sample-tag" data-i18n="sample.tag">Sample</span></span>
       <span class="mid" data-i18n="status.one">Staffing and cleaning, one team</span>
       <span class="scroll"><span data-i18n="status.scroll">Scroll to explore</span> <span aria-hidden="true">↓</span></span>
     </div>
@@ -795,12 +794,13 @@ body{background:var(--tpl-panel)}
         <h2 class="works-h2 lines rv" data-stagger="0">
           <span class="line"><span data-i18n="works.h2">Selected Work</span></span>
         </h2>
+        <p class="sample-note rv" data-delay="100"><span class="sample-tag" data-i18n="sample.tag">Sample</span><span data-i18n="works.note">Sample projects. Real names and photos will replace these.</span></p>
       </div>
       <ul class="works-grid">
         <li class="rv" data-delay="0">
           <a href="#works" data-modal data-request="Book cleaning" aria-label="Hano Mall case study">
             <article class="work-card">
-              <div class="work-meta"><span data-i18n="work.1.meta">Post-construction — 2025</span>
+              <div class="work-meta"><span class="work-meta-l"><span data-i18n="work.1.meta">Post-construction — 2025</span><span class="sample-tag" data-i18n="sample.tag">Sample</span></span>
                 <span class="work-badge"><svg class="i" aria-hidden="true"><use href="#arrow-up"/></svg></span>
               </div>
               <div class="work-mark" aria-hidden="true"><div class="wrap"><svg class="i fill"><use href="#logo"/></svg><span class="reg">®</span></div></div>
@@ -815,7 +815,7 @@ body{background:var(--tpl-panel)}
         <li class="rv" data-delay="90">
           <a href="#works" data-modal data-request="Hire workers" aria-label="Amal Hotel case study">
             <article class="work-card">
-              <div class="work-meta"><span data-i18n="work.2.meta">Hospitality — 2024</span>
+              <div class="work-meta"><span class="work-meta-l"><span data-i18n="work.2.meta">Hospitality — 2024</span><span class="sample-tag" data-i18n="sample.tag">Sample</span></span>
                 <span class="work-badge"><svg class="i" aria-hidden="true"><use href="#arrow-up"/></svg></span>
               </div>
               <div class="work-mark" aria-hidden="true"><div class="wrap"><svg class="i fill"><use href="#logo"/></svg><span class="reg">®</span></div></div>
@@ -830,7 +830,7 @@ body{background:var(--tpl-panel)}
         <li class="rv" data-delay="180">
           <a href="#works" data-modal data-request="Facility management" aria-label="Sunrise Tower case study">
             <article class="work-card">
-              <div class="work-meta"><span data-i18n="work.3.meta">Commercial — 2024</span>
+              <div class="work-meta"><span class="work-meta-l"><span data-i18n="work.3.meta">Commercial — 2024</span><span class="sample-tag" data-i18n="sample.tag">Sample</span></span>
                 <span class="work-badge"><svg class="i" aria-hidden="true"><use href="#arrow-up"/></svg></span>
               </div>
               <div class="work-mark" aria-hidden="true"><div class="wrap"><svg class="i fill"><use href="#logo"/></svg><span class="reg">®</span></div></div>
@@ -845,7 +845,7 @@ body{background:var(--tpl-panel)}
         <li class="rv" data-delay="270">
           <a href="#works" data-modal data-request="Book cleaning" aria-label="Barwaqo Clinic case study">
             <article class="work-card">
-              <div class="work-meta"><span data-i18n="work.4.meta">Healthcare — 2023</span>
+              <div class="work-meta"><span class="work-meta-l"><span data-i18n="work.4.meta">Healthcare — 2023</span><span class="sample-tag" data-i18n="sample.tag">Sample</span></span>
                 <span class="work-badge"><svg class="i" aria-hidden="true"><use href="#arrow-up"/></svg></span>
               </div>
               <div class="work-mark" aria-hidden="true"><div class="wrap"><svg class="i fill"><use href="#logo"/></svg><span class="reg">®</span></div></div>
@@ -909,6 +909,7 @@ body{background:var(--tpl-panel)}
       <div class="stat-panel rv" id="statsPanel" data-delay="0">
         <div class="eyebrow light" data-i18n="stats.eyebrow">By the numbers</div>
         <h2 class="stat-h2 lines rv" data-stagger="0"><span class="line"><span data-i18n="stats.h2">Proof in the work, not the words.</span></span></h2>
+        <p class="sample-note rv" data-delay="100"><span class="sample-tag" data-i18n="sample.tag">Sample</span><span data-i18n="stats.note">Sample numbers. Real figures will replace these.</span></p>
         <ul class="stat-grid">
           <li class="rv" data-delay="0" data-count="120">
             <p class="stat-num"><span class="num">0</span><span class="suf">+</span></p>
@@ -1137,6 +1138,10 @@ const SO = {
   'foot.rights': '© 2026 Muhiim Facility Services. Xuquuqda oo dhan way dhowran tahay.',
   'foot.privacy': 'Asturnaanta', 'foot.terms': 'Shuruudaha', 'foot.social': 'Baraha Bulshada',
   'loader.loading': 'Soo rarid', 'loader.tag': 'Dad la aamini karo. Adeegyo xirfad leh. Meelo nadiif ah.',
+  'sample.tag': 'Tusaale',
+  'partners.note': 'Magacyada macaamiisha waa la ku darayaa marka la xaqiijiyo.',
+  'works.note': 'Mashaariic tusaale ah. Magacyada iyo sawirrada dhabta ah ayaa beddeli doona kuwaan.',
+  'stats.note': 'Tirooyin tusaale ah. Tirooyinka dhabta ah ayaa beddeli doona kuwaan.',
   'ui.localtime': 'Waqtiga maxalliga ah', 'ui.menu': 'Liiska',
   'create.we': 'Waxaan', 'create.place': 'Dhignaa', 'create.clean': 'Nadiifinaa',
   'works.eyebrow': 'Shaqooyinka', 'works.h2': 'Shaqo La Xushay',
