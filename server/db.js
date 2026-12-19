@@ -358,7 +358,7 @@ const SEED_ACCOUNTS = [
   { username: 'muhim.manager', name: 'Manager', role: 'manager' },
   { username: 'muhim.reception', name: 'Receptionist', role: 'receptionist' },
   { username: 'muhim.operations', name: 'Operations Coordinator', role: 'operations' },
-  { username: 'muhim.deputy', name: 'Fatima — Deputy Manager', role: 'deputy' }
+  { username: 'muhiim.deputy', name: 'Fatima — Deputy Manager', role: 'deputy' }
 ];
 
 const CATEGORIES = [
