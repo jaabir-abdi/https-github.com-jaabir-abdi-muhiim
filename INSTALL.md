@@ -8,6 +8,7 @@ The database is one file: `data/muhiim.db`. The server creates it on the first s
 - Windows 10 or 11
 - Node.js 22 or newer: https://nodejs.org (choose the LTS version)
 - The project folder: `C:\Users\admin\Documents\freebuff`
+- Or the download `muhiim-site.zip`: right-click it, click **Extract All**, and open the folder that has `package.json`
 
 ## Step 1: Check Node.js
 
@@ -21,16 +22,27 @@ It must show `v22.x.x` or higher. If not, install Node.js 22 from the link above
 
 ## Step 2: Start the system
 
-In the project folder, open a terminal (right-click in the folder, then **Open in Terminal**)
-and run:
+**Easy way on Windows:** open the project folder and double-click `start.bat`.
+It starts the server and opens http://127.0.0.1:8099 in your browser.
+On the first start it runs `npm install` (needs internet once).
+Keep the black window open while you use the system. Close it to stop the server.
+
+**`start.ps1`** does the same job in PowerShell. It finds the site folder by itself,
+even when you start it from another folder. Right-click `start.ps1` and click
+**Run with PowerShell**, or run:
+
+```
+powershell -ExecutionPolicy Bypass -File start.ps1
+```
+
+**By hand:** in the project folder, open a terminal (right-click in the folder, then
+**Open in Terminal**) and run:
 
 ```
 npm start
 ```
 
-No install step is needed because the project has no extra packages.
-
-On the first start the server creates `data\muhiim.db` and prints three staff passwords
+On the first start the server creates `data\muhiim.db` and prints four staff passwords
 one time only:
 
 ```
@@ -38,9 +50,10 @@ one time only:
    muhim.manager       ...
    muhim.reception     ...
    muhim.operations    ...
+   muhiim.deputy       ...
 ```
 
-Copy all three passwords now. They are not shown again.
+Copy all four passwords now. They are not shown again.
 
 ## Step 3: Open the pages
 
@@ -58,8 +71,13 @@ The accounts are:
 | `muhim.manager` | Manager | All work except finance changes; sees finance read-only |
 | `muhim.reception` | Receptionist | Clients, worker registration, daily invoices, payments, expenses |
 | `muhim.operations` | Operations | Workers, jobs, projects, stock; no money |
+| `muhiim.deputy` | Deputy Manager | Full finance: invoices, quotations, payments, expenses, reports and documents; sees workers, clients, jobs, projects and stock read-only |
 
-To stop the server, press `Ctrl+C` in the terminal.
+The Deputy Manager cannot open Team (staff accounts), settings, backups, export or
+Messages. These stay with the manager. The manager can make a new account for any
+role, including Deputy Manager, from **Team > New account**.
+
+To stop the server, press `Ctrl+C` in the terminal, or close the black window.
 
 ## The database
 
@@ -69,6 +87,10 @@ To stop the server, press `Ctrl+C` in the terminal.
   the server creates the same structure by itself.
 - Staff accounts are not in `database.sql`. The server creates them on the first start
   with random passwords, so no fixed password is ever stored.
+- A database from an older copy is updated by itself on the next start, so it accepts
+  the Deputy Manager role. It does not get the `muhiim.deputy` account. Make it in
+  **Team > New account** with the role **Deputy Manager**, or copy `data\muhiim.db`
+  from the computer that has it.
 
 Useful commands:
 
