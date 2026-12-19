@@ -236,7 +236,7 @@ CREATE TABLE staff (
   id INTEGER PRIMARY KEY,
   username TEXT NOT NULL UNIQUE,
   name TEXT NOT NULL,
-  role TEXT NOT NULL CHECK (role IN ('manager','receptionist','operations')),
+  role TEXT NOT NULL CHECK (role IN ('manager','receptionist','operations','deputy')),
   password_hash TEXT NOT NULL,
   active INTEGER NOT NULL DEFAULT 1,
   created_at TEXT NOT NULL,

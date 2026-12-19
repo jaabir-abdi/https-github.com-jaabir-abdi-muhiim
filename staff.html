@@ -112,6 +112,7 @@ h1,h2,h3,p{font-weight:inherit}
 .role-list{display:flex;flex-wrap:wrap;gap:.5rem}
 .role-list span{padding:.375rem .75rem;border:1px solid var(--line);border-radius:var(--radius-pill);background:var(--background);font-size:.8125rem;font-weight:500;color:rgba(10,26,43,.7)}
 .role-desc{font-size:.8125rem;line-height:1.5;color:rgba(10,26,43,.55)}
+#deskShell[data-role="deputy"] [data-new-job]{display:none}
 
 .submit-btn{display:flex;align-items:center;justify-content:center;min-height:3.25rem;border-radius:var(--radius-pill);padding-inline:2rem;font-weight:500;font-size:.875rem;letter-spacing:.01em;transition:transform .35s var(--ease-snap)}
 .submit-btn .pill-inner{display:inline-flex;align-items:center;gap:.5rem}
@@ -478,7 +479,7 @@ body:has(#deskShell.signedout) .fresh{display:none}
       <p class="signin-copy">Daily status, client and staff records, and the work that gets reported to your team.</p>
       <div class="signin-actor">
         <div>
-          <p class="signin-caption">Your roles: Manager, Receptionist, and Operations Coordinator.</p>
+          <p class="signin-caption">Your roles: Manager, Deputy Manager, Receptionist, and Operations Coordinator.</p>
         </div>
         <p class="signin-actor"><svg class="i thin" aria-hidden="true"><use href="#team"/></svg></p>
       </div>
@@ -491,7 +492,7 @@ body:has(#deskShell.signedout) .fresh{display:none}
         <div class="form-face" id="signinCardFace">
           <div class="form-row">
             <div class="role-list" aria-label="Staff roles">
-              <span>Manager</span><span>Receptionist</span><span>Operations coordinator</span>
+              <span>Manager</span><span>Deputy manager</span><span>Receptionist</span><span>Operations coordinator</span>
             </div>
             <p class="role-desc">Use the account your manager created for you. Each account opens only its own part of the desk.</p>
           </div>
@@ -701,8 +702,8 @@ const state = {
   filter: { staff: '', clients: '', jobs: '', messages: '', projects: '', stock: '', payments: '', invoices: '', expenses: '', audit: '' }
 };
 
-const ROLE_TAG = { manager: 'Manager', receptionist: 'Receptionist', operations: 'Operations' };
-const ROLE_FULL = { manager: 'Manager', receptionist: 'Receptionist', operations: 'Operations coordinator' };
+const ROLE_TAG = { manager: 'Manager', deputy: 'Deputy', receptionist: 'Receptionist', operations: 'Operations' };
+const ROLE_FULL = { manager: 'Manager', deputy: 'Deputy Manager', receptionist: 'Receptionist', operations: 'Operations coordinator' };
 
 const LABELS = {
   new_applicant: 'New applicant', documents_pending: 'Documents pending',
@@ -880,9 +881,10 @@ function showDesk(user){
   $('#deskTag').textContent = ROLE_TAG[user.role];
   $('#deskAvatar').textContent = (user.name || 'S').slice(0, 1).toUpperCase();
   $('#ribbonTeam').hidden = user.role !== 'manager';
-  $('#ribbonMessages').hidden = user.role === 'operations';
+  $('#ribbonMessages').hidden = user.role === 'operations' || user.role === 'deputy';
   $('#ribbonProjects').hidden = user.role === 'receptionist';
   $('#ribbonStock').hidden = user.role === 'receptionist';
+  $('#deskShell').dataset.role = user.role;
   $('#freshLabel').textContent = 'Live data';
   openDeskPanel('panel');
   startRefresh();
@@ -979,7 +981,7 @@ function quickTable(head, rows){
 async function overviewPanel(){
   const data = await api('/overview');
   let follow = '';
-  if (state.me.role !== 'operations'){
+  if (state.me.role === 'manager' || state.me.role === 'receptionist'){
     const f = await api('/followups');
     const c = f.counts;
     const list = arr => arr.slice(0, 4).map(m => `<button type="button" data-open-message="${m.id}">${esc(m.name)} — ${esc(m.follow_up_at ? 'due ' + shortDate(m.follow_up_at) : 'waiting ' + m.waiting_days + ' day(s)')}</button>`).join('');
@@ -1008,9 +1010,9 @@ async function staffPanel(){
   if (state.filter.staff) qs.set('status', state.filter.staff);
   const data = await api('/employees?' + qs.toString());
   state.employees = data.rows;
-  const canEdit = state.me.role !== 'operations';
+  const canEdit = state.me.role === 'manager' || state.me.role === 'receptionist';
   const canRegister = state.me.role === 'receptionist';
-  const canAssign = state.me.role !== 'receptionist';
+  const canAssign = state.me.role === 'manager' || state.me.role === 'operations';
   const head = ['Worker', 'Phone', 'Category', 'Status', 'Available', '<span class="sr-only">Action</span>'];
   const rows = state.employees.map(e => [
     `<span class="tr">${esc(e.full_name)}</span><br><span class="log">${esc(e.area || '—')}</span>`,
@@ -1069,13 +1071,14 @@ async function jobsPanel(){
   const data = await api('/jobs?' + qs.toString());
   state.jobs = data.rows;
   const isManager = state.me.role === 'manager';
-  const canAssign = state.me.role !== 'receptionist';
-  const head = ['Job', 'Client', 'Workers'].concat(isManager ? ['Fee'] : [], ['Start', 'State', '<span class="sr-only">Action</span>']);
+  const seesFees = isManager || state.me.role === 'deputy';
+  const canAssign = isManager || state.me.role === 'operations';
+  const head = ['Job', 'Client', 'Workers'].concat(seesFees ? ['Fee'] : [], ['Start', 'State', '<span class="sr-only">Action</span>']);
   const rows = state.jobs.map(j => [
     `<span class="tr">${esc(j.title)}</span>` + (j.active_placements ? `<br><span class="log">${j.active_placements} active placement(s)</span>` : ''),
     esc(j.employer_name || '—'),
     String(j.workers_needed || 0)
-  ].concat(isManager ? [esc(money(j.fee))] : [], [
+  ].concat(seesFees ? [esc(money(j.fee))] : [], [
     esc(shortDate(j.start_date)),
     isManager
       ? `<select class="control slim" data-job-status="${j.id}">${['new', 'matching', 'interview', 'placed', 'cancelled'].map(s => `<option value="${s}"${s === j.status ? ' selected' : ''}>${esc(label(s))}</option>`).join('')}</select>`
@@ -1087,17 +1090,17 @@ async function jobsPanel(){
   if (state.q.jobs) plQ.set('q', state.q.jobs);
   const pl = await api('/placements?' + plQ.toString());
   state.placements = pl.rows;
-  const plHead = ['Worker', 'Client / job', 'Start', 'End', 'State'].concat(isManager ? ['Fee'] : [], ['<span class="sr-only">Action</span>']);
+  const plHead = ['Worker', 'Client / job', 'Start', 'End', 'State'].concat(seesFees ? ['Fee'] : [], ['<span class="sr-only">Action</span>']);
   const plRows = pl.rows.map(p => [
     `<span class="tr">${esc(p.worker_name)}</span><br><span class="log">${esc(p.worker_phone || '')}</span>`,
     `${esc(p.employer_name || '—')}${p.job_title ? `<br><span class="log">${esc(p.job_title)}</span>` : ''}`,
     esc(shortDate(p.start_date)),
     esc(p.end_date ? shortDate(p.end_date) : '—'),
     statusBadge(p.status)
-  ].concat(isManager ? [esc(money(p.fee)) + (p.invoice_number ? `<br><span class="log">${esc(p.invoice_number)} · ${esc(label(p.invoice_status))}</span>` : '')] : [], [
+  ].concat(seesFees ? [esc(money(p.fee)) + (p.invoice_number ? `<br><span class="log">${esc(p.invoice_number)} · ${esc(label(p.invoice_status))}</span>` : '')] : [], [
     `<span class="row-actions">`
-      + (p.status === 'active' ? `<button type="button" class="mini" data-end-placement="${p.id}">End</button>` : '')
-      + (state.me.role === 'receptionist' && !p.fee_invoice_id ? `<button type="button" class="mini" data-invoice-placement="${p.id}">Make invoice</button>` : '')
+      + (canAssign && p.status === 'active' ? `<button type="button" class="mini" data-end-placement="${p.id}">End</button>` : '')
+      + ((state.me.role === 'receptionist' || state.me.role === 'deputy') && !p.fee_invoice_id ? `<button type="button" class="mini" data-invoice-placement="${p.id}">Make invoice</button>` : '')
       + (p.fee_invoice_id && state.me.role !== 'operations' ? `<button type="button" class="mini" data-print-doc="invoice" data-doc-id="${p.fee_invoice_id}">Invoice</button>` : '')
       + (isManager && p.status === 'active' ? `<button type="button" class="mini" data-edit-placement="${p.id}">Edit placement</button>` : '')
       + `</span>`
@@ -1113,12 +1116,12 @@ async function jobsPanel(){
     ${heading('Worker placements', 'Each placement links a registered worker to a real client or job.')}
     ${quickTable(plHead, plRows)}
     ${pagerRow(pl, 'placements')}
-    <p class="muted">Active ${counts.active || 0} · ended ${counts.ended || 0} · cancelled ${counts.cancelled || 0}${isManager ? ` · placement fees invoiced ${esc(money(pl.invoicedFees))}, still unpaid ${esc(money(pl.unpaidFees))}` : ''}</p>
+    <p class="muted">Active ${counts.active || 0} · ended ${counts.ended || 0} · cancelled ${counts.cancelled || 0}${seesFees ? ` · placement fees invoiced ${esc(money(pl.invoicedFees))}, still unpaid ${esc(money(pl.unpaidFees))}` : ''}</p>
   `;
 }
 
 async function messagesPanel(){
-  if (state.me.role === 'operations') return emptyNote('Only the manager and the receptionist can open the website messages.');
+  if (state.me.role === 'operations' || state.me.role === 'deputy') return emptyNote('Only the manager and the receptionist can open the website messages.');
   const qs = new URLSearchParams({ page: String(state.page.messages), pageSize: '20' });
   if (state.q.messages) qs.set('q', state.q.messages);
   if (state.filter.messages) qs.set('status', state.filter.messages);
@@ -1233,11 +1236,32 @@ async function receptionistFinancePanel(){
   `;
 }
 
+async function deputyFinancePanel(){
+  const s = await api('/reports/summary');
+  const entries = await receptionistFinancePanel();
+  return `
+    ${stamp('Finance', 'Business day ' + esc(s.today || state.todayISO || '') + ' · ' + esc(s.timezone || state.tz) + ' · ' + esc(s.currency))}
+    ${heading('Money', 'Full finance. You can view income and reports, and add invoices, payments and expenses. Saved records cannot be changed or deleted.')}
+    ${cards([
+      { label: 'Income (all)', value: money(s.income), note: 'Money received, cancelled payments excluded' },
+      { label: 'Expenses (all)', value: money(s.expenses), note: 'Money spent, cancelled expenses excluded' },
+      { label: 'Net balance', value: money(s.net), note: 'Income minus expenses' },
+      { label: 'Outstanding', value: money(s.outstanding), note: 'Unpaid invoices' },
+      { label: 'Today', value: money(s.todayIncome), note: 'Received today (' + esc(s.today) + ')' },
+      { label: 'This month', value: money(s.monthIncome), note: 'Received this month' },
+      { label: 'Today spent', value: money(s.todayExpenses), note: 'Expenses today' },
+      { label: 'Cancelled records', value: (s.voided.invoices + s.voided.payments + s.voided.expenses), note: 'Kept in history, not in totals' }
+    ])}
+    ${entries}
+  `;
+}
+
 async function reportsPanel(){
   if (state.me.role === 'operations'){
     return `${stamp('Reports', today)}${heading('Reports', 'Money reports are for the manager and receptionist.')}
       ${emptyNote('Your role cannot open finance records.')}`;
   }
+  if (state.me.role === 'deputy') return deputyFinancePanel();
   if (state.me.role === 'receptionist') return receptionistFinancePanel();
   const s = await api('/reports/summary');
   const invQ = new URLSearchParams({ page: String(state.page.invoices), pageSize: '8' });
@@ -1385,6 +1409,7 @@ async function teamPanel(){
 
 async function projectsPanel(){
   if (state.me.role === 'receptionist') return emptyNote('Only the manager and the operations coordinator can open projects.');
+  const canWrite = state.me.role !== 'deputy';
   const qs = new URLSearchParams({ page: String(state.page.projects), pageSize: '25' });
   if (state.q.projects) qs.set('q', state.q.projects);
   if (state.filter.projects) qs.set('status', state.filter.projects);
@@ -1404,13 +1429,13 @@ async function projectsPanel(){
     esc(p.location || '—'),
     `${esc(shortDate(p.start_date))}<br><span class="log">due ${esc(shortDate(p.due_date))}</span>`,
     `${Number(p.progress) || 0}%`,
-    `<select class="control slim" data-project-status="${p.id}">${data.statuses.map(s => `<option value="${s}"${s === p.status ? ' selected' : ''}>${esc(label(s))}</option>`).join('')}</select>`,
-    `<span class="row-actions"><button type="button" class="mini" data-open-project="${p.id}">Open</button><button type="button" class="mini" data-edit-project="${p.id}">Edit</button><button type="button" class="mini" data-project-material="${p.id}">Use material</button></span>`
+    canWrite ? `<select class="control slim" data-project-status="${p.id}">${data.statuses.map(s => `<option value="${s}"${s === p.status ? ' selected' : ''}>${esc(label(s))}</option>`).join('')}</select>` : statusBadge(p.status),
+    `<span class="row-actions"><button type="button" class="mini" data-open-project="${p.id}">Open</button>${canWrite ? `<button type="button" class="mini" data-edit-project="${p.id}">Edit</button><button type="button" class="mini" data-project-material="${p.id}">Use material</button>` : ''}</span>`
   ]);
   return `
     ${stamp('Projects', (data.total || 0) + ' cleaning project(s)')}
     ${headingCtl('Cleaning projects', 'Plan the work, assign a team, record materials, verify and close.',
-      `<button type="button" class="btn-pill btn-accent" data-new-project>New project</button>`)}
+      canWrite ? `<button type="button" class="btn-pill btn-accent" data-new-project>New project</button>` : '')}
     ${cards([
       { label: 'Total projects', value: data.total || 0, note: 'All projects on file' },
       { label: 'Active', value: active, note: 'Team assigned, running or in review' },
@@ -1427,6 +1452,7 @@ async function projectsPanel(){
 
 async function stockPanel(){
   if (state.me.role === 'receptionist') return emptyNote('Only the manager and the operations coordinator can open stock.');
+  const canWrite = state.me.role !== 'deputy';
   const qs = new URLSearchParams({ page: String(state.page.stock), pageSize: '25' });
   if (state.q.stock) qs.set('q', state.q.stock);
   if (state.filter.stock === 'low') qs.set('low', '1');
@@ -1444,20 +1470,20 @@ async function stockPanel(){
       esc(i.purchase_price !== null && i.purchase_price !== undefined ? money(i.purchase_price) : '—'),
       esc(i.supplier || '—'),
       esc(shortDate(i.updated_at)),
-      `<span class="row-actions"><button type="button" class="mini" data-edit-stock="${i.id}">Edit</button><button type="button" class="mini" data-stock-move="${i.id}">Stock in / out</button><button type="button" class="mini" data-stock-history="${i.id}">History</button></span>`
+      `<span class="row-actions">${canWrite ? `<button type="button" class="mini" data-edit-stock="${i.id}">Edit</button><button type="button" class="mini" data-stock-move="${i.id}">Stock in / out</button>` : ''}<button type="button" class="mini" data-stock-history="${i.id}">History</button></span>`
     ];
   });
   const lowRows = (data.low || []).map(l => [
     `<span class="tr">${esc(l.name)}</span>`,
     `<span style="color:#b3261e">${esc(String(l.quantity))} ${esc(l.unit)}</span>`,
     `${esc(String(l.reorder_level))} ${esc(l.unit)}`,
-    `<button type="button" class="mini" data-stock-move="${l.id}">Restock</button>`
+    canWrite ? `<button type="button" class="mini" data-stock-move="${l.id}">Restock</button>` : `—`
   ]);
   const lowFilter = `<select class="control slim" data-filter-panel="stock" aria-label="Filter stock"><option value="">All items</option><option value="low"${state.filter.stock === 'low' ? ' selected' : ''}>Low stock only</option></select>`;
   return `
     ${stamp('Stock', (data.total || 0) + ' item(s) · ' + (data.low || []).length + ' low stock warning(s)')}
     ${headingCtl('Stock and supplies', 'Cleaning supplies and equipment. Counts change only through recorded movements.',
-      `<button type="button" class="btn-pill btn-accent" data-new-stock>Add item</button>`)}
+      canWrite ? `<button type="button" class="btn-pill btn-accent" data-new-stock>Add item</button>` : '')}
     ${(!data.low || !data.low.length) ? '' : `${heading('Low stock warnings', 'These items are at or below the minimum level.')}${quickTable(['Item', 'Available', 'Minimum', '<span class="sr-only">Action</span>'], lowRows)}`}
     ${searchRow('stock', 'Search item, category or supplier', null, lowFilter)}
     ${quickTable(head, rows)}
@@ -1579,7 +1605,7 @@ function showJobRecord(j){
     ['Start date', esc(shortDate(j.start_date))],
     ['State', esc(label(j.status))]
   ];
-  if (state.me.role === 'manager') rows.push(['Fee', esc(money(j.fee))]);
+  if (state.me.role === 'manager' || state.me.role === 'deputy') rows.push(['Fee', esc(money(j.fee))]);
   rows.push(['Notes', esc(j.notes || '')]);
   openDetail('Job — ' + j.title, rows);
 }
@@ -1838,10 +1864,10 @@ async function openProjectDetail(id){
     </div>
     <div><span class="form-label">Activity history</span>${history ? `<ul class="attn-list">${history}</ul>` : `<p class="muted">No history yet.</p>`}</div>
     <div class="row-actions">
-      ${!['completed', 'closed', 'cancelled'].includes(p.status) ? `<button type="button" class="mini" data-verify-project="${p.id}">Verify / mark completed</button>` : ''}
-      ${p.status !== 'closed' && p.status !== 'cancelled' ? `<button type="button" class="mini" data-close-project="${p.id}">Close project</button>` : ''}
-      <button type="button" class="mini" data-project-material="${p.id}">Use material</button>
-      <button type="button" class="mini" data-edit-project="${p.id}">Edit</button>
+      ${state.me.role !== 'deputy' && !['completed', 'closed', 'cancelled'].includes(p.status) ? `<button type="button" class="mini" data-verify-project="${p.id}">Verify / mark completed</button>` : ''}
+      ${state.me.role !== 'deputy' && p.status !== 'closed' && p.status !== 'cancelled' ? `<button type="button" class="mini" data-close-project="${p.id}">Close project</button>` : ''}
+      ${state.me.role !== 'deputy' ? `<button type="button" class="mini" data-project-material="${p.id}">Use material</button>
+      <button type="button" class="mini" data-edit-project="${p.id}">Edit</button>` : ''}
       <button type="button" class="btn-pill btn-ghost" data-notice-close>Close</button>
     </div>
   </div>`);
@@ -2190,7 +2216,7 @@ async function openJobForm(job){
 }
 
 async function openPaymentForm(){
-  const canLink = state.me.role === 'receptionist';
+  const canLink = state.me.role === 'receptionist' || state.me.role === 'deputy';
   let options = [{ value: '', text: 'No invoice linked' }];
   if (canLink){
     const inv = await listAll('/invoices');
@@ -2262,7 +2288,7 @@ function openStaffForm(){
     fields: [
       { name: 'name', label: 'Full name', required: true },
       { name: 'username', label: 'Username', required: true, placeholder: 'muhim.newstaff' },
-      { name: 'role', label: 'Role', type: 'select', options: ['manager', 'receptionist', 'operations'].map(v => ({ value: v, text: ROLE_FULL[v] })) },
+      { name: 'role', label: 'Role', type: 'select', options: ['manager', 'deputy', 'receptionist', 'operations'].map(v => ({ value: v, text: ROLE_FULL[v] })) },
       { name: 'password', label: 'First password', type: 'password', required: true }
     ],
     onSubmit: async v => { await api('/staff', { method: 'POST', body: v }); }

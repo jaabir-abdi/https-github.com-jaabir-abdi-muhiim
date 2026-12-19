@@ -18,7 +18,7 @@ CREATE TABLE IF NOT EXISTS staff (
   id INTEGER PRIMARY KEY,
   username TEXT NOT NULL UNIQUE,
   name TEXT NOT NULL,
-  role TEXT NOT NULL CHECK (role IN ('manager','receptionist','operations')),
+  role TEXT NOT NULL CHECK (role IN ('manager','receptionist','operations','deputy')),
   password_hash TEXT NOT NULL,
   active INTEGER NOT NULL DEFAULT 1,
   created_at TEXT NOT NULL,
@@ -278,6 +278,32 @@ CREATE INDEX IF NOT EXISTS idx_finance_history_entity ON finance_history(entity,
 CREATE INDEX IF NOT EXISTS idx_follow_ups_enquiry ON follow_ups(enquiry_id);
 `);
 
+/* Older databases only allow three roles. Rebuild the staff table once so the deputy role can be saved. */
+(function allowDeputyRole(){
+  const row = db.prepare("SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'staff'").get();
+  if (!row || /'deputy'/.test(row.sql)) return;
+  db.exec('PRAGMA foreign_keys = OFF');
+  db.exec(`
+    BEGIN;
+    CREATE TABLE staff_new (
+      id INTEGER PRIMARY KEY,
+      username TEXT NOT NULL UNIQUE,
+      name TEXT NOT NULL,
+      role TEXT NOT NULL CHECK (role IN ('manager','receptionist','operations','deputy')),
+      password_hash TEXT NOT NULL,
+      active INTEGER NOT NULL DEFAULT 1,
+      created_at TEXT NOT NULL,
+      last_login TEXT
+    );
+    INSERT INTO staff_new (id, username, name, role, password_hash, active, created_at, last_login)
+      SELECT id, username, name, role, password_hash, active, created_at, last_login FROM staff;
+    DROP TABLE staff;
+    ALTER TABLE staff_new RENAME TO staff;
+    COMMIT;
+  `);
+  db.exec('PRAGMA foreign_keys = ON');
+})();
+
 /* Older databases miss a column that the code now writes. Add it once. */
 function addColumn(table, name, def){
   const cols = db.prepare('PRAGMA table_info(' + table + ')').all();
@@ -327,11 +353,12 @@ for (const row of db.prepare('SELECT id, phone FROM employers WHERE phone_norm I
   db.prepare('UPDATE employers SET phone_norm = ? WHERE id = ?').run(norm, row.id);
 }
 
-/* ---------- seed: settings, categories, the three staff accounts ---------- */
+/* ---------- seed: settings, categories, the staff accounts ---------- */
 const SEED_ACCOUNTS = [
   { username: 'muhim.manager', name: 'Manager', role: 'manager' },
   { username: 'muhim.reception', name: 'Receptionist', role: 'receptionist' },
-  { username: 'muhim.operations', name: 'Operations Coordinator', role: 'operations' }
+  { username: 'muhim.operations', name: 'Operations Coordinator', role: 'operations' },
+  { username: 'muhim.deputy', name: 'Fatima — Deputy Manager', role: 'deputy' }
 ];
 
 const CATEGORIES = [

@@ -6,7 +6,10 @@ const { db, audit, setting } = require('./db');
 const { verifyPassword, hashPassword, newToken, passwordProblem } = require('./auth');
 const { createBackup, listBackups, BACKUP_DIR } = require('./backup');
 
-const ROLES = ['manager', 'receptionist', 'operations'];
+const ROLES = ['manager', 'receptionist', 'operations', 'deputy'];
+/* The deputy manager controls finance but cannot manage staff accounts or settings. */
+const FINANCE_ROLES = ['receptionist', 'deputy'];
+const FINANCE_VIEW = ['manager', 'receptionist', 'deputy'];
 const TZ_DEFAULT = 'Africa/Mogadishu';
 /* Fixed worker registration fee. Staff cannot change or discount it. */
 const REGISTRATION_FEE = 10;
@@ -275,7 +278,7 @@ on('GET', '/api/overview', ROLES, ctx => {
   const today = todayISO();
   const incomeSql = `SELECT COALESCE(SUM(p.amount),0) FROM payments p LEFT JOIN invoices i ON i.id = p.invoice_id
     WHERE p.voided = 0 AND (i.id IS NULL OR i.voided = 0)`;
-  if (role === 'manager'){
+  if (role === 'manager' || role === 'deputy'){
     const income = money(scalar(incomeSql));
     const spent = money(scalar('SELECT COALESCE(SUM(amount),0) FROM expenses WHERE voided = 0'));
     cards.push(
@@ -309,7 +312,7 @@ on('GET', '/api/overview', ROLES, ctx => {
       { label: 'Low stock items', value: scalar('SELECT COUNT(*) FROM inventory WHERE quantity <= reorder_level'), note: 'Order supplies soon' }
     );
   }
-  const follow = role === 'operations' ? null : followupData().counts;
+  const follow = role === 'operations' || role === 'deputy' ? null : followupData().counts;
   return { role, cards, followups: follow };
 });
 
@@ -381,7 +384,7 @@ on('POST', '/api/employees', ['receptionist'], ctx => {
   return { id: out.id, registration: { number, invoice_id: out.invoiceId, payment_id: out.paymentId, fee: REGISTRATION_FEE } };
 });
 
-on('PATCH', '/api/employees/:id', ROLES, ctx => {
+on('PATCH', '/api/employees/:id', ['manager', 'receptionist', 'operations'], ctx => {
   const id = Number(ctx.params.id);
   const row = db.prepare('SELECT * FROM employees WHERE id = ?').get(id);
   if (!row) fail(404, 'Worker not found.');
@@ -457,7 +460,7 @@ on('GET', '/api/employers', ROLES, ctx => {
   return paged(ctx, { select: '*', from: 'employers', where, args, order: 'created_at DESC', size: 25 });
 });
 
-on('GET', '/api/employers/check', ['manager', 'receptionist'], ctx => {
+on('GET', '/api/employers/check', FINANCE_VIEW, ctx => {
   const norm = phoneNorm(ctx.query.get('phone') || '');
   if (!norm) fail(400, 'Enter a phone number to check.');
   const tail = norm.slice(-9);
@@ -467,7 +470,7 @@ on('GET', '/api/employers/check', ['manager', 'receptionist'], ctx => {
   return { match: row || null };
 });
 
-on('GET', '/api/employers/:id', ['manager', 'receptionist'], ctx => {
+on('GET', '/api/employers/:id', FINANCE_VIEW, ctx => {
   const row = db.prepare('SELECT * FROM employers WHERE id = ?').get(Number(ctx.params.id));
   if (!row) fail(404, 'Client not found.');
   const jobs = db.prepare('SELECT id, title, status, created_at FROM job_requests WHERE employer_id = ? ORDER BY created_at DESC').all(row.id);
@@ -619,7 +622,7 @@ on('PATCH', '/api/jobs/:id', ['manager'], ctx => {
 const PROJECT_STATUS = ['new_enquiry', 'inspection', 'quotation', 'awaiting_approval', 'approved',
   'team_assigned', 'in_progress', 'quality_check', 'completed', 'payment_pending', 'closed', 'cancelled'];
 
-on('GET', '/api/projects', ['manager', 'operations'], ctx => {
+on('GET', '/api/projects', ['manager', 'operations', 'deputy'], ctx => {
   const status = ctx.query.get('status') || '';
   const { where, args } = listArgs(ctx, ['p.project_name', 'p.service_type', 'p.location', 'e.name'], { dateCol: 'p.created_at' });
   if (PROJECT_STATUS.includes(status)){ where.push('p.status = ?'); args.push(status); }
@@ -635,7 +638,7 @@ on('GET', '/api/projects', ['manager', 'operations'], ctx => {
   return { ...out, statuses: PROJECT_STATUS, counts };
 });
 
-on('GET', '/api/projects/:id', ['manager', 'operations'], ctx => {
+on('GET', '/api/projects/:id', ['manager', 'operations', 'deputy'], ctx => {
   const id = Number(ctx.params.id);
   const row = db.prepare(`SELECT p.*, e.name AS employer_name, e.phone AS employer_phone, e.address AS employer_address, st.name AS coordinator_name
     FROM projects p LEFT JOIN employers e ON e.id = p.employer_id LEFT JOIN staff st ON st.id = p.coordinator_id
@@ -757,7 +760,7 @@ on('GET', '/api/placements', ROLES, ctx => {
   });
   const counts = { active: 0, ended: 0, cancelled: 0 };
   for (const r of db.prepare('SELECT status, COUNT(*) AS n FROM placements GROUP BY status').all()) counts[r.status] = r.n;
-  if (ctx.user.role !== 'manager'){
+  if (ctx.user.role !== 'manager' && ctx.user.role !== 'deputy'){
     for (const row of out.rows) delete row.fee;
     return { ...out, statuses: PLACEMENT_STATUS, counts };
   }
@@ -821,7 +824,7 @@ on('PATCH', '/api/placements/:id', ['manager', 'operations'], ctx => {
   return { ok: true };
 });
 
-on('POST', '/api/placements/:id/invoice', ['receptionist'], ctx => {
+on('POST', '/api/placements/:id/invoice', FINANCE_ROLES, ctx => {
   const id = Number(ctx.params.id);
   const row = db.prepare(`SELECT pl.*, e.name AS employer_name FROM placements pl
     LEFT JOIN employers e ON e.id = pl.employer_id WHERE pl.id = ?`).get(id);
@@ -881,7 +884,7 @@ function recalcInvoice(id){
   if (status !== inv.status) db.prepare('UPDATE invoices SET status = ? WHERE id = ?').run(status, id);
 }
 
-on('GET', '/api/invoices', ['manager', 'receptionist'], ctx => {
+on('GET', '/api/invoices', FINANCE_VIEW, ctx => {
   const status = ctx.query.get('status') || '';
   const docType = ctx.query.get('doc_type') || '';
   const { where, args } = listArgs(ctx, ['i.number', 'i.party_name', 'i.description'], { dateCol: 'i.issued_at' });
@@ -894,14 +897,14 @@ on('GET', '/api/invoices', ['manager', 'receptionist'], ctx => {
   return out;
 });
 
-on('GET', '/api/invoices/:id', ['manager', 'receptionist'], ctx => {
+on('GET', '/api/invoices/:id', FINANCE_VIEW, ctx => {
   const row = db.prepare('SELECT * FROM invoices WHERE id = ?').get(Number(ctx.params.id));
   if (!row) fail(404, 'Invoice not found.');
   const payments = db.prepare('SELECT * FROM payments WHERE invoice_id = ? AND voided = 0 ORDER BY paid_at').all(row.id);
   return { invoice: { ...row, paid: invoicePaid(row.id), balance: money(row.amount - invoicePaid(row.id)) }, payments };
 });
 
-on('POST', '/api/invoices', ['receptionist'], ctx => {
+on('POST', '/api/invoices', FINANCE_ROLES, ctx => {
   const b = ctx.body;
   const party_name = s(b.party_name, 160);
   const amount = money(b.amount);
@@ -929,7 +932,7 @@ on('POST', '/api/invoices/:id/void', ROLES, () => {
   fail(403, FINANCE_LOCKED);
 });
 
-on('POST', '/api/payments', ['receptionist'], ctx => {
+on('POST', '/api/payments', FINANCE_ROLES, ctx => {
   const b = ctx.body;
   const amount = money(b.amount);
   if (amount <= 0) fail(400, 'Enter an amount above zero.');
@@ -951,7 +954,7 @@ on('POST', '/api/payments', ['receptionist'], ctx => {
   return { id };
 });
 
-on('GET', '/api/payments', ['manager', 'receptionist'], ctx => {
+on('GET', '/api/payments', FINANCE_VIEW, ctx => {
   const status = ctx.query.get('status') || '';
   const { where, args } = listArgs(ctx, ['i.number', 'i.party_name', 'p.note', 'p.method'], { dateCol: 'p.paid_at' });
   if (status === 'voided') where.push('p.voided = 1');
@@ -971,7 +974,7 @@ on('POST', '/api/payments/:id/void', ROLES, () => {
   fail(403, FINANCE_LOCKED);
 });
 
-on('GET', '/api/expenses', ['manager', 'receptionist'], ctx => {
+on('GET', '/api/expenses', FINANCE_VIEW, ctx => {
   const status = ctx.query.get('status') || '';
   const { where, args } = listArgs(ctx, ['category', 'description'], { dateCol: 'spent_at' });
   if (status === 'voided') where.push('voided = 1');
@@ -979,7 +982,7 @@ on('GET', '/api/expenses', ['manager', 'receptionist'], ctx => {
   return paged(ctx, { select: '*', from: 'expenses', where, args, order: 'spent_at DESC', size: 20 });
 });
 
-on('POST', '/api/expenses', ['receptionist'], ctx => {
+on('POST', '/api/expenses', FINANCE_ROLES, ctx => {
   const b = ctx.body;
   const category = s(b.category, 80);
   const amount = money(b.amount);
@@ -999,7 +1002,7 @@ on('POST', '/api/expenses/:id/void', ROLES, () => {
   fail(403, FINANCE_LOCKED);
 });
 
-on('GET', '/api/finance/history', ['manager'], ctx => {
+on('GET', '/api/finance/history', ['manager', 'deputy'], ctx => {
   const entity = s(ctx.query.get('entity'), 30);
   const id = n(ctx.query.get('id'), null);
   const where = [], args = [];
@@ -1021,7 +1024,7 @@ function businessInfo(){
   };
 }
 
-on('GET', '/api/docs/:type/:id', ['manager', 'receptionist'], ctx => {
+on('GET', '/api/docs/:type/:id', FINANCE_VIEW, ctx => {
   const type = ctx.params.type;
   const id = Number(ctx.params.id);
   if (!['invoice', 'quotation', 'receipt'].includes(type)) fail(400, 'Unknown document type.');
@@ -1183,7 +1186,7 @@ const INCOME_SQL = `SELECT COALESCE(SUM(p.amount),0) FROM payments p LEFT JOIN i
   WHERE p.voided = 0 AND (i.id IS NULL OR i.voided = 0)`;
 const EXPENSE_SQL = 'SELECT COALESCE(SUM(amount),0) FROM expenses WHERE voided = 0';
 
-on('GET', '/api/reports/summary', ['manager'], ctx => {
+on('GET', '/api/reports/summary', ['manager', 'deputy'], ctx => {
   const sum = (sql, ...a) => money(scalar(sql, ...a));
   const income = sum(INCOME_SQL);
   const expenses = sum(EXPENSE_SQL);
@@ -1518,7 +1521,7 @@ on('PATCH', '/api/settings', ['manager'], ctx => {
 
 on('GET', '/api/notifications', ROLES, ctx => {
   const items = [];
-  if (ctx.user.role !== 'operations'){
+  if (ctx.user.role === 'manager' || ctx.user.role === 'receptionist'){
     const fresh = scalar("SELECT COUNT(*) FROM enquiries WHERE status = 'new'");
     if (fresh) items.push({ kind: 'message', text: fresh + ' new website message(s) to answer' });
     const f = followupData();
@@ -1533,7 +1536,7 @@ on('GET', '/api/notifications', ROLES, ctx => {
   const newJobs = scalar("SELECT COUNT(*) FROM job_requests WHERE status = 'new'");
   if (newJobs) items.push({ kind: 'job', text: newJobs + ' new job request(s) to review' });
   const pending = scalar("SELECT COUNT(*) FROM employees WHERE status IN ('documents_pending','verification_in_progress')");
-  if (pending && ctx.user.role !== 'operations') items.push({ kind: 'files', text: pending + ' worker file(s) waiting for documents' });
+  if (pending && (ctx.user.role === 'manager' || ctx.user.role === 'receptionist')) items.push({ kind: 'files', text: pending + ' worker file(s) waiting for documents' });
   const due = db.prepare("SELECT COUNT(*) AS n FROM projects WHERE due_date IS NOT NULL AND due_date <= ? AND status NOT IN ('completed','closed','cancelled')").get(todayISO());
   if (due.n) items.push({ kind: 'project', text: due.n + ' project(s) due today or late' });
   if (ctx.user.role === 'manager'){
